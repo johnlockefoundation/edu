@@ -454,9 +454,40 @@
       gEl.hidden = true;
     }
 
+    renderFundingChart(lea);
     if (state.mode === "roi") renderRoiNote();
     else if (state.mode === "outcomes") renderSubgroupChart(lea);
     else renderChart(lea);
+  }
+
+  function renderFundingChart(lea) {
+    let el = document.getElementById("fundingChart");
+    if (!el) {
+      el = document.createElement("figure");
+      el.id = "fundingChart";
+      el.className = "trend";
+      $("statGrid").insertAdjacentElement("afterend", el);
+    }
+    const year = state.mode === "finance" ? state.year : 2025;
+    const rec = VALS[lea] && VALS[lea][year];
+    const sources = [["State", "#2563a6", "state_per_pupil"], ["Local", "#d69b36", "local_per_pupil"], ["Federal", "#7862a3", "federal_per_pupil"]];
+    const values = sources.map(([name, color, key]) => ({name, color, value: rec ? rec[key] : null}));
+    const valid = values.every(d => Number.isFinite(d.value) && d.value >= 0);
+    const total = valid ? values.reduce((sum, d) => sum + d.value, 0) : 0;
+    el.innerHTML = '<figcaption>Spending by funding source · FY' + year + '</figcaption>';
+    if (!total) {
+      el.innerHTML += '<p class="chart-note">Funding breakdown unavailable.</p>';
+      return;
+    }
+    let offset = 0;
+    const arcs = values.map(d => {
+      const share = d.value / total * 100;
+      const arc = '<circle cx="60" cy="60" r="43" fill="none" stroke="' + d.color + '" stroke-width="23" pathLength="100" stroke-dasharray="' + share + ' ' + (100-share) + '" stroke-dashoffset="' + (-offset) + '" transform="rotate(-90 60 60)"/>';
+      offset += share;
+      return share > 0 ? arc : '';
+    }).join('');
+    const label = values.map(d => d.name + ' ' + pct(d.value / total * 100)).join(', ');
+    el.innerHTML += '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="' + label + '">' + arcs + '<text x="60" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">' + usd(total) + '</text><text x="60" y="72" text-anchor="middle" font-size="10" fill="currentColor">per pupil</text></svg><div style="flex:1;min-width:125px">' + values.map(d => '<div style="display:flex;align-items:center;gap:6px;margin:6px 0;font-size:12px"><span style="width:10px;height:10px;border-radius:2px;background:' + d.color + '"></span><span>' + d.name + '</span><strong style="margin-left:auto">' + pct(d.value / total * 100) + '</strong><span>' + usd(d.value) + '</span></div>').join('') + '</div></div><p class="chart-note">Shares of current expenditures, based on rounded per-pupil amounts.</p>';
   }
 
   function financeStats(rec) {
