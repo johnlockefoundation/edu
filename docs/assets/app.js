@@ -912,63 +912,7 @@
       const series = ids.map(id => years.map(y => VALS[id]?.[y]?.[field]));
       const max = Math.max(...series.flat().filter(Number.isFinite),1);
       const w=520,h=220,x=i=>55+i*22,y=v=>190-v/max*165;
-      const ticks = [0,.25,.5,.75,1].map(t=>'<line x1="55" x2="495" y1="'+y(t*max)+'" y2="'+y(t*max)+'" stroke="currentColor" opacity=".12"/><text x="49" y="'+(y(t*max)+4)+'" text-anchor="end" font-size="10" fill="currentColor">'+(money?'
-
-  async function boot() {
-    const [panel, geo, context, outcomes] = await Promise.all([
-      fetch("data/panel.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch("data/districts.geojson").then((r) => r.json()),
-      fetch("data/context.geojson").then((r) => r.json()),
-      fetch("data/outcomes.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    ]);
-
-    SUBGROUPS = outcomes.subgroups;
-    const of = {};
-    outcomes.fields.forEach((f, i) => { of[f] = i + 2; });
-    outcomes.rows.forEach((row) => {
-      const lea = row[0], sg = row[1];
-      const rec = {};
-      outcomes.fields.forEach((f) => { rec[f] = row[of[f]] === null ? null : row[of[f]]; });
-      (OUTCOMES[lea] = OUTCOMES[lea] || {})[sg] = rec;
-    });
-
-    const idx = {};
-    panel.fields.forEach((f, i) => { idx[f] = i + 2; });
-    panel.rows.forEach((row) => {
-      const lea = row[0], year = row[1];
-      const rec = {};
-      panel.fields.forEach((f) => { rec[f] = row[idx[f]]; });
-      (VALS[lea] = VALS[lea] || {})[year] = rec;
-      if (year === 2025) FIN_2025[lea] = rec;
-    });
-
-    DISTRICTS = panel.districts;
-    DISTRICTS.forEach((d) => { BY_LEA[d.lea] = d; });
-    GEO = geo;
-
-    readHash();
-    $("year").value = state.year;
-    applyMode();
-
-    initMap(geo, context);
-    wire();
-    initNortheast();
-    renderLegend();
-    renderRanking();
-
-    if (state.selected) {
-      openDetail(state.selected);
-      refreshStyles();
-      ensureVisible(state.selected);
-    }
-  }
-
-  boot().catch((err) => {
-    document.getElementById("map").innerHTML =
-      `<p style="padding:24px;font:14px system-ui;color:#8a2b2b">
-         Could not load map data (${err.message}). Serve this folder over HTTP.</p>`;
-  });
-})();
+      const ticks = [0,.25,.5,.75,1].map(t=>'<line x1="55" x2="495" y1="'+y(t*max)+'" y2="'+y(t*max)+'" stroke="currentColor" opacity=".12"/><text x="49" y="'+(y(t*max)+4)+'" text-anchor="end" font-size="10" fill="currentColor">'+(money?'$
 :'')+fmt(t*max)+'</text>').join("");
       const paths = series.map((vs,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+vs.map((v,i)=>Number.isFinite(v)?x(i)+','+y(v):'').filter(Boolean).join(' ')+'"/>').join("");
       return '<figure style="margin:0;padding:16px;border:1px solid #dce3e8;border-radius:8px"><h3>'+title+'</h3><svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="'+title+'">'+ticks+paths+[0,5,10,15,20].map(i=>'<text x="'+x(i)+'" y="208" text-anchor="middle" font-size="11" fill="currentColor">'+years[i]+'</text>').join("")+'</svg></figure>';
