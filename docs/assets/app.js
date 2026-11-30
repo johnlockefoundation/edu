@@ -75,11 +75,19 @@
     { id: "cpp", label: "Cost per proficient student", short: "Cost / proficient", fmt: usd,
       mode: "roi", lowerIsBetter: true, subgroup: "ALL", population: "All students",
       hint: "FY2025 total per-pupil spending divided by (2025–26 GLP / 100), all students. Lower is better.",
-      scopeNote: "ROI uses all students only. NCDPI does not publish subgroup-specific spending, so subgroup ROI is not available here." },
+      scopeNote: "All-student assessment proficiency. This is a cost proxy, not a count of unique proficient students." },
     { id: "cpp_nswd", label: "Cost per proficient student (excl. disabled)", short: "Cost / proficient (no SWD)", fmt: usd,
       mode: "roi", lowerIsBetter: true, subgroup: "NOT_SWD", population: "Excludes students with disabilities",
       hint: "Uses GLP for students not identified with disabilities. English learners remain included. Lower is better.",
       scopeNote: "This measure excludes students with disabilities only. NC DPI has no combined 'not disabled and not English learner' subgroup, so English learners remain included." },
+    { id: "cpp_eds", label: "Cost per proficient — economically disadvantaged", short: "Cost / proficient (EDS)", fmt: usd,
+      mode: "roi", lowerIsBetter: true, subgroup: "EDS", population: "Economically disadvantaged",
+      hint: "District-wide FY2025 spending per pupil divided by EDS grade-level proficiency.",
+      scopeNote: "Proxy only: district-wide spending is used because subgroup-specific expenditures are unavailable." },
+    { id: "cpp_not_eds", label: "Cost per proficient — not economically disadvantaged", short: "Cost / proficient (NOT EDS)", fmt: usd,
+      mode: "roi", lowerIsBetter: true, subgroup: "NOT_EDS", population: "Not economically disadvantaged",
+      hint: "District-wide FY2025 spending per pupil divided by NOT_EDS grade-level proficiency.",
+      scopeNote: "Proxy only: district-wide spending is used because subgroup-specific expenditures are unavailable." },
   ];
 
   const SUBGROUP_LABELS = {
@@ -522,7 +530,7 @@
     const fin = FIN_2025[lea] || {};
     const cost = roiFor(lea, metric);
     const med = roiMedian(BY_LEA[lea].group, metric);
-    const glpLabel = metric.subgroup === "ALL" ? "Proficient (GLP)" : "Proficient, not SWD";
+    const glpLabel = "Proficient (GLP), " + metric.population;
     return [
       ["Spend / pupil, FY25", fin.total_per_pupil ? usd(fin.total_per_pupil) : "\u2014"],
       [glpLabel, show(rec.pct_glp)],
@@ -970,6 +978,12 @@
       return {name:names[i],f,a,old};
     });
     section.innerHTML = '<h2>Northeast NC: high costs, weak outcomes</h2><p>Four districts with the highest unadjusted cost per proficient student in the 30-district study panel. Financial data FY2005–2025; assessment data 2025–26.</p><div style="display:flex;gap:16px;flex-wrap:wrap;margin:16px 0">'+names.map((n,i)=>'<span style="color:'+colors[i]+';font-weight:600">● '+n+'</span>').join("")+'</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">'+chart("Enrollment (ADM)","adm")+chart("Spending per pupil (nominal dollars)","total_per_pupil",true)+chart("Total current expenditures (nominal dollars)","total_expenditures",true)+chart("Administrative positions","total_admin")+chart("Teachers","total_teachers")+'</div><h3 style="margin-top:24px">Academic outcomes and cost</h3><div style="overflow-x:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>District</th><th>Enrollment change since 2005</th><th>FY25 spending / pupil</th><th>Proficiency</th><th>Cost per proficient (proxy)</th></tr></thead><tbody>'+rows.map(r=>'<tr><th>'+r.name+'</th><td>'+((r.f.adm/r.old.adm-1)*100).toFixed(1)+'%</td><td>'+usd(r.f.total_per_pupil)+'</td><td>'+pct(r.a)+'</td><td>'+usd(r.f.total_per_pupil/(r.a/100))+'</td></tr>').join("")+'</tbody></table></div><p>These comparisons are descriptive, not evidence of causal inefficiency. Spending is not inflation-adjusted; proficiency is based on assessment results, not unique students. The four districts were selected on the outcome-to-cost measure, not as a representative regional sample.</p>';
+    const poverty = document.createElement("figure");
+    poverty.style.cssText = "margin:24px 0;padding:16px;border:1px solid #dce3e8;border-radius:8px";
+    const comparison = DISTRICTS.map(d => ({name:d.name,lea:d.lea,eds:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_eds")),non:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_not_eds"))})).sort((a,b)=>(b.eds??-1)-(a.eds??-1));
+    const maxCost = Math.max(1,...comparison.flatMap(d=>[d.eds,d.non]).filter(Number.isFinite));
+    poverty.innerHTML = '<h3>Cost per proficient assessment by economic status</h3><p>Orange: economically disadvantaged · Blue: not economically disadvantaged. District-wide spending divided by subgroup proficiency; not actual subgroup costs. All 30 study districts, sorted by EDS cost.</p>' + comparison.map(d=>'<div style="margin:12px 0"><strong>'+d.name+(ids.includes(d.lea)?" ★":"")+'</strong>'+[[d.eds,"#b66b35","EDS"],[d.non,"#287b9e","NOT EDS"]].map(([v,c,label])=>'<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0"><span style="width:65px">'+label+'</span><div style="flex:1"><div style="height:12px;background:'+c+';width:'+(v===null?0:v/maxCost*100)+'%"></div></div><span style="width:80px;text-align:right">'+(v===null?"Unavailable":usd(v))+'</span></div>').join("")+'</div>').join("");
+    section.appendChild(poverty);
     const show = on => {
       layout.hidden = on;
       section.hidden = !on;
