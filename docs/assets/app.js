@@ -166,7 +166,7 @@
     return med;
   }
 
-  // Percent above the district's own OSP-group median, for this ROI measure.
+  // Percent above the district's own statewide district median, for this ROI measure.
   function roiExcess(lea, metric) {
     const d = BY_LEA[lea];
     if (!d) return null;
@@ -355,7 +355,7 @@
     strip.innerHTML = palette.map((c) => `<i style="background:${c}"></i>`).join("");
     $("legendTitle").textContent = state.metric.label;
     $("legendNote").textContent = state.mode === "roi"
-      ? `${periodLabel()} \u00b7 ${state.metric.population} \u00b7 % difference from OSP group median`
+      ? `${periodLabel()} \u00b7 ${state.metric.population} \u00b7 % difference from statewide district median`
       : state.mode === "outcomes"
         ? `${periodLabel()} \u00b7 ${SUBGROUP_LABELS[state.subgroup]}`
         : (state.scale === "year" ? `relative to FY${state.year}` : "fixed across all years");
@@ -760,7 +760,7 @@
     const y = Number(h.get("y"));
     if (y >= 2005 && y <= 2025) state.year = y;
     const g = h.get("g");
-    if (["all", "Large", "Medium", "Small"].includes(g)) state.group = g;
+    if (["all"].includes(g)) state.group = g;
     const sc = h.get("s");
     if (sc === "fixed" || sc === "year") state.scale = sc;
     if (state.mode !== "finance") {
@@ -925,7 +925,7 @@
     poverty.style.cssText = "margin:24px 0;padding:16px;border:1px solid #dce3e8;border-radius:8px";
     const comparison = DISTRICTS.map(d => ({name:d.name,lea:d.lea,eds:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_eds")),non:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_not_eds"))})).sort((a,b)=>(b.eds??-1)-(a.eds??-1));
     const maxCost = Math.max(1,...comparison.flatMap(d=>[d.eds,d.non]).filter(Number.isFinite));
-    poverty.innerHTML = '<h3>Cost per proficient assessment by economic status</h3><p>Orange: economically disadvantaged · Blue: not economically disadvantaged. District-wide spending divided by subgroup proficiency; not actual subgroup costs. All 30 study districts, sorted by EDS cost.</p>' + comparison.map(d=>'<div style="margin:12px 0"><strong>'+d.name+(ids.includes(d.lea)?" ★":"")+'</strong>'+[[d.eds,"#b66b35","EDS"],[d.non,"#287b9e","NOT EDS"]].map(([v,c,label])=>'<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0"><span style="width:65px">'+label+'</span><div style="flex:1"><div style="height:12px;background:'+c+';width:'+(v===null?0:v/maxCost*100)+'%"></div></div><span style="width:80px;text-align:right">'+(v===null?"Unavailable":usd(v))+'</span></div>').join("")+'</div>').join("");
+    poverty.innerHTML = '<h3>Cost per proficient assessment by economic status</h3><p>Orange: economically disadvantaged · Blue: not economically disadvantaged. District-wide spending divided by subgroup proficiency; not actual subgroup costs. All 115 districts, sorted by EDS cost.</p>' + comparison.map(d=>'<div style="margin:12px 0"><strong>'+d.name+(ids.includes(d.lea)?" ★":"")+'</strong>'+[[d.eds,"#b66b35","EDS"],[d.non,"#287b9e","NOT EDS"]].map(([v,c,label])=>'<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0"><span style="width:65px">'+label+'</span><div style="flex:1"><div style="height:12px;background:'+c+';width:'+(v===null?0:v/maxCost*100)+'%"></div></div><span style="width:80px;text-align:right">'+(v===null?"Unavailable":usd(v))+'</span></div>').join("")+'</div>').join("");
     section.appendChild(poverty);
     const show = on => {
       layout.hidden = on;
