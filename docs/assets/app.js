@@ -912,7 +912,96 @@
       const series = ids.map(id => years.map(y => VALS[id]?.[y]?.[field]));
       const max = Math.max(...series.flat().filter(Number.isFinite),1);
       const w=520,h=220,x=i=>55+i*22,y=v=>190-v/max*165;
-      const ticks = [0,.25,.5,.75,1].map(t=>'<line x1="55" x2="495" y1="'+y(t*max)+'" y2="'+y(t*max)+'" stroke="currentColor" opacity=".12"/><text x="49" y="'+(y(t*max)+4)+'" text-anchor="end" font-size="10" fill="currentColor">'+(money?'$
+      const ticks = [0,.25,.5,.75,1].map(t=>'<line x1="55" x2="495" y1="'+y(t*max)+'" y2="'+y(t*max)+'" stroke="currentColor" opacity=".12"/><text x="49" y="'+(y(t*max)+4)+'" text-anchor="end" font-size="10" fill="currentColor">'+(money?'+fmt(t*max)+'</text>').join("");
+      const paths = series.map((vs,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+vs.map((v,i)=>Number.isFinite(v)?x(i)+','+y(v):'').filter(Boolean).join(' ')+'"/>').join("");
+      return '<figure style="margin:0;padding:16px;border:1px solid #dce3e8;border-radius:8px"><h3>'+title+'</h3><svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="'+title+'">'+ticks+paths+[0,5,10,15,20].map(i=>'<text x="'+x(i)+'" y="208" text-anchor="middle" font-size="11" fill="currentColor">'+years[i]+'</text>').join("")+'</svg></figure>';
+    };
+    const rows = ids.map((id,i)=>{
+      const f=FIN_2025[id], a=OUTCOMES[id]?.ALL?.pct_glp, old=VALS[id]?.[2005];
+      return {name:names[i],f,a,old};
+    });
+    section.innerHTML = '<h2>Northeast NC: high costs, weak outcomes</h2><p>Four districts with the highest unadjusted cost per proficient student in the 30-district study panel. Financial data FY2005–2025; assessment data 2025–26.</p><div style="display:flex;gap:16px;flex-wrap:wrap;margin:16px 0">'+names.map((n,i)=>'<span style="color:'+colors[i]+';font-weight:600">● '+n+'</span>').join("")+'</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">'+chart("Enrollment (ADM)","adm")+chart("Spending per pupil (nominal dollars)","total_per_pupil",true)+chart("Total current expenditures (nominal dollars)","total_expenditures",true)+chart("Administrative positions","total_admin")+chart("Teachers","total_teachers")+'</div><h3 style="margin-top:24px">Academic outcomes and cost</h3><div style="overflow-x:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>District</th><th>Enrollment change since 2005</th><th>FY25 spending / pupil</th><th>Proficiency</th><th>Cost per proficient (proxy)</th></tr></thead><tbody>'+rows.map(r=>'<tr><th>'+r.name+'</th><td>'+((r.f.adm/r.old.adm-1)*100).toFixed(1)+'%</td><td>'+usd(r.f.total_per_pupil)+'</td><td>'+pct(r.a)+'</td><td>'+usd(r.f.total_per_pupil/(r.a/100))+'</td></tr>').join("")+'</tbody></table></div><p>These comparisons are descriptive, not evidence of causal inefficiency. Spending is not inflation-adjusted; proficiency is based on assessment results, not unique students. The four districts were selected on the outcome-to-cost measure, not as a representative regional sample.</p>';
+    const poverty = document.createElement("figure");
+    poverty.style.cssText = "margin:24px 0;padding:16px;border:1px solid #dce3e8;border-radius:8px";
+    const comparison = DISTRICTS.map(d => ({name:d.name,lea:d.lea,eds:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_eds")),non:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_not_eds"))})).sort((a,b)=>(b.eds??-1)-(a.eds??-1));
+    const maxCost = Math.max(1,...comparison.flatMap(d=>[d.eds,d.non]).filter(Number.isFinite));
+    poverty.innerHTML = '<h3>Cost per proficient assessment by economic status</h3><p>Orange: economically disadvantaged · Blue: not economically disadvantaged. District-wide spending divided by subgroup proficiency; not actual subgroup costs. All 30 study districts, sorted by EDS cost.</p>' + comparison.map(d=>'<div style="margin:12px 0"><strong>'+d.name+(ids.includes(d.lea)?" ★":"")+'</strong>'+[[d.eds,"#b66b35","EDS"],[d.non,"#287b9e","NOT EDS"]].map(([v,c,label])=>'<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0"><span style="width:65px">'+label+'</span><div style="flex:1"><div style="height:12px;background:'+c+';width:'+(v===null?0:v/maxCost*100)+'%"></div></div><span style="width:80px;text-align:right">'+(v===null?"Unavailable":usd(v))+'</span></div>').join("")+'</div>').join("");
+    section.appendChild(poverty);
+    const show = on => {
+      layout.hidden = on;
+      section.hidden = !on;
+      nav.classList.toggle("is-on",on);
+      nav.setAttribute("aria-pressed",String(on));
+      if(on) {
+        const back=document.createElement("button");
+        back.className="chip";
+        back.textContent="← Back to explorer";
+        back.onclick=()=>show(false);
+        section.prepend(back);
+      } else {
+        if(section.firstElementChild?.tagName==="BUTTON") section.firstElementChild.remove();
+        if(MAP) MAP.invalidateSize();
+      }
+    };
+    nav.onclick=()=>show(true);
+  }
+
+  /* ---------- boot ---------- */
+
+  async function boot() {
+    const [panel, geo, context, outcomes] = await Promise.all([
+      fetch("data/panel.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch("data/districts.geojson").then((r) => r.json()),
+      fetch("data/context.geojson").then((r) => r.json()),
+      fetch("data/outcomes.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    ]);
+
+    SUBGROUPS = outcomes.subgroups;
+    const of = {};
+    outcomes.fields.forEach((f, i) => { of[f] = i + 2; });
+    outcomes.rows.forEach((row) => {
+      const lea = row[0], sg = row[1];
+      const rec = {};
+      outcomes.fields.forEach((f) => { rec[f] = row[of[f]] === null ? null : row[of[f]]; });
+      (OUTCOMES[lea] = OUTCOMES[lea] || {})[sg] = rec;
+    });
+
+    const idx = {};
+    panel.fields.forEach((f, i) => { idx[f] = i + 2; });
+    panel.rows.forEach((row) => {
+      const lea = row[0], year = row[1];
+      const rec = {};
+      panel.fields.forEach((f) => { rec[f] = row[idx[f]]; });
+      (VALS[lea] = VALS[lea] || {})[year] = rec;
+      if (year === 2025) FIN_2025[lea] = rec;
+    });
+
+    DISTRICTS = panel.districts;
+    DISTRICTS.forEach((d) => { BY_LEA[d.lea] = d; });
+    GEO = geo;
+
+    readHash();
+    $("year").value = state.year;
+    applyMode();
+
+    initMap(geo, context);
+    wire();
+    renderLegend();
+    renderRanking();
+
+    if (state.selected) {
+      openDetail(state.selected);
+      refreshStyles();
+      ensureVisible(state.selected);
+    }
+  }
+
+  boot().catch((err) => {
+    document.getElementById("map").innerHTML =
+      `<p style="padding:24px;font:14px system-ui;color:#8a2b2b">
+         Could not load map data (${err.message}). Serve this folder over HTTP.</p>`;
+  });
+})();
 :'')+fmt(t*max)+'</text>').join("");
       const paths = series.map((vs,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+vs.map((v,i)=>Number.isFinite(v)?x(i)+','+y(v):'').filter(Boolean).join(' ')+'"/>').join("");
       return '<figure style="margin:0;padding:16px;border:1px solid #dce3e8;border-radius:8px"><h3>'+title+'</h3><svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="'+title+'">'+ticks+paths+[0,5,10,15,20].map(i=>'<text x="'+x(i)+'" y="208" text-anchor="middle" font-size="11" fill="currentColor">'+years[i]+'</text>').join("")+'</svg></figure>';
