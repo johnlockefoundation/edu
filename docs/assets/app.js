@@ -6,10 +6,9 @@
   "use strict";
 
   const PALETTE = ["#e4eef4", "#c6dfe9", "#a3cbda", "#7bb3c8", "#5499b3", "#2f7d99", "#0d5f7c"];
-  // ROI uses a sequential red scale: light = at/below the OSP group median,
-  // dark = increasingly more expensive per proficient student.
-  const ROI_PALETTE = ["#fdecec", "#fbd4d4", "#f7b3b3", "#f28c8c", "#e86262", "#d43b3b", "#b71c1c"];
-  const ROI_STEPS = [0, 10, 25, 50, 100, 150]; // percent above group median
+  const OUTPUT_PALETTE = ["#e5f5f1", "#c5e8df", "#9bd6c9", "#6cbeaf", "#399f91", "#187f73", "#075c54"];
+  const ROI_PALETTE = ["#166534", "#4ade80", "#bbf7d0", "#e5e7eb", "#fecaca", "#ef4444", "#991b1b"];
+  const ROI_STEPS = [-50, -25, -10, 10, 25, 50];
   const YEARS = Array.from({ length: 21 }, (_, i) => 2005 + i);
   const nf0 = new Intl.NumberFormat("en-US");
   const usd = (v) => "$" + nf0.format(Math.round(v));
@@ -95,8 +94,8 @@
   const CHART_SUBGROUPS = ["ALL", "EDS", "NOT_EDS", "SWD", "NOT_SWD", "ELS", "NOT_ELS", "BLCK", "HISP", "WHTE"];
 
   const state = {
-    metric: METRICS[0], year: 2025, group: "all", q: "", selected: null,
-    scale: "year", mode: "finance", subgroup: "ALL",
+    metric: ROI_METRICS[0], year: 2025, group: "all", q: "", selected: null,
+    scale: "year", mode: "roi", subgroup: "ALL",
   };
 
   let VALS = {};          // lea -> year -> record
@@ -251,7 +250,7 @@
     }
     let i = 0;
     while (i < d.breaks.length && v >= d.breaks[i]) i++;
-    return PALETTE[i];
+    return (metric.mode === "outcomes" ? OUTPUT_PALETTE : PALETTE)[i];
   }
 
   function visible(d) {
@@ -344,16 +343,16 @@
   function renderLegend() {
     const d = scaleFor(state.metric);
     const strip = $("legendStrip");
-    const palette = d.roi ? ROI_PALETTE : PALETTE;
+    const palette = d.roi ? ROI_PALETTE : state.mode === "outcomes" ? OUTPUT_PALETTE : PALETTE;
     strip.innerHTML = palette.map((c) => `<i style="background:${c}"></i>`).join("");
     $("legendTitle").textContent = state.metric.label;
     $("legendNote").textContent = state.mode === "roi"
-      ? `${periodLabel()} \u00b7 ${state.metric.population} \u00b7 % above OSP group median`
+      ? `${periodLabel()} \u00b7 ${state.metric.population} \u00b7 % difference from OSP group median`
       : state.mode === "outcomes"
         ? `${periodLabel()} \u00b7 ${SUBGROUP_LABELS[state.subgroup]}`
         : (state.scale === "year" ? `relative to FY${state.year}` : "fixed across all years");
-    $("legendMin").textContent = d.roi ? "at/below median" : state.metric.fmt(d.min);
-    $("legendMax").textContent = d.roi ? "+150% or more" : state.metric.fmt(d.max);
+    $("legendMin").textContent = d.roi ? "50%+ below median" : state.metric.fmt(d.min);
+    $("legendMax").textContent = d.roi ? "50%+ above median" : state.metric.fmt(d.max);
   }
 
   /* ---------- ranking ---------- */
@@ -700,7 +699,7 @@
 
   function syncHash() {
     const parts = [
-      `mode=${state.mode}`, `y=${state.year}`, `m=${state.metric.id}`,
+      `mode=roi`, `view=${state.mode === "finance" ? "inputs" : state.mode === "outcomes" ? "outputs" : "roi"}`, `y=${state.year}`, `m=${state.metric.id}`,
       `g=${state.group}`, `s=${state.scale}`,
     ];
     if (state.mode === "outcomes") parts.push(`sg=${state.subgroup}`);
@@ -712,7 +711,8 @@
 
   function readHash() {
     const h = new URLSearchParams(location.hash.replace(/^#/, ""));
-    const mode = h.get("mode");
+    const view = h.get("view");
+    const mode = view === "inputs" ? "finance" : view === "outputs" ? "outcomes" : view === "roi" ? "roi" : h.get("mode");
     if (["finance", "outcomes", "roi"].includes(mode)) state.mode = mode;
     const m = activeMetrics().find((x) => x.id === h.get("m"));
     if (m) state.metric = m;
