@@ -912,7 +912,7 @@
       const series = ids.map(id => years.map(y => VALS[id]?.[y]?.[field]));
       const max = Math.max(...series.flat().filter(Number.isFinite),1);
       const w=520,h=220,x=i=>55+i*22,y=v=>190-v/max*165;
-      const ticks = [0,.25,.5,.75,1].map(t=>'<line x1="55" x2="495" y1="'+y(t*max)+'" y2="'+y(t*max)+'" stroke="currentColor" opacity=".12"/><text x="49" y="'+(y(t*max)+4)+'" text-anchor="end" font-size="10" fill="currentColor">'+(money?'+fmt(t*max)+'</text>').join("");
+      const ticks = [0,.25,.5,.75,1].map(t=>'<text x="49" y="'+(y(t*max)+4)+'" text-anchor="end" font-size="10" fill="currentColor">'+(money?String.fromCharCode(36):"")+fmt(t*max)+'</text>').join("");
       const paths = series.map((vs,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+vs.map((v,i)=>Number.isFinite(v)?x(i)+','+y(v):'').filter(Boolean).join(' ')+'"/>').join("");
       return '<figure style="margin:0;padding:16px;border:1px solid #dce3e8;border-radius:8px"><h3>'+title+'</h3><svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="'+title+'">'+ticks+paths+[0,5,10,15,20].map(i=>'<text x="'+x(i)+'" y="208" text-anchor="middle" font-size="11" fill="currentColor">'+years[i]+'</text>').join("")+'</svg></figure>';
     };
