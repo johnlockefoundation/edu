@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NC Education Productivity Explorer — John Locke Foundation</title>
-<meta name="description" content="Interactive map of finance, staffing, student outcomes and cost-per-proficient-student ROI for 30 North Carolina school districts, using NC DPI data.">
+<meta name="description" content="Interactive map of finance, staffing, student outcomes and cost-per-proficient-student ROI for 115 North Carolina school districts, using NC DPI data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6b8a'/%3E%3Cpath d='M16 6.5l6.5 3.9v11.2L16 25.5l-6.5-3.9V10.4z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M16 10.2l3.4 2v6.6L16 20.8l-3.4-2v-6.6z' fill='%230d6b8a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -14,7 +14,7 @@
 <header class="topbar">
   <div class="titles">
     <h1>North Carolina Education Productivity Explorer</h1>
-    <p>30 districts &middot; finance FY2005&ndash;FY2025 &middot; outcomes 2025&ndash;26</p>
+    <p>115 districts &middot; finance FY2005&ndash;FY2025 &middot; outcomes 2025&ndash;26</p>
   </div>
   <div class="year-badge" aria-live="polite">
     <span id="yearLabel">ROI</span>
@@ -48,13 +48,7 @@
     </div>
 
     <div class="field">
-      <span class="label">District group <span class="muted">by OSP recipients</span></span>
-      <div class="chips" role="group" aria-label="Filter by district group">
-        <button class="chip is-on" data-group="all" aria-pressed="true">All <span>30</span></button>
-        <button class="chip" data-group="Large" aria-pressed="false">Large <span>10</span></button>
-        <button class="chip" data-group="Medium" aria-pressed="false">Medium <span>10</span></button>
-        <button class="chip" data-group="Small" aria-pressed="false">Small <span>10</span></button>
-      </div>
+      <span class="label">Coverage: all 115 districts</span><div hidden><button class="chip is-on" data-group="all" aria-pressed="true">All</button></div>
     </div>
 
     <div class="field">
@@ -65,7 +59,7 @@
     <div class="legend" aria-label="Color scale">
       <div class="legend-head">
         <span id="legendTitle">Cost per proficient student</span>
-        <span class="muted" id="legendNote">Relative to OSP group median</span>
+        <span class="muted" id="legendNote">Relative to statewide district median</span>
       </div>
       <div class="legend-strip" id="legendStrip" aria-hidden="true"></div>
       <div class="legend-ends"><span id="legendMin"></span><span id="legendMax"></span></div>
@@ -139,12 +133,12 @@
       <p><strong>ROI</strong> is FY2025 total per-pupil spending divided by the share of
       students reaching grade-level proficiency in 2025&ndash;26 &mdash; the cost of one
       proficient student. <em>Lower is better.</em> Measures are available for all students, students without disabilities, economically disadvantaged students and students not economically disadvantaged. Subgroup measures use district-wide spending, not subgroup-specific expenditures, and are comparative proxies rather than actual subgroup costs. Economic disadvantage is the NCDPI classification, not necessarily federal poverty status.</p>
-      <p>The ranking is ascending. Green indicates lower cost than the district’s own OSP group median, neutral indicates within 10% of that median, and red indicates higher cost. Darker colors indicate larger differences. These are unadjusted comparisons, not causal estimates of efficiency.</p>
+      <p>The ranking is ascending. Green indicates lower cost than the statewide district median, neutral indicates within 10% of that median, and red indicates higher cost. Darker colors indicate larger differences. These are unadjusted comparisons, not causal estimates of efficiency.</p>
       <p>State + local + federal per-pupil differs from the total by up to $1 because each
       component is rounded independently. District boundaries: U.S. Census Bureau TIGER/Line
-      2024; grey areas are North Carolina districts outside the 30-district study panel.</p>
-      <p><a href="data/ncdpi_osp_30districts_fy2005_2025.csv" download>Finance panel (CSV, 630 rows)</a>
-      &middot; <a href="data/osp_outcomes_merged_30districts.csv" download>Finance + outcomes, merged (CSV, 30 rows)</a></p>
+      2024; federal and tribal school systems are excluded.</p>
+      <p><a href="data/statewide_finance.csv" download>Finance panel (CSV, 2,415 rows)</a>
+      &middot; <a href="data/statewide_outcomes.csv" download>Outcomes by subgroup (CSV)</a></p>
     </div>
   </details>
   <p class="muted">NCDPI Statistical Profile (A6/A7) &amp; 2025&ndash;26 Disaggregated Performance &middot; TIGER/Line 2024 boundaries &middot; Figures as published, subject to revision</p>
