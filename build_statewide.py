@@ -41,19 +41,22 @@ old["rows"]=out
 geo=json.loads((root/"context.geojson").read_text())
 existing=json.loads((root/"districts.geojson").read_text())
 def norm(s):
-    return " ".join(w for w in re.findall("[a-z]+",s.lower()) if w not in {"county","city","public","school","schools","district","of","the","cs","system"})
+    return " ".join(w for w in re.findall("[a-z]+",s.lower()) if w not in {"county","city","public","school","schools","district","of","the","cs","system","board","education","graded"})
 aliases={"winston salem forsyth":"forsyth","nash":"nash rocky mount","elizabeth city pasquotank":"pasquotank","mount airy":"mount airy","roanoke rapids graded":"roanoke rapids","weldon":"weldon","chapel hill carrboro":"chapel hill carrboro","edenton chowan":"edenton chowan"}
 features=[]
+errors=[]
 used=set()
 for k,name in names.items():
     key=aliases.get(norm(name),norm(name))
     candidates=[f for f in geo["features"] if norm(f["properties"]["name"])==key]
     if len(candidates)!=1:
-        raise ValueError(f"Unresolved boundary {k}: {name} ({key})")
+        errors.append(f"Unresolved boundary {k}: {name} ({key})")
+        continue
     f=candidates[0]
     assert f["properties"]["name"] not in used
     used.add(f["properties"]["name"])
     features.append({"type":"Feature","geometry":f["geometry"],"properties":{"lea":k,"name":name,"group":"Statewide"}})
+assert not errors, "\n".join(errors)
 assert len(features)==115
 for filename,obj in [("panel.json",panel),("outcomes.json",old),("districts.geojson",{"type":"FeatureCollection","features":features})]:
     (root/filename).write_text(json.dumps(obj,separators=(",",":"),allow_nan=False))
