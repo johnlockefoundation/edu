@@ -760,7 +760,7 @@
     const y = Number(h.get("y"));
     if (y >= 2005 && y <= 2025) state.year = y;
     const g = h.get("g");
-    if (["all", "Large", "Medium", "Small"].includes(g)) state.group = g;
+    if (["all", "Large", "Medium", "Small", "Other"].includes(g)) state.group = g;
     const sc = h.get("s");
     if (sc === "fixed" || sc === "year") state.scale = sc;
     if (state.mode !== "finance") {
