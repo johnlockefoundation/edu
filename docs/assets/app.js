@@ -154,7 +154,7 @@
     const key = "roi-median|" + metric.id + "|" + group;
     if (DOMAIN.has(key)) return DOMAIN.get(key);
     const vals = DISTRICTS
-      .filter((d) => d.group === group)
+      
       .map((d) => roiFor(d.lea, metric))
       .filter((v) => v !== null && Number.isFinite(v))
       .sort((a, b) => a - b);
@@ -166,12 +166,12 @@
     return med;
   }
 
-  // Percent above the district's own OSP-group median, for this ROI measure.
+  // Percent above the district's own OSP-statewide district median, for this ROI measure.
   function roiExcess(lea, metric) {
     const d = BY_LEA[lea];
     if (!d) return null;
     const v = roiFor(lea, metric);
-    const med = roiMedian(d.group, metric);
+    const med = roiMedian("all", metric);
     if (v === null || med === null || !(med > 0)) return null;
     return (v / med - 1) * 100;
   }
@@ -179,12 +179,12 @@
   function roiRelativeText(lea, metric, short = false) {
     const ex = roiExcess(lea, metric);
     if (ex === null) return short ? "—" : "no comparison available";
-    if (ex <= 0) return short ? "≤ median" : "at or below the group median";
+    if (ex <= 0) return short ? "≤ median" : "at or below the statewide district median";
     return "+" + Math.round(ex) + "% vs median";
   }
 
   function groupAvg(group, year, metric) {
-    const vals = DISTRICTS.filter((d) => d.group === group)
+    const vals = DISTRICTS
       .map((d) => valueFor(d.lea, year, metric))
       .filter((v) => v !== null && Number.isFinite(v));
     return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
@@ -262,7 +262,7 @@
   }
 
   function visible(d) {
-    if (state.group !== "all" && d.group !== state.group) return false;
+    
     if (state.q && !d.name.toLowerCase().includes(state.q)) return false;
     return true;
   }
@@ -295,7 +295,7 @@
     const sub = state.mode === "outcomes" ? ` &middot; ${SUBGROUP_LABELS[state.subgroup]}` : "";
     const rel = state.mode === "roi" ? ` &middot; ${roiRelativeText(f.lea, state.metric, true)}` : "";
     return `<b>${f.name}</b><span>${state.metric.short}, ${periodLabel()}${sub}</span><br>` +
-      `<em>${shown}</em> <span>${f.group}${rel}</span>`;
+      `<em>${shown}</em> <span>${rel}</span>`;
   }
 
   function initMap(geojson, context) {
@@ -355,7 +355,7 @@
     strip.innerHTML = palette.map((c) => `<i style="background:${c}"></i>`).join("");
     $("legendTitle").textContent = state.metric.label;
     $("legendNote").textContent = state.mode === "roi"
-      ? `${periodLabel()} \u00b7 ${state.metric.population} \u00b7 % difference from OSP group median`
+      ? `${periodLabel()} \u00b7 ${state.metric.population} \u00b7 % difference from statewide district median`
       : state.mode === "outcomes"
         ? `${periodLabel()} \u00b7 ${SUBGROUP_LABELS[state.subgroup]}`
         : (state.scale === "year" ? `relative to FY${state.year}` : "fixed across all years");
@@ -434,7 +434,7 @@
 
     $("detail").hidden = false;
     $("detailName").textContent = d.name;
-    $("detailGroup").textContent = d.group;
+    $("detailGroup").hidden = true;
     $("detailLea").textContent = "LEA " + lea
       + (state.mode === "outcomes" ? ` \u00b7 ${SUBGROUP_LABELS[state.subgroup]}` : "");
     $("detailValue").textContent = v === null ? "\u2014" : state.metric.fmt(v);
@@ -447,7 +447,7 @@
     $("statGrid").innerHTML = stats
       .map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join("");
 
-    const gAvg = groupAvg(d.group, state.year, state.metric);
+    const gAvg = groupAvg("all", state.year, state.metric);
     const gEl = $("groupAvg");
     if (gAvg !== null && v !== null) {
       const cmp = v > gAvg ? "above" : v < gAvg ? "below" : "at";
@@ -455,7 +455,7 @@
         ? (cmp === "below" ? " · better value" : cmp === "above" ? " · worse value" : "")
         : "";
       gEl.hidden = false;
-      gEl.innerHTML = `<strong>${d.group} average:</strong> ${state.metric.fmt(gAvg)}`
+      gEl.innerHTML = `<strong>Statewide district average:</strong> ${state.metric.fmt(gAvg)}`
         + ` &nbsp;&middot;&nbsp; this district is ${state.metric.fmt(v)}`
         + ` (${cmp} avg${quality})`;
     } else {
@@ -529,13 +529,13 @@
     const show = (v) => v === null ? "suppressed" : pct(v);
     const fin = FIN_2025[lea] || {};
     const cost = roiFor(lea, metric);
-    const med = roiMedian(BY_LEA[lea].group, metric);
+    const med = roiMedian("all", metric);
     const glpLabel = "Proficient (GLP), " + metric.population;
     return [
       ["Spend / pupil, FY25", fin.total_per_pupil ? usd(fin.total_per_pupil) : "\u2014"],
       [glpLabel, show(rec.pct_glp)],
       ["Cost / proficient", cost === null ? "\u2014" : usd(cost)],
-      ["Group median", med === null ? "\u2014" : usd(med)],
+      ["Statewide median", med === null ? "\u2014" : usd(med)],
       ["vs median", roiRelativeText(lea, metric, true)],
       ["Students tested", int(rec.num_tested)],
       ["College/career ready", show(rec.pct_ccr)],
@@ -584,7 +584,7 @@
       v: VALS[lea][y] ? state.metric.get(VALS[lea][y]) : null,
     })).filter((p) => p.v !== null);
 
-    const gSeries = groupSeries(BY_LEA[lea].group, state.metric)
+    const gSeries = groupSeries("all", state.metric)
       .filter((p) => p.v !== null);
 
     const W = 300, H = 120, top = 10, bottom = 92;
@@ -631,14 +631,14 @@
       <p class="chart-note">
         <span style="color:#0d6b8a">\u2501</span> ${BY_LEA[lea].name}
         &nbsp;&middot;&nbsp;
-        <span style="color:#9aa9b5">\u2509</span> ${BY_LEA[lea].group} avg
+        <span style="color:#9aa9b5">\u2509</span> Statewide district avg
         &nbsp;&middot;&nbsp;
         ${state.metric.fmt(first.v)} \u2192 ${state.metric.fmt(last.v)}
       </p>`;
 
     $("trendTitle").textContent =
       `${state.metric.short}: ${state.metric.fmt(first.v)} \u2192 ${state.metric.fmt(last.v)}` +
-      ` (group avg ${state.metric.fmt(gFirst.v)} \u2192 ${state.metric.fmt(gLast.v)})`;
+      ` (statewide district avg ${state.metric.fmt(gFirst.v)} \u2192 ${state.metric.fmt(gLast.v)})`;
   }
 
   /* ---------- timeline ---------- */
@@ -760,7 +760,7 @@
     const y = Number(h.get("y"));
     if (y >= 2005 && y <= 2025) state.year = y;
     const g = h.get("g");
-    if (["all", "Large", "Medium", "Small", "Other"].includes(g)) state.group = g;
+    state.group = "all";
     const sc = h.get("s");
     if (sc === "fixed" || sc === "year") state.scale = sc;
     if (state.mode !== "finance") {
@@ -925,7 +925,7 @@
     poverty.style.cssText = "margin:24px 0;padding:16px;border:1px solid #dce3e8;border-radius:8px";
     const comparison = DISTRICTS.map(d => ({name:d.name,lea:d.lea,eds:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_eds")),non:roiFor(d.lea,ROI_METRICS.find(m=>m.id==="cpp_not_eds"))})).sort((a,b)=>(b.eds??-1)-(a.eds??-1));
     const maxCost = Math.max(1,...comparison.flatMap(d=>[d.eds,d.non]).filter(Number.isFinite));
-    poverty.innerHTML = '<h3>Cost per proficient assessment by economic status</h3><p>Orange: economically disadvantaged · Blue: not economically disadvantaged. District-wide spending divided by subgroup proficiency; not actual subgroup costs. All 30 study districts, sorted by EDS cost.</p>' + comparison.map(d=>'<div style="margin:12px 0"><strong>'+d.name+(ids.includes(d.lea)?" ★":"")+'</strong>'+[[d.eds,"#b66b35","EDS"],[d.non,"#287b9e","NOT EDS"]].map(([v,c,label])=>'<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0"><span style="width:65px">'+label+'</span><div style="flex:1"><div style="height:12px;background:'+c+';width:'+(v===null?0:v/maxCost*100)+'%"></div></div><span style="width:80px;text-align:right">'+(v===null?"Unavailable":usd(v))+'</span></div>').join("")+'</div>').join("");
+    poverty.innerHTML = '<h3>Cost per proficient assessment by economic status</h3><p>Orange: economically disadvantaged · Blue: not economically disadvantaged. District-wide spending divided by subgroup proficiency; not actual subgroup costs. All 115 districts, sorted by EDS cost.</p>' + comparison.map(d=>'<div style="margin:12px 0"><strong>'+d.name+(ids.includes(d.lea)?" ★":"")+'</strong>'+[[d.eds,"#b66b35","EDS"],[d.non,"#287b9e","NOT EDS"]].map(([v,c,label])=>'<div style="display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0"><span style="width:65px">'+label+'</span><div style="flex:1"><div style="height:12px;background:'+c+';width:'+(v===null?0:v/maxCost*100)+'%"></div></div><span style="width:80px;text-align:right">'+(v===null?"Unavailable":usd(v))+'</span></div>').join("")+'</div>').join("");
     section.appendChild(poverty);
     const show = on => {
       layout.hidden = on;
