@@ -24,7 +24,7 @@
 
 <section id="statewide" class="story" aria-label="Statewide findings">
 <style>
-.story{max-width:1500px;margin:0 auto;padding:24px;color:#1a1919;background:#fff;font-family:inherit}.story h2{font-size:clamp(24px,3vw,36px);margin:0 0 8px}.story h3{font-size:19px;margin:0 0 12px}.story p{line-height:1.5}.story-kpis,.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-card{border:1px solid #d8e1e8;border-radius:8px;padding:18px;min-width:0}.story-kpis .story-card{background:#d3e6f5}.story-kpis strong{display:block;font-size:30px}.story small{color:#52616d}.story svg{width:100%;height:auto;display:block}.story .bar{height:12px;border-radius:3px;background:#0d6b8a}.story .bar.bad{background:#b65045}.story .barline{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:8px}.story select{max-width:100%;padding:7px}.story a{color:#0d6b8a}.story .wide{grid-column:1/-1}.story .note{font-size:13px;color:#52616d}.story .point:focus{stroke:#111;stroke-width:3;outline:none}@media(max-width:760px){.story-grid,.story-kpis{grid-template-columns:1fr}.story{padding:14px}.story .wide{grid-column:auto}}
+html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district-explorer{height: min(850px,90vh);min-height:620px} @media(max-width:760px){#district-explorer{height:auto;min-height:0}#district-explorer .stage{min-height:480px}#district-explorer .panel{max-height:480px}} .story{max-width:1500px;margin:0 auto;padding:24px;color:#1a1919;background:#fff;font-family:inherit}.story h2{font-size:clamp(24px,3vw,36px);margin:0 0 8px}.story h3{font-size:19px;margin:0 0 12px}.story p{line-height:1.5}.story-kpis,.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-card{border:1px solid #d8e1e8;border-radius:8px;padding:18px;min-width:0}.story-kpis .story-card{background:#d3e6f5}.story-kpis strong{display:block;font-size:30px}.story small{color:#52616d}.story svg{width:100%;height:auto;display:block}.story .bar{height:12px;border-radius:3px;background:#0d6b8a}.story .bar.bad{background:#b65045}.story .barline{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:8px}.story select{max-width:100%;padding:7px}.story a{color:#0d6b8a}.story .wide{grid-column:1/-1}.story .note{font-size:13px;color:#52616d}.story .point:focus{stroke:#111;stroke-width:3;outline:none}@media(max-width:760px){.story-grid,.story-kpis{grid-template-columns:1fr}.story{padding:14px}.story .wide{grid-column:auto}}
 </style>
 <h2>What do North Carolina's education dollars deliver?</h2>
 <p>Explore spending, proficiency and staffing across all 115 traditional school districts.</p>
@@ -34,7 +34,7 @@
 <div class="story-grid">
 <article class="story-card wide"><h3>Does higher spending translate into better outcomes?</h3><div id="story-scatter"></div><p id="story-point" aria-live="polite" class="note">Select a district dot to see its results. Dot size reflects enrollment.</p></article>
 <article class="story-card"><h3>The education dollar: five lowest and five highest costs</h3><div id="story-rank"></div></article>
-<article class="story-card"><h3>Five lowest-ranked districts: the northeastern cluster</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map below. The ranking does not adjust for student needs or district size.</p></article>
+<article class="story-card"><h3>Five lowest-ranked districts</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map below. The ranking does not adjust for student needs or district size.</p></article>
 <article class="story-card"><h3>Beating the odds</h3><div id="story-poverty"></div><p class="note">Economic disadvantage share is based on reported assessments, not unique enrollment. The fitted line is descriptive, not causal.</p></article>
 <article class="story-card"><h3>Proficiency by economic status</h3><label for="story-district">District</label> <select id="story-district"></select><div id="story-subgroups"></div><p class="note">District-wide spending is not subgroup-specific spending.</p></article>
 <article class="story-card"><h3>21 years of school spending</h3><div id="story-history"></div><p class="note">Nominal dollars per pupil, weighted by ADM. Not inflation-adjusted. Historical outcomes are not available in this dataset.</p></article>
@@ -65,7 +65,7 @@
     <div class="field" id="subgroupField" hidden>
       <label for="subgroup">Student group</label>
       <select id="subgroup"></select>
-      <p class="hint">Outcomes are suppressed for groups smaller than 5 students.</p>
+      <p class="hint">Some outcome percentages are suppressed by NCDPI.</p>
     </div>
 
     <div class="field">
@@ -165,8 +165,8 @@
       <p>State + local + federal per-pupil differs from the total by up to $1 because each
       component is rounded independently. District boundaries: U.S. Census Bureau TIGER/Line
       2024; ROI and outcomes cover all 115 traditional districts.</p>
-      <p><a href="data/ncdpi_osp_30districts_fy2005_2025.csv" download>Finance panel (CSV, 630 rows)</a>
-      &middot; <a href="data/osp_outcomes_merged_30districts.csv" download>Finance + outcomes, merged (CSV, 30 rows)</a></p>
+      <p><a href="data/ncdpi_osp_30districts_fy2005_2025.csv" download>Original study finance panel (CSV, 630 rows)</a>
+      &middot; <a href="data/osp_outcomes_merged_30districts.csv" download>Original study merged panel (CSV, 30 rows)</a></p>
     </div>
   </details>
   <p class="muted">NCDPI Statistical Profile (A6/A7) &amp; 2025&ndash;26 Disaggregated Performance &middot; TIGER/Line 2024 boundaries &middot; Figures as published, subject to revision</p>
