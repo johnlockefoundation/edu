@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NC Education Productivity Explorer — John Locke Foundation</title>
-<meta name="description" content="Interactive map of finance, staffing, student outcomes and cost-per-proficient-student ROI for all 115 North Carolina school districts (ROI currently available for 30), using NC DPI data.">
+<meta name="description" content="Interactive map of finance, staffing, student outcomes and cost-per-proficient-student ROI for all 115 North Carolina school districts, using NC DPI data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6b8a'/%3E%3Cpath d='M16 6.5l6.5 3.9v11.2L16 25.5l-6.5-3.9V10.4z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M16 10.2l3.4 2v6.6L16 20.8l-3.4-2v-6.6z' fill='%230d6b8a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
@@ -22,7 +22,28 @@
   </div>
 </header>
 
-<main class="layout">
+<section id="statewide" class="story" aria-label="Statewide findings">
+<style>
+.story{max-width:1500px;margin:0 auto;padding:24px;color:#1a1919;background:#fff;font-family:inherit}.story h2{font-size:clamp(24px,3vw,36px);margin:0 0 8px}.story h3{font-size:19px;margin:0 0 12px}.story p{line-height:1.5}.story-kpis,.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-card{border:1px solid #d8e1e8;border-radius:8px;padding:18px;min-width:0}.story-kpis .story-card{background:#d3e6f5}.story-kpis strong{display:block;font-size:30px}.story small{color:#52616d}.story svg{width:100%;height:auto;display:block}.story .bar{height:12px;border-radius:3px;background:#0d6b8a}.story .bar.bad{background:#b65045}.story .barline{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:8px}.story select{max-width:100%;padding:7px}.story a{color:#0d6b8a}.story .wide{grid-column:1/-1}.story .note{font-size:13px;color:#52616d}.story .point:focus{stroke:#111;stroke-width:3;outline:none}@media(max-width:760px){.story-grid,.story-kpis{grid-template-columns:1fr}.story{padding:14px}.story .wide{grid-column:auto}}
+</style>
+<h2>What do North Carolina's education dollars deliver?</h2>
+<p>Explore spending, proficiency and staffing across all 115 traditional school districts.</p>
+<div id="story-status" role="status">Loading statewide data…</div>
+<div id="story-content" hidden>
+<div class="story-kpis" id="story-kpis"></div>
+<div class="story-grid">
+<article class="story-card wide"><h3>Does higher spending translate into better outcomes?</h3><div id="story-scatter"></div><p id="story-point" aria-live="polite" class="note">Select a district dot to see its results. Dot size reflects enrollment.</p></article>
+<article class="story-card"><h3>The education dollar: five lowest and five highest costs</h3><div id="story-rank"></div></article>
+<article class="story-card"><h3>Five lowest-ranked districts: the northeastern cluster</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map below. The ranking does not adjust for student needs or district size.</p></article>
+<article class="story-card"><h3>Beating the odds</h3><div id="story-poverty"></div><p class="note">Economic disadvantage share is based on reported assessments, not unique enrollment. The fitted line is descriptive, not causal.</p></article>
+<article class="story-card"><h3>Proficiency by economic status</h3><label for="story-district">District</label> <select id="story-district"></select><div id="story-subgroups"></div><p class="note">District-wide spending is not subgroup-specific spending.</p></article>
+<article class="story-card"><h3>21 years of school spending</h3><div id="story-history"></div><p class="note">Nominal dollars per pupil, weighted by ADM. Not inflation-adjusted. Historical outcomes are not available in this dataset.</p></article>
+<article class="story-card"><h3>Staffing and district size</h3><div id="story-staff"></div><p class="note">Students per teacher position, not classroom size. District enrollment may affect spending through economies of scale.</p></article>
+</div>
+<p class="note">Source: NC DPI A6/A7 FY2025 and 2025–26 assessment results. Cost per proficient equivalent = per-pupil expenditure divided by grade-level proficiency rate. This is a descriptive proxy, not actual cost per unique proficient student or a causal efficiency estimate.</p>
+</div><a href="#district-explorer">Explore the district map and full rankings ↓</a>
+</section>
+<main class="layout" id="district-explorer">
 
   <aside class="panel" aria-label="Controls and rankings">
 
@@ -143,7 +164,7 @@
       <p>The ROI ranking includes only districts with verified outcome data. The ranking is ascending. Green indicates lower cost than the district’s own OSP group median, neutral indicates within 10% of that median, and red indicates higher cost. Darker colors indicate larger differences. These are unadjusted comparisons, not causal estimates of efficiency.</p>
       <p>State + local + federal per-pupil differs from the total by up to $1 because each
       component is rounded independently. District boundaries: U.S. Census Bureau TIGER/Line
-      2024; ROI and outcomes are currently available for the original 30-district study panel; the remaining 85 districts have finance and staffing data but no verified outcomes yet.</p>
+      2024; ROI and outcomes cover all 115 traditional districts.</p>
       <p><a href="data/ncdpi_osp_30districts_fy2005_2025.csv" download>Finance panel (CSV, 630 rows)</a>
       &middot; <a href="data/osp_outcomes_merged_30districts.csv" download>Finance + outcomes, merged (CSV, 30 rows)</a></p>
     </div>
@@ -153,5 +174,41 @@
 
 <script src="assets/vendor/leaflet.js"></script>
 <script src="assets/app.js"></script>
+<script>
+(async function(){
+const el=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}), pct=n=>n.toFixed(1)+'%', esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{
+const [p,o]=await Promise.all(['panel','outcomes'].map(n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
+const names=new Map(p.districts.map(d=>[d.lea,d.name])), outcomes=new Map(o.rows.map(r=>[r[0]+':'+r[1],r]));
+const d=p.rows.filter(r=>r[1]===2025).map(r=>{const a=outcomes.get(r[0]+':ALL'),e=outcomes.get(r[0]+':EDS'),n=outcomes.get(r[0]+':NOT_EDS');return {id:r[0],name:names.get(r[0]),adm:r[2],sp:r[4],teachers:r[9],glp:a?.[8],eds:e?.[8],non:n?.[8],poverty:e&&a&&a[2]>0?100*e[2]/a[2]:null,roi:a?.[8]>0?r[4]*100/a[8]:null}}), ranked=d.filter(x=>Number.isFinite(x.roi)).sort((a,b)=>a.roi-b.roi);
+if(!ranked.length)throw Error('No matched outcomes');
+const weighted=rows=>rows.reduce((s,r)=>s+r[2]*r[4],0)/rows.reduce((s,r)=>s+r[2],0), med=ranked[Math.floor(ranked.length/2)].roi;
+el('story-kpis').innerHTML=[[money(weighted(p.rows.filter(r=>r[1]===2025))),'Statewide spending per pupil'],[money(med),'Median district cost per proficient equivalent'],[(ranked.at(-1).roi/ranked[0].roi).toFixed(1)+'×','Highest vs. lowest cost']].map(([v,l])=>'<div class="story-card"><strong>'+v+'</strong>'+l+'</div>').join('');
+const bars=(items,max,bad=false)=>items.map(x=>'<div class="barline"><span>'+esc(x.name)+'</span><strong>'+esc(x.label)+'</strong></div><div class="bar '+(bad?'bad':'')+'" style="width:'+Math.max(0,Math.min(100,x.value/max*100))+'%"></div>').join('');
+const high=ranked.slice(-5).reverse(), low=ranked.slice(0,5), rb=x=>({name:x.name,value:x.roi,label:money(x.roi)});
+el('story-rank').innerHTML=bars(low.map(rb),high[0].roi)+'<hr>'+bars(high.map(rb),high[0].roi,true);
+el('story-ne').innerHTML=high.map(x=>'<p><strong>'+esc(x.name)+'</strong><br>'+money(x.sp)+' per pupil · '+pct(x.glp)+' proficient</p>').join('');
+function scatter(id,rows,xkey,ykey,xlabel,ylabel,trend=false){
+const v=rows.filter(x=>Number.isFinite(x[xkey])&&Number.isFinite(x[ykey])), W=640,H=330,L=65,R=20,T=20,B=55;
+const xmin=0,xmax=xkey==='sp'?Math.ceil(Math.max(...v.map(x=>x[xkey]))/5000)*5000:xkey==='adm'?Math.ceil(Math.max(...v.map(x=>x[xkey]))/50000)*50000:100, ymax=ykey==='ratio'?Math.ceil(Math.max(...v.map(x=>x[ykey]))/5)*5:100;
+const X=x=>L+x/xmax*(W-L-R),Y=y=>H-B-y/ymax*(H-T-B);
+let g='';for(let i=0;i<=4;i++){let a=i/4;g+='<path d="M'+L+' '+Y(a*ymax)+'H'+(W-R)+'" stroke="#dce4e9"/><text x="'+(L-8)+'" y="'+(Y(a*ymax)+4)+'" text-anchor="end">'+Math.round(a*ymax)+'</text><text x="'+X(a*xmax)+'" y="'+(H-B+18)+'" text-anchor="middle">'+(xkey==='sp'?money(a*xmax):Math.round(a*xmax).toLocaleString())+'</text>'}
+if(trend){const mx=v.reduce((s,x)=>s+x[xkey],0)/v.length,my=v.reduce((s,x)=>s+x[ykey],0)/v.length,b=v.reduce((s,x)=>s+(x[xkey]-mx)*(x[ykey]-my),0)/v.reduce((s,x)=>s+(x[xkey]-mx)**2,0),lo=Math.min(...v.map(x=>x[xkey])),hi=Math.max(...v.map(x=>x[xkey]));g+='<path d="M'+X(lo)+' '+Y(my+b*(lo-mx))+'L'+X(hi)+' '+Y(my+b*(hi-mx))+'" stroke="#1a1919" stroke-dasharray="5 4" fill="none"/>'}
+g+=v.map(x=>'<circle class="point" tabindex="0" role="button" data-id="'+x.id+'" cx="'+X(x[xkey])+'" cy="'+Y(x[ykey])+'" r="'+Math.min(9,3+Math.sqrt(x.adm)/70)+'" fill="'+(high.includes(x)?'#b65045':low.includes(x)?'#26764c':'#0d6b8a')+'" opacity=".72" aria-label="'+esc(x.name)+'"><title>'+esc(x.name)+' — '+money(x.sp)+' per pupil; '+pct(x.glp)+' proficient</title></circle>').join('');
+el(id).innerHTML='<svg viewBox="0 0 '+W+' '+H+'" font-size="11" fill="#52616d" aria-label="'+esc(xlabel+' versus '+ylabel)+'">'+g+'<text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle">'+xlabel+'</text><text transform="translate(14 '+(H/2)+') rotate(-90)" text-anchor="middle">'+ylabel+'</text></svg>';
+el(id).querySelectorAll('.point').forEach(c=>{const show=()=>{let x=d.find(q=>q.id===c.dataset.id);el('story-district').value=x.id;sub();el('story-point').textContent=x.name+' — '+money(x.sp)+' per pupil; '+pct(x.glp)+' proficient; '+money(x.roi)+' per proficient equivalent.'};c.addEventListener('click',show);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});
+}
+scatter('story-scatter',ranked,'sp','glp','Spending per pupil','Grade-level proficiency (%)');
+scatter('story-poverty',ranked,'poverty','glp','Disadvantaged share of assessments (%)','Grade-level proficiency (%)',true);
+el('story-district').innerHTML=[...ranked].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');
+function sub(){const x=d.find(q=>q.id===el('story-district').value);el('story-subgroups').innerHTML=bars([{name:'Economically disadvantaged',value:x.eds,label:Number.isFinite(x.eds)?pct(x.eds):'Not reported'},{name:'Not economically disadvantaged',value:x.non,label:Number.isFinite(x.non)?pct(x.non):'Not reported'}].filter(q=>Number.isFinite(q.value)),100)}
+el('story-district').value=ranked[0].id;el('story-district').addEventListener('change',sub);sub();
+const years=Array.from({length:21},(_,i)=>2005+i).map(y=>({y,v:weighted(p.rows.filter(r=>r[1]===y))})),max=Math.ceil(Math.max(...years.map(x=>x.v))/5000)*5000;
+el('story-history').innerHTML='<svg viewBox="0 0 640 260" font-size="12" fill="#52616d">'+[0,.5,1].map(f=>'<path d="M65 '+(220-200*f)+'H620" stroke="#dce4e9"/><text x="58" y="'+(224-200*f)+'" text-anchor="end">'+money(max*f)+'</text>').join('')+'<polyline fill="none" stroke="#0d6b8a" stroke-width="3" points="'+years.map((x,i)=>(65+i*27.5)+','+(220-200*x.v/max)).join(' ')+'"/>'+years.filter((x,i)=>i%5===0).map(x=>'<text x="'+(65+(x.y-2005)*27.5)+'" y="245" text-anchor="middle">'+x.y+'</text>').join('')+'</svg><p>'+money(years[0].v)+' in FY2005 → '+money(years.at(-1).v)+' in FY2025</p>';
+const staff=ranked.filter(x=>x.teachers>0).map(x=>({...x,ratio:x.adm/x.teachers}));scatter('story-staff',staff,'adm','ratio','District enrollment (ADM)','Students per teacher position');
+el('story-content').hidden=false;el('story-status').textContent=ranked.length+' districts with matched finance and outcomes.';
+}catch(e){el('story-status').textContent='Statewide summary could not load. The district explorer remains available.';console.error(e)}
+})();
+</script>
 </body>
 </html>
