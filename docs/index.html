@@ -138,7 +138,7 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
 <article class="story-card"><h3>Beating the odds</h3><div id="story-poverty"></div><p class="note">Economic disadvantage share is based on reported assessments, not unique enrollment. The fitted line is descriptive, not causal.</p></article>
 <article class="story-card"><h3>Proficiency by economic status</h3><label for="story-district">District</label> <select id="story-district"></select><div id="story-subgroups"></div><p class="note">District-wide spending is not subgroup-specific spending.</p></article>
 <article class="story-card"><h3>21 years of school spending</h3><div id="story-history"></div><p class="note">Nominal dollars per pupil, weighted by ADM. Not inflation-adjusted. Historical outcomes are not available in this dataset.</p></article>
-<article class="story-card"><h3>Staffing and district size</h3><div id="story-staff"></div><p class="note">Students per teacher position, not classroom size. District enrollment may affect spending through economies of scale.</p></article>
+<article class="story-card"><h3>Students per teacher vs. students per administrator</h3><div id="story-staff"></div><p class="note">Both measures use average daily membership (ADM) divided by reported staff positions. Students per teacher is not classroom size.</p></article>
 </div>
 <p class="note">Source: NC DPI A6/A7 FY2025 and 2025–26 assessment results. Cost per proficient equivalent = per-pupil expenditure divided by grade-level proficiency rate. This is a descriptive proxy, not actual cost per unique proficient student or a causal efficiency estimate.</p>
 </div><a href="#district-explorer">Back to district map and full rankings ↑</a>
@@ -180,7 +180,7 @@ const el=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString(
 try{
 const [p,o]=await Promise.all(['panel','outcomes'].map(n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})));
 const names=new Map(p.districts.map(d=>[d.lea,d.name])), outcomes=new Map(o.rows.map(r=>[r[0]+':'+r[1],r]));
-const d=p.rows.filter(r=>r[1]===2025).map(r=>{const a=outcomes.get(r[0]+':ALL'),e=outcomes.get(r[0]+':EDS'),n=outcomes.get(r[0]+':NOT_EDS');return {id:r[0],name:names.get(r[0]),adm:r[2],sp:r[4],teachers:r[9],glp:a?.[8],eds:e?.[8],non:n?.[8],poverty:e&&a&&a[2]>0?100*e[2]/a[2]:null,roi:a?.[8]>0?r[4]*100/a[8]:null}}), ranked=d.filter(x=>Number.isFinite(x.roi)).sort((a,b)=>a.roi-b.roi);
+const d=p.rows.filter(r=>r[1]===2025).map(r=>{const a=outcomes.get(r[0]+':ALL'),e=outcomes.get(r[0]+':EDS'),n=outcomes.get(r[0]+':NOT_EDS');return {id:r[0],name:names.get(r[0]),adm:r[2],sp:r[4],teachers:r[9],admin:r[10],glp:a?.[8],eds:e?.[8],non:n?.[8],poverty:e&&a&&a[2]>0?100*e[2]/a[2]:null,roi:a?.[8]>0?r[4]*100/a[8]:null}}), ranked=d.filter(x=>Number.isFinite(x.roi)).sort((a,b)=>a.roi-b.roi);
 if(!ranked.length)throw Error('No matched outcomes');
 const weighted=rows=>rows.reduce((s,r)=>s+r[2]*r[4],0)/rows.reduce((s,r)=>s+r[2],0), med=ranked[Math.floor(ranked.length/2)].roi;
 el('story-kpis').innerHTML=[[money(weighted(p.rows.filter(r=>r[1]===2025))),'Statewide spending per pupil'],[money(med),'Median district cost per proficient equivalent'],[(ranked.at(-1).roi/ranked[0].roi).toFixed(1)+'×','Highest vs. lowest cost']].map(([v,l])=>'<div class="story-card"><strong>'+v+'</strong>'+l+'</div>').join('');
@@ -190,7 +190,7 @@ el('story-rank').innerHTML=bars(low.map(rb),high[0].roi)+'<hr>'+bars(high.map(rb
 el('story-ne').innerHTML=high.map(x=>'<p><strong>'+esc(x.name)+'</strong><br>'+money(x.sp)+' per pupil · '+pct(x.glp)+' proficient</p>').join('');
 function scatter(id,rows,xkey,ykey,xlabel,ylabel,trend=false){
 const v=rows.filter(x=>Number.isFinite(x[xkey])&&Number.isFinite(x[ykey])), W=640,H=330,L=65,R=20,T=20,B=55;
-const xmin=0,xmax=xkey==='sp'?Math.ceil(Math.max(...v.map(x=>x[xkey]))/5000)*5000:xkey==='adm'?Math.ceil(Math.max(...v.map(x=>x[xkey]))/50000)*50000:100, ymax=ykey==='ratio'?Math.ceil(Math.max(...v.map(x=>x[ykey]))/5)*5:100;
+const xmin=0,xmax=xkey==='sp'?Math.ceil(Math.max(...v.map(x=>x[xkey]))/5000)*5000:xkey==='adm'?Math.ceil(Math.max(...v.map(x=>x[xkey]))/50000)*50000:xkey==='teacherRatio'?Math.ceil(Math.max(...v.map(x=>x[xkey]))/5)*5:100, ymax=ykey==='ratio'?Math.ceil(Math.max(...v.map(x=>x[ykey]))/5)*5:ykey==='adminRatio'?Math.ceil(Math.max(...v.map(x=>x[ykey]))/100)*100:100;
 const X=x=>L+x/xmax*(W-L-R),Y=y=>H-B-y/ymax*(H-T-B);
 let g='';for(let i=0;i<=4;i++){let a=i/4;g+='<path d="M'+L+' '+Y(a*ymax)+'H'+(W-R)+'" stroke="#dce4e9"/><text x="'+(L-8)+'" y="'+(Y(a*ymax)+4)+'" text-anchor="end">'+Math.round(a*ymax)+'</text><text x="'+X(a*xmax)+'" y="'+(H-B+18)+'" text-anchor="middle">'+(xkey==='sp'?money(a*xmax):Math.round(a*xmax).toLocaleString())+'</text>'}
 if(trend){const mx=v.reduce((s,x)=>s+x[xkey],0)/v.length,my=v.reduce((s,x)=>s+x[ykey],0)/v.length,b=v.reduce((s,x)=>s+(x[xkey]-mx)*(x[ykey]-my),0)/v.reduce((s,x)=>s+(x[xkey]-mx)**2,0),lo=Math.min(...v.map(x=>x[xkey])),hi=Math.max(...v.map(x=>x[xkey]));g+='<path d="M'+X(lo)+' '+Y(my+b*(lo-mx))+'L'+X(hi)+' '+Y(my+b*(hi-mx))+'" stroke="#1a1919" stroke-dasharray="5 4" fill="none"/>'}
@@ -206,7 +206,7 @@ function sub(){const x=d.find(q=>q.id===el('story-district').value);el('story-su
 el('story-district').value=ranked[0].id;el('story-district').addEventListener('change',sub);sub();
 const years=Array.from({length:21},(_,i)=>2005+i).map(y=>({y,v:weighted(p.rows.filter(r=>r[1]===y))})),max=Math.ceil(Math.max(...years.map(x=>x.v))/5000)*5000;
 el('story-history').innerHTML='<svg viewBox="0 0 640 260" font-size="12" fill="#52616d">'+[0,.5,1].map(f=>'<path d="M65 '+(220-200*f)+'H620" stroke="#dce4e9"/><text x="58" y="'+(224-200*f)+'" text-anchor="end">'+money(max*f)+'</text>').join('')+'<polyline fill="none" stroke="#0d6b8a" stroke-width="3" points="'+years.map((x,i)=>(65+i*27.5)+','+(220-200*x.v/max)).join(' ')+'"/>'+years.filter((x,i)=>i%5===0).map(x=>'<text x="'+(65+(x.y-2005)*27.5)+'" y="245" text-anchor="middle">'+x.y+'</text>').join('')+'</svg><p>'+money(years[0].v)+' in FY2005 → '+money(years.at(-1).v)+' in FY2025</p>';
-const staff=ranked.filter(x=>x.teachers>0).map(x=>({...x,ratio:x.adm/x.teachers}));scatter('story-staff',staff,'adm','ratio','District enrollment (ADM)','Students per teacher position');
+const staff=ranked.filter(x=>x.teachers>0&&x.admin>0).map(x=>({...x,teacherRatio:x.adm/x.teachers,adminRatio:x.adm/x.admin}));scatter('story-staff',staff,'teacherRatio','adminRatio','Students per teacher position','Students per administrator position');
 el('story-content').hidden=false;el('story-status').textContent=ranked.length+' districts with matched finance and outcomes.';
 }catch(e){el('story-status').textContent='Statewide summary could not load. The district explorer remains available.';console.error(e)}
 })();
