@@ -55,16 +55,7 @@ html body {display:block!important;overflow-y:auto!important;height:auto!importa
       <p class="hint">Some outcome percentages are suppressed by NCDPI.</p>
     </div>
 
-    <div class="field">
-      <span class="label">District group <span class="muted">by OSP recipients</span></span>
-      <div class="chips" role="group" aria-label="Filter by district group">
-        <button class="chip is-on" data-group="all" aria-pressed="true">All <span>115</span></button>
-        <button class="chip" data-group="Large" aria-pressed="false">Large <span>10</span></button>
-        <button class="chip" data-group="Medium" aria-pressed="false">Medium <span>10</span></button>
-        <button class="chip" data-group="Small" aria-pressed="false">Small <span>10</span></button>
-        <button class="chip" data-group="Other" aria-pressed="false">Other <span>85</span></button>
-      </div>
-    </div>
+
 
     <div class="field">
       <label for="search">Find a district</label>
@@ -74,7 +65,7 @@ html body {display:block!important;overflow-y:auto!important;height:auto!importa
     <div class="legend" aria-label="Color scale">
       <div class="legend-head">
         <span id="legendTitle">Cost per proficient student</span>
-        <span class="muted" id="legendNote">Relative to OSP group median</span>
+        <span class="muted" id="legendNote">Relative to statewide district median</span>
       </div>
       <div class="legend-strip" id="legendStrip" aria-hidden="true"></div>
       <div class="legend-ends"><span id="legendMin"></span><span id="legendMax"></span></div>
@@ -170,7 +161,7 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
       <p><strong>ROI</strong> is FY2025 total per-pupil spending divided by the share of
       students reaching grade-level proficiency in 2025&ndash;26 &mdash; the cost of one
       proficient student. <em>Lower is better.</em> Measures are available for all students, students without disabilities, economically disadvantaged students and students not economically disadvantaged. Subgroup measures use district-wide spending, not subgroup-specific expenditures, and are comparative proxies rather than actual subgroup costs. Economic disadvantage is the NCDPI classification, not necessarily federal poverty status.</p>
-      <p>The ROI ranking includes only districts with verified outcome data. The ranking is ascending. Green indicates lower cost than the district’s own OSP group median, neutral indicates within 10% of that median, and red indicates higher cost. Darker colors indicate larger differences. These are unadjusted comparisons, not causal estimates of efficiency.</p>
+      <p>The ROI ranking includes only districts with verified outcome data. The ranking is ascending. Green indicates lower cost than the statewide district median, neutral indicates within 10% of that median, and red indicates higher cost. Darker colors indicate larger differences. These are unadjusted comparisons, not causal estimates of efficiency.</p>
       <p>State + local + federal per-pupil differs from the total by up to $1 because each
       component is rounded independently. District boundaries: U.S. Census Bureau TIGER/Line
       2024; ROI and outcomes cover all 115 traditional districts.</p>
