@@ -28,28 +28,8 @@ html body {display:block!important;overflow-y:auto!important;height:auto!importa
     <small id="syLabel">FY2025 &rarr; 2025&ndash;26</small>
   </div>
 </header>
+<nav aria-label="Page sections" style="padding:8px 22px;background:white;border-bottom:1px solid #e3e8ed"><a href="#statewide" style="color:#0d6b8a;font-weight:600">View statewide analysis ↓</a></nav>
 
-<section id="statewide" class="story" aria-label="Statewide findings">
-<style>
-html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district-explorer{height: min(850px,90vh);min-height:620px} @media(max-width:760px){#district-explorer{height:auto;min-height:0}#district-explorer .stage{min-height:480px}#district-explorer .panel{max-height:480px}} .story{max-width:1500px;margin:0 auto;padding:24px;color:#1a1919;background:#fff;font-family:inherit}.story h2{font-size:clamp(24px,3vw,36px);margin:0 0 8px}.story h3{font-size:19px;margin:0 0 12px}.story p{line-height:1.5}.story-kpis,.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-card{border:1px solid #d8e1e8;border-radius:8px;padding:18px;min-width:0}.story-kpis .story-card{background:#d3e6f5}.story-kpis strong{display:block;font-size:30px}.story small{color:#52616d}.story svg{width:100%;height:auto;display:block}.story .bar{height:12px;border-radius:3px;background:#0d6b8a}.story .bar.bad{background:#b65045}.story .barline{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:8px}.story select{max-width:100%;padding:7px}.story a{color:#0d6b8a}.story .wide{grid-column:1/-1}.story .note{font-size:13px;color:#52616d}.story .point:focus{stroke:#111;stroke-width:3;outline:none}@media(max-width:760px){.story-grid,.story-kpis{grid-template-columns:1fr}.story{padding:14px}.story .wide{grid-column:auto}}
-</style>
-<h2>What do North Carolina's education dollars deliver?</h2>
-<p>Explore spending, proficiency and staffing across all 115 traditional school districts.</p>
-<div id="story-status" role="status">Loading statewide data…</div>
-<div id="story-content" hidden>
-<div class="story-kpis" id="story-kpis"></div>
-<div class="story-grid">
-<article class="story-card wide"><h3>Does higher spending translate into better outcomes?</h3><div id="story-scatter"></div><p id="story-point" aria-live="polite" class="note">Select a district dot to see its results. Dot size reflects enrollment.</p></article>
-<article class="story-card"><h3>The education dollar: five lowest and five highest costs</h3><div id="story-rank"></div></article>
-<article class="story-card"><h3>Five lowest-ranked districts</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map below. The ranking does not adjust for student needs or district size.</p></article>
-<article class="story-card"><h3>Beating the odds</h3><div id="story-poverty"></div><p class="note">Economic disadvantage share is based on reported assessments, not unique enrollment. The fitted line is descriptive, not causal.</p></article>
-<article class="story-card"><h3>Proficiency by economic status</h3><label for="story-district">District</label> <select id="story-district"></select><div id="story-subgroups"></div><p class="note">District-wide spending is not subgroup-specific spending.</p></article>
-<article class="story-card"><h3>21 years of school spending</h3><div id="story-history"></div><p class="note">Nominal dollars per pupil, weighted by ADM. Not inflation-adjusted. Historical outcomes are not available in this dataset.</p></article>
-<article class="story-card"><h3>Staffing and district size</h3><div id="story-staff"></div><p class="note">Students per teacher position, not classroom size. District enrollment may affect spending through economies of scale.</p></article>
-</div>
-<p class="note">Source: NC DPI A6/A7 FY2025 and 2025–26 assessment results. Cost per proficient equivalent = per-pupil expenditure divided by grade-level proficiency rate. This is a descriptive proxy, not actual cost per unique proficient student or a causal efficiency estimate.</p>
-</div><a href="#district-explorer">Explore the district map and full rankings ↓</a>
-</section>
 <main class="layout" id="district-explorer">
 
   <aside class="panel" aria-label="Controls and rankings">
@@ -151,6 +131,28 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
   </section>
 
 </main>
+<section id="statewide" class="story" aria-label="Statewide findings">
+<style>
+html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district-explorer{height: min(850px,90vh);min-height:620px} @media(max-width:760px){#district-explorer{height:auto;min-height:0}#district-explorer .stage{min-height:480px}#district-explorer .panel{max-height:480px}} .story{max-width:1500px;margin:0 auto;padding:24px;color:#1a1919;background:#fff;font-family:inherit}.story h2{font-size:clamp(24px,3vw,36px);margin:0 0 8px}.story h3{font-size:19px;margin:0 0 12px}.story p{line-height:1.5}.story-kpis,.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-card{border:1px solid #d8e1e8;border-radius:8px;padding:18px;min-width:0}.story-kpis .story-card{background:#d3e6f5}.story-kpis strong{display:block;font-size:30px}.story small{color:#52616d}.story svg{width:100%;height:auto;display:block}.story .bar{height:12px;border-radius:3px;background:#0d6b8a}.story .bar.bad{background:#b65045}.story .barline{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:8px}.story select{max-width:100%;padding:7px}.story a{color:#0d6b8a}.story .wide{grid-column:1/-1}.story .note{font-size:13px;color:#52616d}.story .point:focus{stroke:#111;stroke-width:3;outline:none}@media(max-width:760px){.story-grid,.story-kpis{grid-template-columns:1fr}.story{padding:14px}.story .wide{grid-column:auto}}
+</style>
+<h2>What do North Carolina's education dollars deliver?</h2>
+<p>Explore spending, proficiency and staffing across all 115 traditional school districts.</p>
+<div id="story-status" role="status">Loading statewide data…</div>
+<div id="story-content" hidden>
+<div class="story-kpis" id="story-kpis"></div>
+<div class="story-grid">
+<article class="story-card wide"><h3>Does higher spending translate into better outcomes?</h3><div id="story-scatter"></div><p id="story-point" aria-live="polite" class="note">Select a district dot to see its results. Dot size reflects enrollment.</p></article>
+<article class="story-card"><h3>The education dollar: five lowest and five highest costs</h3><div id="story-rank"></div></article>
+<article class="story-card"><h3>Five lowest-ranked districts</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map below. The ranking does not adjust for student needs or district size.</p></article>
+<article class="story-card"><h3>Beating the odds</h3><div id="story-poverty"></div><p class="note">Economic disadvantage share is based on reported assessments, not unique enrollment. The fitted line is descriptive, not causal.</p></article>
+<article class="story-card"><h3>Proficiency by economic status</h3><label for="story-district">District</label> <select id="story-district"></select><div id="story-subgroups"></div><p class="note">District-wide spending is not subgroup-specific spending.</p></article>
+<article class="story-card"><h3>21 years of school spending</h3><div id="story-history"></div><p class="note">Nominal dollars per pupil, weighted by ADM. Not inflation-adjusted. Historical outcomes are not available in this dataset.</p></article>
+<article class="story-card"><h3>Staffing and district size</h3><div id="story-staff"></div><p class="note">Students per teacher position, not classroom size. District enrollment may affect spending through economies of scale.</p></article>
+</div>
+<p class="note">Source: NC DPI A6/A7 FY2025 and 2025–26 assessment results. Cost per proficient equivalent = per-pupil expenditure divided by grade-level proficiency rate. This is a descriptive proxy, not actual cost per unique proficient student or a causal efficiency estimate.</p>
+</div><a href="#district-explorer">Back to district map and full rankings ↑</a>
+</section>
+
 
 <footer class="foot">
   <details class="about">
