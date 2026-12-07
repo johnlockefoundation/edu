@@ -8,7 +8,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6b8a'/%3E%3Cpath d='M16 6.5l6.5 3.9v11.2L16 25.5l-6.5-3.9V10.4z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M16 10.2l3.4 2v6.6L16 20.8l-3.4-2v-6.6z' fill='%230d6b8a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/vendor/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
-</head>
+<style>
+html body {display:block!important;overflow-y:auto!important;height:auto!important;min-height:100vh;grid-template-rows:none!important}
+#statewide {position:relative;z-index:2;isolation:isolate;display:block;width:100%;height:auto;overflow:visible}
+#district-explorer {position:relative!important;inset:auto!important;z-index:1;isolation:isolate;clear:both;display:grid;height: min(850px,90vh);min-height:620px}
+#district-explorer .stage {position:relative;overflow:hidden;min-width:0}
+#district-explorer #map {position:relative!important;inset:auto!important;z-index:0;min-height:350px}
+@media(max-width:760px){#district-explorer{display:flex;flex-direction:column;height:auto;min-height:0}#district-explorer .stage{height:520px;min-height:480px}#district-explorer .panel{max-height:480px}}
+</style></head>
 <body>
 
 <header class="topbar">
