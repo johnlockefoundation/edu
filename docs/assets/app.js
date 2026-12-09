@@ -16,8 +16,8 @@
   const pct = (v) => v.toFixed(1) + "%";
   const dec1 = (v) => v.toFixed(1);
 
-  const staffRatio = (v) => v.toFixed(4);
-  const perPupil = (v, key) => Number.isFinite(v[key]) && v[key] >= 0 && Number.isFinite(v.adm) && v.adm > 0 ? v[key] / v.adm : null;
+  const staffRatio = (v) => v.toFixed(1) + ":1";
+  const pupilsPerStaff = (v, key) => Number.isFinite(v[key]) && v[key] > 0 && Number.isFinite(v.adm) && v.adm > 0 ? v.adm / v[key] : null;
 
   const METRICS = [
     { id: "tpp", label: "Total per-pupil spending", short: "Total / pupil", fmt: usd,
@@ -41,16 +41,16 @@
       hint: "Average daily membership, the enrollment base NCDPI uses.", get: (v) => v.adm },
     { id: "exp", label: "Total expenditures", short: "Total spending", fmt: usd,
       hint: "Current expenditures from all funding sources.", get: (v) => v.total_expenditures },
-    { id: "per", label: "Personnel per pupil", short: "Personnel / pupil", fmt: staffRatio,
-      hint: "All staff positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "grand_total_personnel") },
-    { id: "tea", label: "Teachers per pupil", short: "Teachers / pupil", fmt: staffRatio,
-      hint: "Classroom teacher positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "total_teachers") },
-    { id: "admin", label: "Administrators per pupil", short: "Administrators / pupil", fmt: staffRatio,
-      hint: "School and central-office administrator positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "total_admin") },
-    { id: "pro", label: "Professionals per pupil", short: "Professionals / pupil", fmt: staffRatio,
-      hint: "Instructional and student-support professional positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "total_professionals") },
-    { id: "oth", label: "Other personnel per pupil", short: "Other personnel / pupil", fmt: staffRatio,
-      hint: "Teacher assistant, clerical and other staff positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "others") },
+    { id: "per", label: "Students per personnel position", short: "Student:personnel position ratio", fmt: staffRatio,
+      hint: "Average daily membership (ADM) divided by all staff positions.", get: (v) => pupilsPerStaff(v, "grand_total_personnel") },
+    { id: "tea", label: "Students per teacher", short: "Student:teacher ratio", fmt: staffRatio,
+      hint: "Average daily membership (ADM) divided by classroom teacher positions.", get: (v) => pupilsPerStaff(v, "total_teachers") },
+    { id: "admin", label: "Students per administrator", short: "Student:administrator ratio", fmt: staffRatio,
+      hint: "Average daily membership (ADM) divided by school and central-office administrator positions.", get: (v) => pupilsPerStaff(v, "total_admin") },
+    { id: "pro", label: "Students per professional", short: "Student:professional ratio", fmt: staffRatio,
+      hint: "Average daily membership (ADM) divided by instructional and student-support professional positions.", get: (v) => pupilsPerStaff(v, "total_professionals") },
+    { id: "oth", label: "Students per other staff member", short: "Student:other staff member ratio", fmt: staffRatio,
+      hint: "Average daily membership (ADM) divided by teacher assistant, clerical and other staff positions.", get: (v) => pupilsPerStaff(v, "others") },
   ];
 
   // 2025-26 outcome metrics, all taken from the ALL subjects / ALL grades /
