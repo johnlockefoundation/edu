@@ -219,47 +219,46 @@
     return `${y - 1}\u2013${String(y).slice(2)}`;
   }
 
+  // Same district-median-relative scale for every map measure.
   function scaleFor(metric) {
-    const key = metric.id + "|" + state.scale + (state.scale === "year" ? "|" + state.year : "")
+    const fixed = state.mode === "finance" && state.scale === "fixed";
+    const key = "median-scale|" + metric.id + "|" + (fixed ? "fixed" : state.year)
       + (state.mode === "outcomes" ? "|" + state.subgroup : "");
     if (DOMAIN.has(key)) return DOMAIN.get(key);
-
     const vals = [];
     const add = (lea, y) => {
       const v = valueFor(lea, y, metric);
-      if (v !== null && Number.isFinite(v)) vals.push(v);
+      if (Number.isFinite(v)) vals.push(v);
     };
-    if (state.scale === "year") {
-      DISTRICTS.forEach((d) => add(d.lea, state.year));
-    } else {
-      DISTRICTS.forEach((d) => YEARS.forEach((y) => add(d.lea, y)));
-    }
-    vals.sort((a, b) => a - b);
-    const min = vals[0], max = vals[vals.length - 1];
-    const breaks = [];
-    if (state.scale === "fixed") {
-      // equal intervals: shows absolute growth across years
-      for (let i = 1; i < 7; i++) breaks.push(min + (i * (max - min)) / 7);
-    } else {
-      for (let i = 1; i < 7; i++) breaks.push(vals[Math.floor((vals.length * i) / 7)]);
-    }
-    const out = { min, max, breaks, reverse: !!metric.lowerIsBetter, roi: metric.mode === "roi" };
-    DOMAIN.set(key, out);
+    DISTRICTS.forEach(d => fixed ? YEARS.forEach(y => add(d.lea, y)) : add(d.lea, state.year));
+    vals.sort((a,b)=>a-b);
+    const n = vals.length;
+    const median = n ? (vals[Math.floor((n-1)/2)] + vals[Math.floor(n/2)])/2 : null;
+    const out = {median,fixed};
+    DOMAIN.set(key,out);
     return out;
   }
 
+  function medianDifference(v, median) {
+    if (!Number.isFinite(v) || !Number.isFinite(median)) return null;
+    if (median === 0) return v === 0 ? 0 : v > 0 ? Infinity : -Infinity;
+    return (v-median)/Math.abs(median)*100;
+  }
+
   function colorFor(lea, v, d, metric) {
-    if (v === null) return "#f1f4f6";
-    if (d.roi) {
-      const ex = roiExcess(lea, metric);
-      if (ex === null) return "#f1f4f6";
-      let i = 0;
-      while (i < ROI_STEPS.length && ex >= ROI_STEPS[i]) i++;
-      return ROI_PALETTE[i];
-    }
+    const ex = medianDifference(v,d.median);
+    if (ex === null) return "#f1f4f6";
     let i = 0;
-    while (i < d.breaks.length && v >= d.breaks[i]) i++;
-    return (metric.mode === "outcomes" ? OUTPUT_PALETTE : PALETTE)[i];
+    while (i < ROI_STEPS.length && ex >= ROI_STEPS[i]) i++;
+    return ROI_PALETTE[i];
+  }
+
+  function medianRelativeText(v, metric) {
+    const ex = medianDifference(v,scaleFor(metric).median);
+    if (ex === null) return "No median comparison";
+    if (!Number.isFinite(ex)) return ex > 0 ? "Above zero median" : "Below zero median";
+    if (Math.abs(ex)<0.5) return "At median";
+    return (ex>0?"+":"") + Math.round(ex) + "% vs median";
   }
 
   function visible(d) {
@@ -294,7 +293,7 @@
     const v = valueFor(f.lea, state.year, state.metric);
     const shown = v === null ? "\u2014" : state.metric.fmt(v);
     const sub = state.mode === "outcomes" ? ` &middot; ${SUBGROUP_LABELS[state.subgroup]}` : "";
-    const rel = state.mode === "roi" ? ` &middot; ${roiRelativeText(f.lea, state.metric, true)}` : "";
+    const rel = ` &middot; ${medianRelativeText(v, state.metric)}`;
     return `<b>${f.name}</b><span>${state.metric.short}, ${periodLabel()}${sub}</span><br>` +
       `<em>${shown}</em> <span>${rel}</span>`;
   }
@@ -352,16 +351,14 @@
   function renderLegend() {
     const d = scaleFor(state.metric);
     const strip = $("legendStrip");
-    const palette = d.roi ? ROI_PALETTE : state.mode === "outcomes" ? OUTPUT_PALETTE : PALETTE;
-    strip.innerHTML = palette.map((c) => `<i style="background:${c}"></i>`).join("");
+    strip.innerHTML = ROI_PALETTE.map((c) => `<i style="background:${c}"></i>`).join("");
     $("legendTitle").textContent = state.metric.label;
-    $("legendNote").textContent = state.mode === "roi"
-      ? `${periodLabel()} \u00b7 ${state.metric.population} \u00b7 % difference from statewide district median`
-      : state.mode === "outcomes"
-        ? `${periodLabel()} \u00b7 ${SUBGROUP_LABELS[state.subgroup]}`
-        : (state.scale === "year" ? `relative to FY${state.year}` : "fixed across all years");
-    $("legendMin").textContent = d.roi ? "50%+ below median" : state.metric.fmt(d.min);
-    $("legendMax").textContent = d.roi ? "50%+ above median" : state.metric.fmt(d.max);
+    const basis = d.fixed ? "FY2005–2025 district-year median" : "statewide district median";
+    const group = state.mode === "roi" ? state.metric.population : state.mode === "outcomes" ? SUBGROUP_LABELS[state.subgroup] : "";
+    const median = Number.isFinite(d.median) ? state.metric.fmt(d.median) : "unavailable";
+    $("legendNote").textContent = [periodLabel(),group,basis+": "+median,"Gray = within 10%; colors show relative magnitude, not quality"].filter(Boolean).join(" · ");
+    $("legendMin").textContent = d.median === 0 ? "Below median" : "50%+ below median";
+    $("legendMax").textContent = d.median === 0 ? "Above median" : "50%+ above median";
   }
 
   /* ---------- detail ---------- */
