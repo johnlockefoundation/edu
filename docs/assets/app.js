@@ -16,7 +16,7 @@
   const pct = (v) => v.toFixed(1) + "%";
   const dec1 = (v) => v.toFixed(1);
 
-  const staffRatio = (v) => v.toFixed(1) + ":1";
+  const staffRatio = (v) => int(v) + ":1";
   const pupilsPerStaff = (v, key) => Number.isFinite(v[key]) && v[key] > 0 && Number.isFinite(v.adm) && v.adm > 0 ? v.adm / v[key] : null;
 
   const METRICS = [
