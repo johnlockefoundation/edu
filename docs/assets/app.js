@@ -60,8 +60,6 @@
       hint: "Achievement level 3 or above (GLP), all subjects and grades, 2025–26.", get: (v) => v.pct_glp },
     { id: "ccr", label: "College & career ready", short: "College/career ready", fmt: pct, mode: "outcomes", field: "pct_ccr",
       hint: "Achievement levels 4 and 5 (CCR), all subjects and grades, 2025–26.", get: (v) => v.pct_ccr },
-    { id: "nprof", label: "Not proficient", short: "Not proficient", fmt: pct, mode: "outcomes", field: "pct_notprof",
-      hint: "Achievement levels 1 and 2, all subjects and grades, 2025–26.", get: (v) => v.pct_notprof },
     { id: "l3", label: "Achievement level 3", short: "Level 3", fmt: pct, mode: "outcomes", field: "pct_l3",
       hint: "Percent at level 3, all subjects and grades, 2025–26.", get: (v) => v.pct_l3 },
     { id: "l4", label: "Achievement level 4", short: "Level 4", fmt: pct, mode: "outcomes", field: "pct_l4",
@@ -250,7 +248,7 @@
     if (ex === null) return "#f1f4f6";
     let i = 0;
     while (i < ROI_STEPS.length && ex >= ROI_STEPS[i]) i++;
-    return ROI_PALETTE[i];
+    return (metric.mode === "outcomes" ? ROI_PALETTE[ROI_PALETTE.length - 1 - i] : ROI_PALETTE[i]);
   }
 
   function medianRelativeText(v, metric) {
@@ -351,12 +349,13 @@
   function renderLegend() {
     const d = scaleFor(state.metric);
     const strip = $("legendStrip");
-    strip.innerHTML = ROI_PALETTE.map((c) => `<i style="background:${c}"></i>`).join("");
+    const palette = state.mode === "outcomes" ? [...ROI_PALETTE].reverse() : ROI_PALETTE;
+    strip.innerHTML = palette.map((c) => `<i style="background:${c}"></i>`).join("");
     $("legendTitle").textContent = state.metric.label;
     const basis = d.fixed ? "FY2005–2025 district-year median" : "statewide district median";
     const group = state.mode === "roi" ? state.metric.population : state.mode === "outcomes" ? SUBGROUP_LABELS[state.subgroup] : "";
     const median = Number.isFinite(d.median) ? state.metric.fmt(d.median) : "unavailable";
-    $("legendNote").textContent = [periodLabel(),group,basis+": "+median,"Gray = within 10%; colors show relative magnitude, not quality"].filter(Boolean).join(" · ");
+    $("legendNote").textContent = [periodLabel(),group,basis+": "+median,"Gray = within 10%"].filter(Boolean).join(" · ");
     $("legendMin").textContent = d.median === 0 ? "Below median" : "50%+ below median";
     $("legendMax").textContent = d.median === 0 ? "Above median" : "50%+ above median";
   }
