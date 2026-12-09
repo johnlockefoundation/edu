@@ -15,6 +15,21 @@ html body {display:block!important;overflow-y:auto!important;height:auto!importa
 #district-explorer .stage {position:relative;overflow:hidden;min-width:0}
 #district-explorer #map {position:relative!important;inset:auto!important;z-index:0;min-height:350px}
 @media(max-width:760px){#district-explorer{display:flex;flex-direction:column;height:auto;min-height:0}#district-explorer .stage{height:520px;min-height:480px}#district-explorer .panel{max-height:480px}}
+
+#district-explorer {grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#district-explorer .panel {min-width:0;order:0;gap:12px;overflow-y:auto;max-height:none}
+#district-explorer .stage {order:1;height:auto;min-height:0}
+#district-explorer .detail {position:static;inset:auto;width:100%;max-height:none;overflow:visible;flex-shrink:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;animation:none}
+#district-explorer .detail header h2 {font-size:21px;padding:0}
+#district-explorer .stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#district-explorer .map-controls {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;padding:12px;background:white;border:1px solid var(--line);border-radius:8px;flex-shrink:0}
+#district-explorer .map-controls .legend {grid-column:1/-1;display:flex}
+#district-explorer .map-controls .legend-scale {margin-top:0}
+#district-explorer .district-sankey {margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#district-explorer .district-sankey figcaption {font-weight:650;font-size:14px;margin-bottom:6px}
+#district-explorer .sankey-scroll {overflow-x:auto}
+#district-explorer .district-sankey svg {display:block;width:100%;min-width:340px;height:auto}
+@media(max-width:760px){#district-explorer{display:flex;height:auto}#district-explorer .stage{order:0;height:540px;min-height:0}#district-explorer .panel{order:1;max-height:none!important;overflow:visible}#district-explorer .map-controls{grid-template-columns:1fr;gap:6px}#district-explorer .map-controls .legend{grid-column:1}#district-explorer #map{min-height:220px}}
 </style></head>
 <body>
 
@@ -32,8 +47,36 @@ html body {display:block!important;overflow-y:auto!important;height:auto!importa
 
 <main class="layout" id="district-explorer">
 
-  <aside class="panel" aria-label="Controls and rankings">
+  <aside class="panel" aria-label="District details">
+    <div class="field">
+      <label for="districtSelect">County / school district</label>
+      <select id="districtSelect" aria-label="Select a school district"></select>
+      <p class="hint">Select a district here or click the map.</p>
+    </div>
+    <article id="detail" class="detail" hidden aria-live="polite">
+      <header>
+        <h2 id="detailName"></h2>
+        <div class="detail-meta">
+          <span class="pill" id="detailGroup"></span>
+          <span class="muted" id="detailLea"></span>
+        </div>
+      </header>
+      <div class="detail-value">
+        <strong id="detailValue"></strong>
+        <span id="detailMetric"></span>
+      </div>
+      <dl class="stat-grid" id="statGrid"></dl>
+      <p class="group-avg" id="groupAvg" hidden></p>
+      <figure class="trend">
+        <figcaption><span id="trendTitle">Trend, FY2005&ndash;FY2025</span></figcaption>
+        <div id="chart"></div>
+      </figure>
+      <figure class="district-sankey" id="districtSankey"></figure>
+    </article>
+  </aside>
 
+  <section class="stage" aria-label="Map and time controls">
+    <div class="map-controls">
     <div class="field">
       <span class="label">Education productivity</span>
       <div class="chips" role="group" aria-label="Productivity subviews">
@@ -57,10 +100,6 @@ html body {display:block!important;overflow-y:auto!important;height:auto!importa
 
 
 
-    <div class="field">
-      <label for="search">Find a district</label>
-      <input id="search" type="search" placeholder="Start typing a name…" autocomplete="off">
-    </div>
 
     <div class="legend" aria-label="Color scale">
       <div class="legend-head">
@@ -75,37 +114,12 @@ html body {display:block!important;overflow-y:auto!important;height:auto!importa
       </div>
     </div>
 
-    <section class="rank" aria-labelledby="rankTitle">
-      <h2 id="rankTitle">Ranking <span class="muted" id="rankYear"></span></h2>
-      <ol id="rankList" class="rank-list"></ol>
-    </section>
 
-  </aside>
-
-  <section class="stage" aria-label="Map and time controls">
+    </div>
     <div id="map" role="application" aria-label="Choropleth map of North Carolina school districts"></div>
 
-    <article id="detail" class="detail" hidden aria-live="polite">
-      <button class="detail-close" id="detailClose" aria-label="Close district details">&times;</button>
-      <header>
-        <h2 id="detailName"></h2>
-        <div class="detail-meta">
-          <span class="pill" id="detailGroup"></span>
-          <span class="muted" id="detailLea"></span>
-        </div>
-      </header>
-      <div class="detail-value">
-        <strong id="detailValue"></strong>
-        <span id="detailMetric"></span>
-        <span class="rank-badge" id="detailRank"></span>
-      </div>
-      <dl class="stat-grid" id="statGrid"></dl>
-      <p class="group-avg" id="groupAvg" hidden></p>
-      <figure class="trend">
-        <figcaption><span id="trendTitle">Trend, FY2005&ndash;FY2025</span></figcaption>
-        <div id="chart"></div>
-      </figure>
-    </article>
+
+
 
     <div class="timeline" id="timeline">
       <button id="play" class="play" aria-label="Play through years" aria-pressed="false">
@@ -134,14 +148,14 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
 <article class="story-card" id="school-funding" style="margin:18px 0"><h3>School funding: where the money comes from</h3><label for="funding-district">District</label> <select id="funding-district"></select><div id="funding-flow"></div><p class="note">FY2025 current expenditures by funding source (NC DPI A7). Dollar amounts are estimated from rounded per-pupil figures multiplied by ADM. State spending uses the detailed FY2025 PRC workbook when available; local and federal spending use A7 estimates. These sources have different reporting scopes.</p><p class="note"><a href="https://www.dpi.nc.gov/districts-schools/district-operations/financial-and-business-services/demographics-and-finances">NC DPI expenditure reports and accounting definitions</a></p></article><div class="story-grid">
 <article class="story-card wide"><h3>Does higher spending translate into better outcomes?</h3><div id="story-scatter"></div><p id="story-point" aria-live="polite" class="note">Select a district dot to see its results. Dot size reflects enrollment.</p></article>
 <article class="story-card"><h3>The education dollar: five lowest and five highest costs</h3><div id="story-rank"></div></article>
-<article class="story-card"><h3>Five lowest-ranked districts</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map below. The ranking does not adjust for student needs or district size.</p></article>
+<article class="story-card"><h3>Five lowest-ranked districts</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map above. The ranking does not adjust for student needs or district size.</p></article>
 <article class="story-card"><h3>Beating the odds</h3><div id="story-poverty"></div><p class="note">Economic disadvantage share is based on reported assessments, not unique enrollment. The fitted line is descriptive, not causal.</p></article>
 <article class="story-card"><h3>Proficiency by economic status</h3><label for="story-district">District</label> <select id="story-district"></select><div id="story-subgroups"></div><p class="note">District-wide spending is not subgroup-specific spending.</p></article>
 <article class="story-card"><h3>21 years of school spending</h3><div id="story-history"></div><p class="note">Nominal dollars per pupil, weighted by ADM. Not inflation-adjusted. Historical outcomes are not available in this dataset.</p></article>
 <article class="story-card"><h3>Students per teacher vs. students per administrator</h3><div id="story-staff"></div><p class="note">Both measures use average daily membership (ADM) divided by reported staff positions. Students per teacher is not classroom size.</p></article>
 </div>
 <p class="note">Source: NC DPI A6/A7 FY2025 and 2025–26 assessment results. Cost per proficient equivalent = per-pupil expenditure divided by grade-level proficiency rate. This is a descriptive proxy, not actual cost per unique proficient student or a causal efficiency estimate.</p>
-</div><a href="#district-explorer">Back to district map and full rankings ↑</a>
+</div><a href="#district-explorer">Back to district map ↑</a>
 </section>
 
 

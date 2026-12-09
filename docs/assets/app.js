@@ -154,7 +154,7 @@
     const key = "roi-median|" + metric.id + "|" + group;
     if (DOMAIN.has(key)) return DOMAIN.get(key);
     const vals = DISTRICTS
-      
+
       .map((d) => roiFor(d.lea, metric))
       .filter((v) => v !== null && Number.isFinite(v))
       .sort((a, b) => a - b);
@@ -262,7 +262,7 @@
   }
 
   function visible(d) {
-    
+
     if (state.q && !d.name.toLowerCase().includes(state.q)) return false;
     return true;
   }
@@ -363,51 +363,15 @@
     $("legendMax").textContent = d.roi ? "50%+ above median" : state.metric.fmt(d.max);
   }
 
-  /* ---------- ranking ---------- */
-
-  function renderRanking() {
-    const list = $("rankList");
-    const rev = scaleFor(state.metric).reverse;
-    const rows = filtered()
-      .map((d) => ({ d, v: valueFor(d.lea, state.year, state.metric) }))
-      .filter((r) => r.v !== null && Number.isFinite(r.v))
-      .sort((a, b) => rev ? a.v - b.v : b.v - a.v);
-
-    $("rankYear").textContent = periodLabel();
-    if (!rows.length) {
-      list.innerHTML = `<li class="rank-empty">No districts match.</li>`;
-      return;
-    }
-    const best = rows[0].v || 1;
-    list.innerHTML = rows.map((r, i) => {
-      const width = rev
-        ? Math.max(2, Math.min(100, (best / r.v) * 100))
-        : Math.max(2, (r.v / best) * 100);
-      return `
-      <li>
-        <button class="rank-item${r.d.lea === state.selected ? " is-sel" : ""}" data-lea="${r.d.lea}">
-          <span class="rank-num">${i + 1}</span>
-          <span class="rank-name">${r.d.name}</span>
-          <span class="rank-val">${state.metric.fmt(r.v)}</span>
-          <span class="rank-bar"><i style="width:${width}%"></i></span>
-        </button>
-      </li>`;
-    }).join("");
-  }
-
   /* ---------- detail ---------- */
 
   function select(lea, pan) {
     if (!BY_LEA[lea] || !visible(BY_LEA[lea])) return;
-    state.selected = state.selected === lea ? null : lea;
-    if (state.selected) {
-      openDetail(lea);
-      if (pan) ensureVisible(lea);
-    } else {
-      closeDetail();
-    }
+    state.selected = lea;
+    $("districtSelect").value = lea;
+    openDetail(lea);
+    if (pan) ensureVisible(lea);
     refreshStyles();
-    renderRanking();
     syncHash();
   }
 
@@ -427,19 +391,14 @@
     const rec = recordFor(lea);
     if (!rec) { closeDetail(); return; }
     const v = valueFor(lea, state.year, state.metric);
-    const rows = filtered()
-      .map((x) => valueFor(x.lea, state.year, state.metric))
-      .filter((x) => x !== null)
-      .sort((a, b) => b - a);
-
     $("detail").hidden = false;
+    $("districtSelect").value = lea;
     $("detailName").textContent = d.name;
     $("detailGroup").hidden = true;
     $("detailLea").textContent = "LEA " + lea
       + (state.mode === "outcomes" ? ` \u00b7 ${SUBGROUP_LABELS[state.subgroup]}` : "");
     $("detailValue").textContent = v === null ? "\u2014" : state.metric.fmt(v);
     $("detailMetric").textContent = state.metric.label + ", " + periodLabel();
-    $("detailRank").textContent = v === null ? "suppressed" : `#${rows.indexOf(v) + 1} of ${rows.length}`;
 
     const stats = state.mode === "roi" ? roiStats(rec, lea, state.metric)
       : state.mode === "outcomes" ? outcomeStats(rec)
@@ -463,6 +422,7 @@
     }
 
     renderFundingChart(lea);
+    renderDistrictSankey(lea);
     if (state.mode === "roi") renderRoiNote();
     else if (state.mode === "outcomes") renderSubgroupChart(lea);
     else renderChart(lea);
@@ -496,6 +456,50 @@
     }).join('');
     const label = values.map(d => d.name + ' ' + pct(d.value / total * 100)).join(', ');
     el.innerHTML += '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="' + label + '">' + arcs + '<text x="60" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">' + usd(total) + '</text><text x="60" y="72" text-anchor="middle" font-size="10" fill="currentColor">per pupil</text></svg><div style="flex:1;min-width:125px">' + values.map(d => '<div style="display:flex;align-items:center;gap:6px;margin:6px 0;font-size:12px"><span style="width:10px;height:10px;border-radius:2px;background:' + d.color + '"></span><span>' + d.name + '</span><strong style="margin-left:auto">' + pct(d.value / total * 100) + '</strong><span>' + usd(d.value) + '</span></div>').join('') + '</div></div><p class="chart-note">Shares of current expenditures, based on rounded per-pupil amounts.</p>';
+  }
+
+
+  let districtPrograms = null;
+
+  function renderDistrictSankey(lea) {
+    const el = $("districtSankey"), r = FIN_2025[lea];
+    el.innerHTML = '<figcaption>School funding flows · FY2025</figcaption>';
+    if (!r || ![r.adm,r.state_per_pupil,r.local_per_pupil,r.federal_per_pupil].every(Number.isFinite)) {
+      el.innerHTML += '<p class="chart-note">Funding data unavailable.</p>';
+      return;
+    }
+    const escape = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const money = n => Math.round(n).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+    const detail = districtPrograms?.rows[String(lea).padStart(3,"0")];
+    const programTotal = detail?.reduce((s,v)=>s+v,0)*1000;
+    const hasPrograms = Number.isFinite(programTotal) && programTotal>0;
+    const a7State = r.state_per_pupil*r.adm;
+    const sources = [
+      {name:"State",value:hasPrograms?programTotal:a7State,color:"#377da3",parts:hasPrograms?detail.map((v,i)=>[districtPrograms.categories[i],v*1000]):[["State spending (no detail)",a7State]]},
+      {name:"Local",value:r.local_per_pupil*r.adm,color:"#749db7",parts:[["Local spending (no detail)",r.local_per_pupil*r.adm]]},
+      {name:"Federal",value:r.federal_per_pupil*r.adm,color:"#b39a72",parts:[["Federal spending (no detail)",r.federal_per_pupil*r.adm]]}
+    ];
+    const total = sources.reduce((s,d)=>s+d.value,0);
+    if (!(total>0)) {el.innerHTML+='<p class="chart-note">Funding data unavailable.</p>';return;}
+    const scale=180/total, width=460;
+    let paths="", labels="", sy=25, dy=25;
+    const ribbon=(x1,y1,x2,y2,h,c,desc)=>'<path d="M'+x1+' '+y1+' C'+((x1+x2)/2)+' '+y1+','+((x1+x2)/2)+' '+y2+','+x2+' '+y2+' L'+x2+' '+(y2+h)+' C'+((x1+x2)/2)+' '+(y2+h)+','+((x1+x2)/2)+' '+(y1+h)+','+x1+' '+(y1+h)+'Z" fill="'+c+'" opacity=".55"><title>'+escape(desc)+'</title></path>';
+    const node=(x,y,h,c)=>'<rect x="'+x+'" y="'+y+'" width="7" height="'+Math.max(1,h)+'" fill="'+c+'"/>';
+    sources.forEach(s=>{
+      const h=s.value*scale, mid=sy+h/2;
+      paths+=node(114,sy,h,s.color)+ribbon(121,sy,186,sy,h,s.color,s.name+': '+money(s.value))+node(186,sy,h,s.color);
+      labels+='<text x="108" y="'+(mid-8)+'" text-anchor="end">'+s.name+' '+(s.value/total*100).toFixed(1)+'%<tspan x="108" dy="13" font-weight="600">'+money(s.value)+'</tspan></text>';
+      labels+='<text x="189" y="'+(mid+4)+'" text-anchor="middle" font-size="10" font-weight="600" stroke="white" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+money(s.value)+'</text>';
+      let inner=sy;
+      s.parts.filter(([_,v])=>v>0).forEach(([name,v])=>{
+        const t=v*scale, center=dy+t/2;
+        paths+=ribbon(193,inner,262,dy,t,s.color,name+': '+money(v))+node(262,dy,t,s.color);
+        labels+='<text x="275" y="'+(center-3)+'">'+escape(name)+'<tspan x="275" dy="13" font-weight="600">'+money(v)+'</tspan></text>';
+        inner+=t;dy+=t+32;
+      });
+      sy+=h+36;
+    });
+    el.innerHTML+='<p class="chart-note">Total shown: <strong>'+money(total)+'</strong></p><div class="sankey-scroll"><svg viewBox="0 0 '+width+' '+Math.max(sy,dy,260)+'" role="img" aria-label="Funding sources and spending destinations with dollar amounts" font-size="11" fill="currentColor">'+paths+labels+'</svg></div><p class="chart-note">State: '+(hasPrograms?'FY2025 program workbook ('+money(programTotal)+'); A7 estimate '+money(a7State):'A7 estimate; program detail unavailable')+'. Local and federal: A7 per-pupil estimates × ADM. Reporting scopes differ. Sankey always shows FY2025.</p>';
   }
 
   function financeStats(rec) {
@@ -650,7 +654,6 @@
     $("syLabel").textContent = schoolYear(state.year);
     renderLegend();
     refreshStyles();
-    renderRanking();
     if (state.selected) openDetail(state.selected);
     syncHash();
   }
@@ -725,7 +728,6 @@
     applyMode();
     renderLegend();
     refreshStyles();
-    renderRanking();
     if (state.selected) openDetail(state.selected);
     syncHash();
   }
@@ -734,6 +736,7 @@
 
   function refreshStyles() {
     if (LAYER) LAYER.setStyle(styleFor);
+    if(state.selected) LEA_LAYER.get(state.selected)?.bringToFront();
   }
 
   function syncHash() {
@@ -785,8 +788,7 @@
       $("metricHint").textContent = state.metric.hint;
       renderLegend();
       refreshStyles();
-      renderRanking();
-      if (state.selected) openDetail(state.selected);
+        if (state.selected) openDetail(state.selected);
       syncHash();
     });
     $("metricHint").textContent = state.metric.hint;
@@ -803,8 +805,7 @@
       DOMAIN.clear();
       renderLegend();
       refreshStyles();
-      renderRanking();
-      if (state.selected) openDetail(state.selected);
+        if (state.selected) openDetail(state.selected);
       syncHash();
     });
 
@@ -820,60 +821,18 @@
           closeDetail();
         }
         refreshStyles();
-        renderRanking();
-        if (state.selected) openDetail(state.selected);
+            if (state.selected) openDetail(state.selected);
         syncHash();
       });
     });
 
-    $("search").addEventListener("input", (e) => {
-      state.q = e.target.value.trim().toLowerCase();
-      refreshStyles();
-      renderRanking();
-    });
+    $("districtSelect").addEventListener("change", (e) => select(e.target.value, true));
 
-    document.querySelectorAll(".legend-scale button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (state.scale === btn.dataset.scale) return;
-        state.scale = btn.dataset.scale;
-        document.querySelectorAll(".legend-scale button").forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle("is-on", on);
-          b.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-        renderLegend();
-        refreshStyles();
-        syncHash();
-      });
-    });
-
-    $("rankList").addEventListener("click", (e) => {
-      const btn = e.target.closest(".rank-item");
-      if (btn) select(btn.dataset.lea, true);
-    });
-    $("rankList").addEventListener("mouseover", (e) => {
-      const btn = e.target.closest(".rank-item");
-      if (!btn || hoverLea) return;
-      const layer = LEA_LAYER.get(btn.dataset.lea);
-      if (layer) {
-        layer.setStyle({ weight: 2, color: "#0b2b3a" });
-        layer.bringToFront();
-      }
-    });
-    $("rankList").addEventListener("mouseout", (e) => {
-      const btn = e.target.closest(".rank-item");
-      if (!btn) return;
-      const layer = LEA_LAYER.get(btn.dataset.lea);
-      if (layer && !hoverLea) layer.setStyle(styleFor(layer.feature));
-    });
-
-    $("detailClose").addEventListener("click", () => select(state.selected, false));
 
     $("year").addEventListener("input", (e) => setYear(e.target.value));
     $("play").addEventListener("click", togglePlay);
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && state.selected) select(state.selected, false);
       if (e.key === " " && document.activeElement === document.body) {
         e.preventDefault(); togglePlay();
       }
@@ -885,8 +844,7 @@
       DOMAIN.clear();
       renderLegend();
       refreshStyles();
-      renderRanking();
-      if (state.selected) { openDetail(state.selected); ensureVisible(state.selected); }
+        if (state.selected) { openDetail(state.selected); ensureVisible(state.selected); }
       else closeDetail();
     });
   }
@@ -980,15 +938,18 @@
     DISTRICTS.forEach((d) => { BY_LEA[d.lea] = d; });
     GEO = geo;
 
+    $("districtSelect").innerHTML = [...DISTRICTS].sort((a,b)=>a.name.localeCompare(b.name)).map(d=>`<option value="${d.lea}">${d.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</option>`).join("");
     readHash();
+    if (!state.selected) state.selected = $("districtSelect").value;
+    $("districtSelect").value = state.selected;
     $("year").value = state.year;
     applyMode();
 
     initMap(geo, context);
+    fetch('data/state-programs-2025.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{districtPrograms=data;if(state.selected)renderDistrictSankey(state.selected)}).catch(()=>{});
     wire();
     try { initNortheast(); } catch (err) { console.error(err); }
     renderLegend();
-    renderRanking();
 
     if (state.selected) {
       openDetail(state.selected);
