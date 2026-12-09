@@ -16,6 +16,9 @@
   const pct = (v) => v.toFixed(1) + "%";
   const dec1 = (v) => v.toFixed(1);
 
+  const staffRatio = (v) => v.toFixed(4);
+  const perPupil = (v, key) => Number.isFinite(v[key]) && v[key] >= 0 && Number.isFinite(v.adm) && v.adm > 0 ? v[key] / v.adm : null;
+
   const METRICS = [
     { id: "tpp", label: "Total per-pupil spending", short: "Total / pupil", fmt: usd,
       hint: "All funds: state, local and federal.", get: (v) => v.total_per_pupil },
@@ -38,18 +41,16 @@
       hint: "Average daily membership, the enrollment base NCDPI uses.", get: (v) => v.adm },
     { id: "exp", label: "Total expenditures", short: "Total spending", fmt: usd,
       hint: "Current expenditures from all funding sources.", get: (v) => v.total_expenditures },
-    { id: "per", label: "Total personnel", short: "Personnel", fmt: int,
-      hint: "All positions funded from all sources.", get: (v) => v.grand_total_personnel },
-    { id: "tea", label: "Teachers", short: "Teachers", fmt: int,
-      hint: "Classroom teacher positions.", get: (v) => v.total_teachers },
-    { id: "admin", label: "Administrators", short: "Administrators", fmt: int,
-      hint: "School and central-office administrators.", get: (v) => v.total_admin },
-    { id: "pro", label: "Professionals", short: "Professionals", fmt: int,
-      hint: "Instructional and student-support professionals.", get: (v) => v.total_professionals },
-    { id: "oth", label: "Other personnel", short: "Other staff", fmt: int,
-      hint: "Teacher assistants, clerical and other staff.", get: (v) => v.others },
-    { id: "spt", label: "Students per teacher", short: "Students / teacher", fmt: dec1,
-      hint: "Enrollment divided by teacher positions.", get: (v) => v.adm / v.total_teachers },
+    { id: "per", label: "Personnel per pupil", short: "Personnel / pupil", fmt: staffRatio,
+      hint: "All staff positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "grand_total_personnel") },
+    { id: "tea", label: "Teachers per pupil", short: "Teachers / pupil", fmt: staffRatio,
+      hint: "Classroom teacher positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "total_teachers") },
+    { id: "admin", label: "Administrators per pupil", short: "Administrators / pupil", fmt: staffRatio,
+      hint: "School and central-office administrator positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "total_admin") },
+    { id: "pro", label: "Professionals per pupil", short: "Professionals / pupil", fmt: staffRatio,
+      hint: "Instructional and student-support professional positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "total_professionals") },
+    { id: "oth", label: "Other personnel per pupil", short: "Other personnel / pupil", fmt: staffRatio,
+      hint: "Teacher assistant, clerical and other staff positions divided by average daily membership (ADM).", get: (v) => perPupil(v, "others") },
   ];
 
   // 2025-26 outcome metrics, all taken from the ALL subjects / ALL grades /
@@ -756,7 +757,8 @@
     const view = h.get("view");
     const mode = view === "inputs" ? "finance" : view === "outputs" ? "outcomes" : view === "roi" ? "roi" : h.get("mode");
     if (["finance", "outcomes", "roi"].includes(mode)) state.mode = mode;
-    const m = activeMetrics().find((x) => x.id === h.get("m"));
+    const metricId = h.get("m") === "spt" ? "tea" : h.get("m");
+    const m = activeMetrics().find((x) => x.id === metricId);
     if (m) state.metric = m;
     else state.metric = state.mode === "outcomes" ? OUTCOME_METRICS[0]
       : state.mode === "roi" ? ROI_METRICS[0] : METRICS[0];
