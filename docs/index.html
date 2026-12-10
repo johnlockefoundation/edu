@@ -145,7 +145,7 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
 <div id="story-status" role="status">Loading statewide data…</div>
 <div id="story-content" hidden>
 <div class="story-kpis" id="story-kpis"></div>
-<article class="story-card" id="school-funding" style="margin:18px 0"><h3>School funding: where the money comes from</h3><label for="funding-district">District</label> <select id="funding-district"></select><div id="funding-flow"></div><p class="note">FY2026 actual expenditures from NC DPI Table A7; separate FY2025 state program detail from the SPSF workbook. The map and ROI measures retain their existing FY2025 financial baseline.</p><p class="note"><a href="https://www.dpi.nc.gov/districts-schools/district-operations/financial-and-business-services/demographics-and-finances">NC DPI expenditure reports and accounting definitions</a></p></article><div class="story-grid">
+<article class="story-card" id="school-funding" style="margin:18px 0"><h3>School funding: where the money comes from</h3><label for="funding-district">District</label> <select id="funding-district"></select><div id="funding-flow"></div><p class="note">FY2026 actual expenditures from NC DPI Table A7. Select State to explore FY2025 state program detail from the SPSF workbook in the same chart. The map and ROI measures retain their existing FY2025 financial baseline.</p><p class="note"><a href="https://www.dpi.nc.gov/districts-schools/district-operations/financial-and-business-services/demographics-and-finances">NC DPI expenditure reports and accounting definitions</a></p></article><div class="story-grid">
 <article class="story-card wide"><h3>Does higher spending translate into better outcomes?</h3><div id="story-scatter"></div><p id="story-point" aria-live="polite" class="note">Select a district dot to see its results. Dot size reflects enrollment.</p></article>
 <article class="story-card"><h3>The education dollar: five lowest and five highest costs</h3><div id="story-rank"></div></article>
 <article class="story-card"><h3>Five lowest-ranked districts</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map above. The ranking does not adjust for student needs or district size.</p></article>
@@ -187,7 +187,7 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
 </footer>
 
 <script src="assets/vendor/leaflet.js"></script>
-<script src="assets/funding-flow.js"></script>
+<script src="assets/funding-flow.js?v=2"></script>
 <script src="assets/app.js"></script>
 <script>
 (async function(){
