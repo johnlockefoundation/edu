@@ -456,47 +456,10 @@
   }
 
 
-  let districtPrograms = null;
-
   function renderDistrictSankey(lea) {
-    const el = $("districtSankey"), r = FIN_2025[lea];
-    el.innerHTML = '<figcaption>School funding flows · FY2025</figcaption>';
-    if (!r || ![r.adm,r.state_per_pupil,r.local_per_pupil,r.federal_per_pupil].every(Number.isFinite)) {
-      el.innerHTML += '<p class="chart-note">Funding data unavailable.</p>';
-      return;
-    }
-    const escape = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const money = n => Math.round(n).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
-    const detail = districtPrograms?.rows[String(lea).padStart(3,"0")];
-    const programTotal = detail?.reduce((s,v)=>s+v,0)*1000;
-    const hasPrograms = Number.isFinite(programTotal) && programTotal>0;
-    const a7State = r.state_per_pupil*r.adm;
-    const sources = [
-      {name:"State",value:hasPrograms?programTotal:a7State,color:"#377da3",parts:hasPrograms?detail.map((v,i)=>[districtPrograms.categories[i],v*1000]):[["State spending (no detail)",a7State]]},
-      {name:"Local",value:r.local_per_pupil*r.adm,color:"#749db7",parts:[["Local spending (no detail)",r.local_per_pupil*r.adm]]},
-      {name:"Federal",value:r.federal_per_pupil*r.adm,color:"#b39a72",parts:[["Federal spending (no detail)",r.federal_per_pupil*r.adm]]}
-    ];
-    const total = sources.reduce((s,d)=>s+d.value,0);
-    if (!(total>0)) {el.innerHTML+='<p class="chart-note">Funding data unavailable.</p>';return;}
-    const scale=180/total, width=460;
-    let paths="", labels="", sy=25, dy=25;
-    const ribbon=(x1,y1,x2,y2,h,c,desc)=>'<path d="M'+x1+' '+y1+' C'+((x1+x2)/2)+' '+y1+','+((x1+x2)/2)+' '+y2+','+x2+' '+y2+' L'+x2+' '+(y2+h)+' C'+((x1+x2)/2)+' '+(y2+h)+','+((x1+x2)/2)+' '+(y1+h)+','+x1+' '+(y1+h)+'Z" fill="'+c+'" opacity=".55"><title>'+escape(desc)+'</title></path>';
-    const node=(x,y,h,c)=>'<rect x="'+x+'" y="'+y+'" width="7" height="'+Math.max(1,h)+'" fill="'+c+'"/>';
-    sources.forEach(s=>{
-      const h=s.value*scale, mid=sy+h/2;
-      paths+=node(114,sy,h,s.color)+ribbon(121,sy,186,sy,h,s.color,s.name+': '+money(s.value))+node(186,sy,h,s.color);
-      labels+='<text x="108" y="'+(mid-8)+'" text-anchor="end">'+s.name+' '+(s.value/total*100).toFixed(1)+'%<tspan x="108" dy="13" font-weight="600">'+money(s.value)+'</tspan></text>';
-      labels+='<text x="189" y="'+(mid+4)+'" text-anchor="middle" font-size="10" font-weight="600" stroke="white" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+money(s.value)+'</text>';
-      let inner=sy;
-      s.parts.filter(([_,v])=>v>0).forEach(([name,v])=>{
-        const t=v*scale, center=dy+t/2;
-        paths+=ribbon(193,inner,262,dy,t,s.color,name+': '+money(v))+node(262,dy,t,s.color);
-        labels+='<text x="275" y="'+(center-3)+'">'+escape(name)+'<tspan x="275" dy="13" font-weight="600">'+money(v)+'</tspan></text>';
-        inner+=t;dy+=t+32;
-      });
-      sy+=h+36;
-    });
-    el.innerHTML+='<p class="chart-note">Total shown: <strong>'+money(total)+'</strong></p><div class="sankey-scroll"><svg viewBox="0 0 '+width+' '+Math.max(sy,dy,260)+'" role="img" aria-label="Funding sources and spending destinations with dollar amounts" font-size="11" fill="currentColor">'+paths+labels+'</svg></div><p class="chart-note">State: '+(hasPrograms?'FY2025 program workbook ('+money(programTotal)+'); A7 estimate '+money(a7State):'A7 estimate; program detail unavailable')+'. Local and federal: A7 per-pupil estimates × ADM. Reporting scopes differ. Sankey always shows FY2025.</p>';
+    const el = $("districtSankey");
+    el.innerHTML = '<figcaption>School funding flows</figcaption><div></div>';
+    window.EduFundingFlow.render(el.lastElementChild, lea);
   }
 
   function financeStats(rec) {
@@ -890,7 +853,6 @@
     applyMode();
 
     initMap(geo, context);
-    fetch('data/state-programs-2025.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{districtPrograms=data;if(state.selected)renderDistrictSankey(state.selected)}).catch(()=>{});
     wire();
     renderLegend();
 

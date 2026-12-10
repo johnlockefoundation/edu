@@ -1,0 +1,4254 @@
+{
+  "fiscalYear": 2026,
+  "source": "NC DPI Statistical Profile, Table A7 \u2013 Current Expenditures by Source of Funds",
+  "sourceUrl": "https://apps.schools.nc.gov/public/f?p=145:114::::::",
+  "retrieved": "2026-12-09",
+  "unit": "USD",
+  "scope": "Current expenditures; not grant, allotment, or revenue data.",
+  "notes": [
+    "Expense types sum exactly to each published source total. Use the source totals as the flow weights. The all-source published total is retained separately; displayed dollar rounding can differ slightly.",
+    "An omitted expense type had no row in the state export. Other objects is preserved where present.",
+    "Categories show what the expenditure paid for, not which program or award it came from."
+  ],
+  "districts": {
+    "010": {
+      "name": "Alamance-Burlington Schools",
+      "publishedTotal": 253956479,
+      "sources": {
+        "state": {
+          "total": 172131691,
+          "expenseTypes": {
+            "Salaries": 112027122,
+            "Employee benefits": 48929697,
+            "Purchased services": 6776812,
+            "Supplies and materials": 4260648,
+            "Instructional equipment": 137412
+          }
+        },
+        "federal": {
+          "total": 27463965,
+          "expenseTypes": {
+            "Salaries": 11014629,
+            "Employee benefits": 5625850,
+            "Purchased services": 3420553,
+            "Supplies and materials": 7263697,
+            "Instructional equipment": 139236
+          }
+        },
+        "local": {
+          "total": 54360823,
+          "expenseTypes": {
+            "Salaries": 23081791,
+            "Employee benefits": 7630781,
+            "Purchased services": 18390548,
+            "Supplies and materials": 4930592,
+            "Instructional equipment": 327111
+          }
+        }
+      }
+    },
+    "020": {
+      "name": "Alexander County Schools",
+      "publishedTotal": 52886308,
+      "sources": {
+        "state": {
+          "total": 38198441,
+          "expenseTypes": {
+            "Salaries": 24626998,
+            "Employee benefits": 11247724,
+            "Purchased services": 1189697,
+            "Supplies and materials": 1131419,
+            "Instructional equipment": 2603
+          }
+        },
+        "federal": {
+          "total": 4523118,
+          "expenseTypes": {
+            "Salaries": 2067376,
+            "Employee benefits": 861222,
+            "Purchased services": 532538,
+            "Supplies and materials": 1061982,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 10164749,
+          "expenseTypes": {
+            "Salaries": 4062981,
+            "Employee benefits": 1557581,
+            "Purchased services": 2673902,
+            "Supplies and materials": 1853510,
+            "Instructional equipment": 16775
+          }
+        }
+      }
+    },
+    "030": {
+      "name": "Alleghany County Schools",
+      "publishedTotal": 20245248,
+      "sources": {
+        "state": {
+          "total": 14298099,
+          "expenseTypes": {
+            "Salaries": 9394318,
+            "Employee benefits": 4259094,
+            "Purchased services": 202152,
+            "Supplies and materials": 440268,
+            "Instructional equipment": 2267
+          }
+        },
+        "federal": {
+          "total": 2525824,
+          "expenseTypes": {
+            "Salaries": 1139491,
+            "Employee benefits": 500745,
+            "Purchased services": 267439,
+            "Supplies and materials": 618149,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 3421325,
+          "expenseTypes": {
+            "Salaries": 1020665,
+            "Employee benefits": 425322,
+            "Purchased services": 1307438,
+            "Supplies and materials": 666982,
+            "Instructional equipment": 918
+          }
+        }
+      }
+    },
+    "040": {
+      "name": "Anson County Schools",
+      "publishedTotal": 44255796,
+      "sources": {
+        "state": {
+          "total": 29508654,
+          "expenseTypes": {
+            "Salaries": 19309391,
+            "Employee benefits": 8071222,
+            "Purchased services": 1050351,
+            "Supplies and materials": 1077690,
+            "Instructional equipment": 0
+          }
+        },
+        "federal": {
+          "total": 5960889,
+          "expenseTypes": {
+            "Salaries": 3059052,
+            "Employee benefits": 1323974,
+            "Purchased services": 551099,
+            "Supplies and materials": 1026764,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 8786252,
+          "expenseTypes": {
+            "Salaries": 3457343,
+            "Employee benefits": 1534384,
+            "Purchased services": 2783773,
+            "Supplies and materials": 1003371,
+            "Instructional equipment": 7381
+          }
+        }
+      }
+    },
+    "050": {
+      "name": "Ashe County Schools",
+      "publishedTotal": 38193579,
+      "sources": {
+        "state": {
+          "total": 25402970,
+          "expenseTypes": {
+            "Salaries": 16109039,
+            "Employee benefits": 7410455,
+            "Purchased services": 574281,
+            "Supplies and materials": 1287786,
+            "Instructional equipment": 21409
+          }
+        },
+        "federal": {
+          "total": 4466634,
+          "expenseTypes": {
+            "Salaries": 2375706,
+            "Employee benefits": 999441,
+            "Purchased services": 165753,
+            "Supplies and materials": 903313,
+            "Instructional equipment": 22421
+          }
+        },
+        "local": {
+          "total": 8323978,
+          "expenseTypes": {
+            "Salaries": 3641642,
+            "Employee benefits": 1585253,
+            "Purchased services": 1977827,
+            "Supplies and materials": 799136,
+            "Instructional equipment": 320120
+          }
+        }
+      }
+    },
+    "060": {
+      "name": "Avery County Schools",
+      "publishedTotal": 26974283,
+      "sources": {
+        "state": {
+          "total": 17777258,
+          "expenseTypes": {
+            "Salaries": 11594035,
+            "Employee benefits": 5221502,
+            "Purchased services": 332620,
+            "Supplies and materials": 519630,
+            "Instructional equipment": 109471
+          }
+        },
+        "federal": {
+          "total": 2957819,
+          "expenseTypes": {
+            "Salaries": 1385494,
+            "Employee benefits": 733981,
+            "Purchased services": 152587,
+            "Supplies and materials": 679858,
+            "Instructional equipment": 5899
+          }
+        },
+        "local": {
+          "total": 6239206,
+          "expenseTypes": {
+            "Salaries": 2624540,
+            "Employee benefits": 882811,
+            "Purchased services": 1881569,
+            "Supplies and materials": 663993,
+            "Instructional equipment": 186293
+          }
+        }
+      }
+    },
+    "070": {
+      "name": "Beaufort County Schools",
+      "publishedTotal": 71141121,
+      "sources": {
+        "state": {
+          "total": 46923165,
+          "expenseTypes": {
+            "Salaries": 29501918,
+            "Employee benefits": 13389498,
+            "Purchased services": 2058315,
+            "Supplies and materials": 1931646,
+            "Instructional equipment": 41788
+          }
+        },
+        "federal": {
+          "total": 9574706,
+          "expenseTypes": {
+            "Salaries": 4392090,
+            "Employee benefits": 2131599,
+            "Purchased services": 663749,
+            "Supplies and materials": 2379894,
+            "Instructional equipment": 7374
+          }
+        },
+        "local": {
+          "total": 14643248,
+          "expenseTypes": {
+            "Salaries": 5230227,
+            "Employee benefits": 2152528,
+            "Purchased services": 5071959,
+            "Supplies and materials": 2166871,
+            "Instructional equipment": 21663
+          }
+        }
+      }
+    },
+    "080": {
+      "name": "Bertie County Schools",
+      "publishedTotal": 27431051,
+      "sources": {
+        "state": {
+          "total": 19878019,
+          "expenseTypes": {
+            "Salaries": 12252244,
+            "Employee benefits": 4880812,
+            "Purchased services": 1607262,
+            "Supplies and materials": 1080550,
+            "Instructional equipment": 57151
+          }
+        },
+        "federal": {
+          "total": 3803435,
+          "expenseTypes": {
+            "Salaries": 1393184,
+            "Employee benefits": 723066,
+            "Purchased services": 496244,
+            "Supplies and materials": 1190941,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 3749598,
+          "expenseTypes": {
+            "Salaries": 948608,
+            "Employee benefits": 344347,
+            "Purchased services": 1877313,
+            "Supplies and materials": 576432,
+            "Instructional equipment": 2898
+          }
+        }
+      }
+    },
+    "090": {
+      "name": "Bladen County Schools",
+      "publishedTotal": 54343892,
+      "sources": {
+        "state": {
+          "total": 36188206,
+          "expenseTypes": {
+            "Salaries": 23786130,
+            "Employee benefits": 10108727,
+            "Purchased services": 1067461,
+            "Supplies and materials": 1221827,
+            "Instructional equipment": 4061
+          }
+        },
+        "federal": {
+          "total": 8887347,
+          "expenseTypes": {
+            "Salaries": 3488967,
+            "Employee benefits": 1709344,
+            "Purchased services": 968670,
+            "Supplies and materials": 2679633,
+            "Instructional equipment": 40733
+          }
+        },
+        "local": {
+          "total": 9268339,
+          "expenseTypes": {
+            "Salaries": 3740397,
+            "Employee benefits": 1053766,
+            "Purchased services": 3875155,
+            "Supplies and materials": 571019,
+            "Instructional equipment": 28002
+          }
+        }
+      }
+    },
+    "100": {
+      "name": "Brunswick County Schools",
+      "publishedTotal": 182878501,
+      "sources": {
+        "state": {
+          "total": 106725334,
+          "expenseTypes": {
+            "Salaries": 68720955,
+            "Employee benefits": 32196208,
+            "Purchased services": 3166008,
+            "Supplies and materials": 2362123,
+            "Instructional equipment": 280040
+          }
+        },
+        "federal": {
+          "total": 18110778,
+          "expenseTypes": {
+            "Salaries": 7865667,
+            "Employee benefits": 3448253,
+            "Purchased services": 1130601,
+            "Supplies and materials": 5114865,
+            "Instructional equipment": 551392
+          }
+        },
+        "local": {
+          "total": 58042389,
+          "expenseTypes": {
+            "Salaries": 29667458,
+            "Employee benefits": 11964804,
+            "Purchased services": 10451239,
+            "Supplies and materials": 5858781,
+            "Instructional equipment": 100107
+          }
+        }
+      }
+    },
+    "110": {
+      "name": "Buncombe County Schools",
+      "publishedTotal": 298578555,
+      "sources": {
+        "state": {
+          "total": 169827393,
+          "expenseTypes": {
+            "Salaries": 112917874,
+            "Employee benefits": 49768384,
+            "Purchased services": 2465297,
+            "Supplies and materials": 4357343,
+            "Instructional equipment": 318495
+          }
+        },
+        "federal": {
+          "total": 31374220,
+          "expenseTypes": {
+            "Salaries": 14993438,
+            "Employee benefits": 6704861,
+            "Purchased services": 851268,
+            "Supplies and materials": 8783035,
+            "Instructional equipment": 41618
+          }
+        },
+        "local": {
+          "total": 97376942,
+          "expenseTypes": {
+            "Salaries": 53677120,
+            "Employee benefits": 22083442,
+            "Purchased services": 13817722,
+            "Supplies and materials": 6526918,
+            "Instructional equipment": 1271740
+          }
+        }
+      }
+    },
+    "111": {
+      "name": "Asheville City Schools",
+      "publishedTotal": 68852031,
+      "sources": {
+        "state": {
+          "total": 30480368,
+          "expenseTypes": {
+            "Salaries": 19840652,
+            "Employee benefits": 9075333,
+            "Purchased services": 713964,
+            "Supplies and materials": 750760,
+            "Instructional equipment": 99659
+          }
+        },
+        "federal": {
+          "total": 5850705,
+          "expenseTypes": {
+            "Salaries": 2931133,
+            "Employee benefits": 1097350,
+            "Purchased services": 1368889,
+            "Supplies and materials": 453333,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 32520957,
+          "expenseTypes": {
+            "Salaries": 17365908,
+            "Employee benefits": 7180224,
+            "Purchased services": 5853363,
+            "Supplies and materials": 2121276,
+            "Instructional equipment": 186
+          }
+        }
+      }
+    },
+    "120": {
+      "name": "Burke County Schools",
+      "publishedTotal": 138337807,
+      "sources": {
+        "state": {
+          "total": 96427173,
+          "expenseTypes": {
+            "Salaries": 62845128,
+            "Employee benefits": 28480493,
+            "Purchased services": 1952009,
+            "Supplies and materials": 3145531,
+            "Instructional equipment": 4012
+          }
+        },
+        "federal": {
+          "total": 20519434,
+          "expenseTypes": {
+            "Salaries": 6882925,
+            "Employee benefits": 3275437,
+            "Purchased services": 7914286,
+            "Supplies and materials": 2153941,
+            "Instructional equipment": 292845
+          }
+        },
+        "local": {
+          "total": 21391203,
+          "expenseTypes": {
+            "Salaries": 8488069,
+            "Employee benefits": 3171634,
+            "Purchased services": 8114064,
+            "Supplies and materials": 1596501,
+            "Instructional equipment": 20935
+          }
+        }
+      }
+    },
+    "130": {
+      "name": "Cabarrus County Schools",
+      "publishedTotal": 409426985,
+      "sources": {
+        "state": {
+          "total": 264334721,
+          "expenseTypes": {
+            "Salaries": 174980325,
+            "Employee benefits": 76306167,
+            "Purchased services": 8462578,
+            "Supplies and materials": 4524297,
+            "Instructional equipment": 16354,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 15567614,
+          "expenseTypes": {
+            "Salaries": 9265862,
+            "Employee benefits": 3760222,
+            "Purchased services": 972081,
+            "Supplies and materials": 1559814,
+            "Instructional equipment": 9635,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 129524649,
+          "expenseTypes": {
+            "Salaries": 59366726,
+            "Employee benefits": 23403715,
+            "Purchased services": 17276917,
+            "Supplies and materials": 27387403,
+            "Instructional equipment": 2089888,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "132": {
+      "name": "Kannapolis City Schools",
+      "publishedTotal": 61995309,
+      "sources": {
+        "state": {
+          "total": 40465144,
+          "expenseTypes": {
+            "Salaries": 26245673,
+            "Employee benefits": 11975209,
+            "Purchased services": 1605679,
+            "Supplies and materials": 616100,
+            "Instructional equipment": 22483
+          }
+        },
+        "federal": {
+          "total": 6647631,
+          "expenseTypes": {
+            "Salaries": 3015594,
+            "Employee benefits": 1551017,
+            "Purchased services": 277433,
+            "Supplies and materials": 1775517,
+            "Instructional equipment": 28070
+          }
+        },
+        "local": {
+          "total": 14882534,
+          "expenseTypes": {
+            "Salaries": 5105051,
+            "Employee benefits": 2272686,
+            "Purchased services": 5704806,
+            "Supplies and materials": 1799122,
+            "Instructional equipment": 869
+          }
+        }
+      }
+    },
+    "140": {
+      "name": "Caldwell County Schools",
+      "publishedTotal": 127487315,
+      "sources": {
+        "state": {
+          "total": 87802975,
+          "expenseTypes": {
+            "Salaries": 57394949,
+            "Employee benefits": 26312314,
+            "Purchased services": 1822382,
+            "Supplies and materials": 2270683,
+            "Instructional equipment": 2647
+          }
+        },
+        "federal": {
+          "total": 15822549,
+          "expenseTypes": {
+            "Salaries": 5872150,
+            "Employee benefits": 2576621,
+            "Purchased services": 662673,
+            "Supplies and materials": 6280914,
+            "Instructional equipment": 430191
+          }
+        },
+        "local": {
+          "total": 23861790,
+          "expenseTypes": {
+            "Salaries": 10793641,
+            "Employee benefits": 4356172,
+            "Purchased services": 7020924,
+            "Supplies and materials": 1652153,
+            "Instructional equipment": 38900
+          }
+        }
+      }
+    },
+    "150": {
+      "name": "Camden County Schools",
+      "publishedTotal": 26328284,
+      "sources": {
+        "state": {
+          "total": 19994605,
+          "expenseTypes": {
+            "Salaries": 13281480,
+            "Employee benefits": 5565068,
+            "Purchased services": 405044,
+            "Supplies and materials": 668890,
+            "Instructional equipment": 74123
+          }
+        },
+        "federal": {
+          "total": 1137878,
+          "expenseTypes": {
+            "Salaries": 658352,
+            "Employee benefits": 261514,
+            "Purchased services": 59022,
+            "Supplies and materials": 158990,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 5195799,
+          "expenseTypes": {
+            "Salaries": 1783180,
+            "Employee benefits": 662835,
+            "Purchased services": 2215311,
+            "Supplies and materials": 521874,
+            "Instructional equipment": 12599
+          }
+        }
+      }
+    },
+    "160": {
+      "name": "Carteret County Public Schools",
+      "publishedTotal": 101715176,
+      "sources": {
+        "state": {
+          "total": 59791749,
+          "expenseTypes": {
+            "Salaries": 39107773,
+            "Employee benefits": 17072268,
+            "Purchased services": 2108734,
+            "Supplies and materials": 1502974,
+            "Instructional equipment": 0
+          }
+        },
+        "federal": {
+          "total": 8467741,
+          "expenseTypes": {
+            "Salaries": 3993192,
+            "Employee benefits": 1878708,
+            "Purchased services": 446176,
+            "Supplies and materials": 2099987,
+            "Instructional equipment": 49678
+          }
+        },
+        "local": {
+          "total": 33455685,
+          "expenseTypes": {
+            "Salaries": 13280028,
+            "Employee benefits": 5453699,
+            "Purchased services": 10578376,
+            "Supplies and materials": 3214855,
+            "Instructional equipment": 928727
+          }
+        }
+      }
+    },
+    "170": {
+      "name": "Caswell County Schools",
+      "publishedTotal": 29686754,
+      "sources": {
+        "state": {
+          "total": 21702130,
+          "expenseTypes": {
+            "Salaries": 13419320,
+            "Employee benefits": 6268560,
+            "Purchased services": 1072071,
+            "Supplies and materials": 888825,
+            "Instructional equipment": 8354,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 4325808,
+          "expenseTypes": {
+            "Salaries": 1373192,
+            "Employee benefits": 813360,
+            "Purchased services": 391519,
+            "Supplies and materials": 1747737,
+            "Instructional equipment": 0,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 3658816,
+          "expenseTypes": {
+            "Salaries": 1205419,
+            "Employee benefits": 412578,
+            "Purchased services": 1683361,
+            "Supplies and materials": 357432,
+            "Instructional equipment": 26,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "180": {
+      "name": "Catawba County Schools",
+      "publishedTotal": 180468443,
+      "sources": {
+        "state": {
+          "total": 120356226,
+          "expenseTypes": {
+            "Salaries": 78678156,
+            "Employee benefits": 35441854,
+            "Purchased services": 2603263,
+            "Supplies and materials": 3592235,
+            "Instructional equipment": 40718
+          }
+        },
+        "federal": {
+          "total": 20886074,
+          "expenseTypes": {
+            "Salaries": 9642940,
+            "Employee benefits": 4223535,
+            "Purchased services": 659963,
+            "Supplies and materials": 6358307,
+            "Instructional equipment": 1329
+          }
+        },
+        "local": {
+          "total": 39226144,
+          "expenseTypes": {
+            "Salaries": 18982476,
+            "Employee benefits": 7784724,
+            "Purchased services": 7741999,
+            "Supplies and materials": 4474204,
+            "Instructional equipment": 242741
+          }
+        }
+      }
+    },
+    "181": {
+      "name": "Hickory City Schools",
+      "publishedTotal": 43306916,
+      "sources": {
+        "state": {
+          "total": 28056715,
+          "expenseTypes": {
+            "Salaries": 18453450,
+            "Employee benefits": 8311093,
+            "Purchased services": 644435,
+            "Supplies and materials": 639082,
+            "Instructional equipment": 8655
+          }
+        },
+        "federal": {
+          "total": 5887827,
+          "expenseTypes": {
+            "Salaries": 2480811,
+            "Employee benefits": 1103074,
+            "Purchased services": 562904,
+            "Supplies and materials": 1635314,
+            "Instructional equipment": 105724
+          }
+        },
+        "local": {
+          "total": 9362376,
+          "expenseTypes": {
+            "Salaries": 3416935,
+            "Employee benefits": 1321904,
+            "Purchased services": 3827970,
+            "Supplies and materials": 732639,
+            "Instructional equipment": 62928
+          }
+        }
+      }
+    },
+    "182": {
+      "name": "Newton Conover City Schools",
+      "publishedTotal": 31129778,
+      "sources": {
+        "state": {
+          "total": 21567265,
+          "expenseTypes": {
+            "Salaries": 13887135,
+            "Employee benefits": 6150412,
+            "Purchased services": 960033,
+            "Supplies and materials": 566688,
+            "Instructional equipment": 2997
+          }
+        },
+        "federal": {
+          "total": 2995998,
+          "expenseTypes": {
+            "Salaries": 1446914,
+            "Employee benefits": 630537,
+            "Purchased services": 137985,
+            "Supplies and materials": 743865,
+            "Instructional equipment": 36697
+          }
+        },
+        "local": {
+          "total": 6566516,
+          "expenseTypes": {
+            "Salaries": 3149285,
+            "Employee benefits": 1293176,
+            "Purchased services": 1681781,
+            "Supplies and materials": 430359,
+            "Instructional equipment": 11915
+          }
+        }
+      }
+    },
+    "190": {
+      "name": "Chatham County Schools",
+      "publishedTotal": 126408740,
+      "sources": {
+        "state": {
+          "total": 69635523,
+          "expenseTypes": {
+            "Salaries": 44196128,
+            "Employee benefits": 18900454,
+            "Purchased services": 4758778,
+            "Supplies and materials": 1744920,
+            "Instructional equipment": 35243
+          }
+        },
+        "federal": {
+          "total": 9082808,
+          "expenseTypes": {
+            "Salaries": 3730135,
+            "Employee benefits": 1729264,
+            "Purchased services": 754453,
+            "Supplies and materials": 2792019,
+            "Instructional equipment": 76937
+          }
+        },
+        "local": {
+          "total": 47690407,
+          "expenseTypes": {
+            "Salaries": 26218474,
+            "Employee benefits": 10279013,
+            "Purchased services": 8454542,
+            "Supplies and materials": 2711859,
+            "Instructional equipment": 26519
+          }
+        }
+      }
+    },
+    "200": {
+      "name": "Cherokee County Schools",
+      "publishedTotal": 44740361,
+      "sources": {
+        "state": {
+          "total": 27592184,
+          "expenseTypes": {
+            "Salaries": 17511560,
+            "Employee benefits": 7848795,
+            "Purchased services": 1036890,
+            "Supplies and materials": 1148343,
+            "Instructional equipment": 1596,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 6299507,
+          "expenseTypes": {
+            "Salaries": 2431046,
+            "Employee benefits": 1127311,
+            "Purchased services": 272855,
+            "Supplies and materials": 2439424,
+            "Instructional equipment": 28871,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 10848669,
+          "expenseTypes": {
+            "Salaries": 4035284,
+            "Employee benefits": 1874814,
+            "Purchased services": 2726713,
+            "Supplies and materials": 2210613,
+            "Instructional equipment": 1245,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "210": {
+      "name": "Edenton-Chowan Schools",
+      "publishedTotal": 26093909,
+      "sources": {
+        "state": {
+          "total": 18760183,
+          "expenseTypes": {
+            "Salaries": 11732074,
+            "Employee benefits": 5041993,
+            "Purchased services": 660517,
+            "Supplies and materials": 1319581,
+            "Instructional equipment": 6018
+          }
+        },
+        "federal": {
+          "total": 1738145,
+          "expenseTypes": {
+            "Salaries": 828731,
+            "Employee benefits": 362247,
+            "Purchased services": 316769,
+            "Supplies and materials": 230398,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 5595580,
+          "expenseTypes": {
+            "Salaries": 2087771,
+            "Employee benefits": 829707,
+            "Purchased services": 1659279,
+            "Supplies and materials": 1018823,
+            "Instructional equipment": 0
+          }
+        }
+      }
+    },
+    "220": {
+      "name": "Clay County Schools",
+      "publishedTotal": 19010159,
+      "sources": {
+        "state": {
+          "total": 13913722,
+          "expenseTypes": {
+            "Salaries": 9013407,
+            "Employee benefits": 4089613,
+            "Purchased services": 341879,
+            "Supplies and materials": 461922,
+            "Instructional equipment": 6901
+          }
+        },
+        "federal": {
+          "total": 1604306,
+          "expenseTypes": {
+            "Salaries": 633404,
+            "Employee benefits": 314529,
+            "Purchased services": 55023,
+            "Supplies and materials": 601350,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 3492133,
+          "expenseTypes": {
+            "Salaries": 1220186,
+            "Employee benefits": 566067,
+            "Purchased services": 1353175,
+            "Supplies and materials": 352705,
+            "Instructional equipment": 0
+          }
+        }
+      }
+    },
+    "230": {
+      "name": "Cleveland County Schools",
+      "publishedTotal": 173975864,
+      "sources": {
+        "state": {
+          "total": 117007560,
+          "expenseTypes": {
+            "Salaries": 75926604,
+            "Employee benefits": 34065052,
+            "Purchased services": 3884234,
+            "Supplies and materials": 3055254,
+            "Instructional equipment": 76416
+          }
+        },
+        "federal": {
+          "total": 23266993,
+          "expenseTypes": {
+            "Salaries": 10683967,
+            "Employee benefits": 4506836,
+            "Purchased services": 1211574,
+            "Supplies and materials": 6562014,
+            "Instructional equipment": 302602
+          }
+        },
+        "local": {
+          "total": 33701313,
+          "expenseTypes": {
+            "Salaries": 15896468,
+            "Employee benefits": 6005179,
+            "Purchased services": 7946944,
+            "Supplies and materials": 3622824,
+            "Instructional equipment": 229898
+          }
+        }
+      }
+    },
+    "240": {
+      "name": "Columbus County Schools",
+      "publishedTotal": 65507598,
+      "sources": {
+        "state": {
+          "total": 48494947,
+          "expenseTypes": {
+            "Salaries": 30886117,
+            "Employee benefits": 13573551,
+            "Purchased services": 1945614,
+            "Supplies and materials": 2086803,
+            "Instructional equipment": 2862,
+            "Other objects": 0
+          }
+        },
+        "federal": {
+          "total": 9178730,
+          "expenseTypes": {
+            "Salaries": 3913197,
+            "Employee benefits": 1847436,
+            "Purchased services": 507976,
+            "Supplies and materials": 2910032,
+            "Instructional equipment": 0,
+            "Other objects": 89
+          }
+        },
+        "local": {
+          "total": 7833920,
+          "expenseTypes": {
+            "Salaries": 2753829,
+            "Employee benefits": 1078892,
+            "Purchased services": 3120161,
+            "Supplies and materials": 827656,
+            "Instructional equipment": 53373,
+            "Other objects": 9
+          }
+        }
+      }
+    },
+    "241": {
+      "name": "Whiteville City Schools",
+      "publishedTotal": 26656689,
+      "sources": {
+        "state": {
+          "total": 18833919,
+          "expenseTypes": {
+            "Salaries": 12493345,
+            "Employee benefits": 5582594,
+            "Purchased services": 282498,
+            "Supplies and materials": 475030,
+            "Instructional equipment": 452
+          }
+        },
+        "federal": {
+          "total": 4792443,
+          "expenseTypes": {
+            "Salaries": 2199251,
+            "Employee benefits": 870860,
+            "Purchased services": 240292,
+            "Supplies and materials": 1466929,
+            "Instructional equipment": 15111
+          }
+        },
+        "local": {
+          "total": 3030327,
+          "expenseTypes": {
+            "Salaries": 931416,
+            "Employee benefits": 397920,
+            "Purchased services": 1327855,
+            "Supplies and materials": 372237,
+            "Instructional equipment": 899
+          }
+        }
+      }
+    },
+    "250": {
+      "name": "Craven County Board of Education",
+      "publishedTotal": 143284680,
+      "sources": {
+        "state": {
+          "total": 95419724,
+          "expenseTypes": {
+            "Salaries": 58513253,
+            "Employee benefits": 26056006,
+            "Purchased services": 7522225,
+            "Supplies and materials": 3283971,
+            "Instructional equipment": 44269
+          }
+        },
+        "federal": {
+          "total": 18849781,
+          "expenseTypes": {
+            "Salaries": 8458301,
+            "Employee benefits": 3752068,
+            "Purchased services": 1781266,
+            "Supplies and materials": 4374966,
+            "Instructional equipment": 483180
+          }
+        },
+        "local": {
+          "total": 29015176,
+          "expenseTypes": {
+            "Salaries": 12287395,
+            "Employee benefits": 5040182,
+            "Purchased services": 8021910,
+            "Supplies and materials": 3534519,
+            "Instructional equipment": 131170
+          }
+        }
+      }
+    },
+    "260": {
+      "name": "Cumberland County Schools",
+      "publishedTotal": 601075399,
+      "sources": {
+        "state": {
+          "total": 386335576,
+          "expenseTypes": {
+            "Salaries": 250627896,
+            "Employee benefits": 96628967,
+            "Purchased services": 26500529,
+            "Supplies and materials": 12485385,
+            "Instructional equipment": 92799
+          }
+        },
+        "federal": {
+          "total": 91581569,
+          "expenseTypes": {
+            "Salaries": 46583407,
+            "Employee benefits": 15383959,
+            "Purchased services": 9129012,
+            "Supplies and materials": 20069710,
+            "Instructional equipment": 415481
+          }
+        },
+        "local": {
+          "total": 123158254,
+          "expenseTypes": {
+            "Salaries": 52910022,
+            "Employee benefits": 23301385,
+            "Purchased services": 34298172,
+            "Supplies and materials": 12299908,
+            "Instructional equipment": 348767
+          }
+        }
+      }
+    },
+    "270": {
+      "name": "Currituck County Schools",
+      "publishedTotal": 57108391,
+      "sources": {
+        "state": {
+          "total": 36588327,
+          "expenseTypes": {
+            "Salaries": 23574778,
+            "Employee benefits": 10302971,
+            "Purchased services": 1282133,
+            "Supplies and materials": 1418415,
+            "Instructional equipment": 10030
+          }
+        },
+        "federal": {
+          "total": 3671418,
+          "expenseTypes": {
+            "Salaries": 1957591,
+            "Employee benefits": 827184,
+            "Purchased services": 222991,
+            "Supplies and materials": 663652,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 16848646,
+          "expenseTypes": {
+            "Salaries": 8088180,
+            "Employee benefits": 2905167,
+            "Purchased services": 3699370,
+            "Supplies and materials": 2134634,
+            "Instructional equipment": 21295
+          }
+        }
+      }
+    },
+    "280": {
+      "name": "Dare County Schools",
+      "publishedTotal": 75443514,
+      "sources": {
+        "state": {
+          "total": 39183508,
+          "expenseTypes": {
+            "Salaries": 25975130,
+            "Employee benefits": 10849723,
+            "Purchased services": 1542597,
+            "Supplies and materials": 780231,
+            "Instructional equipment": 35827
+          }
+        },
+        "federal": {
+          "total": 4264401,
+          "expenseTypes": {
+            "Salaries": 2118023,
+            "Employee benefits": 953019,
+            "Purchased services": 216790,
+            "Supplies and materials": 976569,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 31995606,
+          "expenseTypes": {
+            "Salaries": 17605233,
+            "Employee benefits": 7490494,
+            "Purchased services": 5472886,
+            "Supplies and materials": 1423384,
+            "Instructional equipment": 3609
+          }
+        }
+      }
+    },
+    "290": {
+      "name": "Davidson County Schools",
+      "publishedTotal": 190489546,
+      "sources": {
+        "state": {
+          "total": 135714068,
+          "expenseTypes": {
+            "Salaries": 88233827,
+            "Employee benefits": 40106149,
+            "Purchased services": 3295509,
+            "Supplies and materials": 4030824,
+            "Instructional equipment": 47759
+          }
+        },
+        "federal": {
+          "total": 19111274,
+          "expenseTypes": {
+            "Salaries": 8773079,
+            "Employee benefits": 3919270,
+            "Purchased services": 1095101,
+            "Supplies and materials": 5191176,
+            "Instructional equipment": 132648
+          }
+        },
+        "local": {
+          "total": 35664203,
+          "expenseTypes": {
+            "Salaries": 15650325,
+            "Employee benefits": 6186314,
+            "Purchased services": 11040157,
+            "Supplies and materials": 2681709,
+            "Instructional equipment": 105698
+          }
+        }
+      }
+    },
+    "291": {
+      "name": "Lexington City Schools",
+      "publishedTotal": 38753481,
+      "sources": {
+        "state": {
+          "total": 25304524,
+          "expenseTypes": {
+            "Salaries": 16439713,
+            "Employee benefits": 6872088,
+            "Purchased services": 1633280,
+            "Supplies and materials": 356384,
+            "Instructional equipment": 3059
+          }
+        },
+        "federal": {
+          "total": 4985073,
+          "expenseTypes": {
+            "Salaries": 1876150,
+            "Employee benefits": 846300,
+            "Purchased services": 425004,
+            "Supplies and materials": 1774122,
+            "Instructional equipment": 63497
+          }
+        },
+        "local": {
+          "total": 8463882,
+          "expenseTypes": {
+            "Salaries": 3703134,
+            "Employee benefits": 1561215,
+            "Purchased services": 2595504,
+            "Supplies and materials": 370295,
+            "Instructional equipment": 233734
+          }
+        }
+      }
+    },
+    "292": {
+      "name": "Thomasville City Schools",
+      "publishedTotal": 28980771,
+      "sources": {
+        "state": {
+          "total": 18361652,
+          "expenseTypes": {
+            "Salaries": 11391061,
+            "Employee benefits": 5163731,
+            "Purchased services": 911488,
+            "Supplies and materials": 894430,
+            "Instructional equipment": 942
+          }
+        },
+        "federal": {
+          "total": 4760341,
+          "expenseTypes": {
+            "Salaries": 2048938,
+            "Employee benefits": 868060,
+            "Purchased services": 541153,
+            "Supplies and materials": 1291038,
+            "Instructional equipment": 11152
+          }
+        },
+        "local": {
+          "total": 5858779,
+          "expenseTypes": {
+            "Salaries": 2444792,
+            "Employee benefits": 970164,
+            "Purchased services": 2003130,
+            "Supplies and materials": 394729,
+            "Instructional equipment": 45964
+          }
+        }
+      }
+    },
+    "300": {
+      "name": "Davie County Schools",
+      "publishedTotal": 70453564,
+      "sources": {
+        "state": {
+          "total": 48033549,
+          "expenseTypes": {
+            "Salaries": 31323795,
+            "Employee benefits": 14105444,
+            "Purchased services": 1411225,
+            "Supplies and materials": 1184127,
+            "Instructional equipment": 8958
+          }
+        },
+        "federal": {
+          "total": 5731017,
+          "expenseTypes": {
+            "Salaries": 2518028,
+            "Employee benefits": 1045340,
+            "Purchased services": 253294,
+            "Supplies and materials": 1840650,
+            "Instructional equipment": 73705
+          }
+        },
+        "local": {
+          "total": 16688997,
+          "expenseTypes": {
+            "Salaries": 8313680,
+            "Employee benefits": 3435819,
+            "Purchased services": 3103616,
+            "Supplies and materials": 1794629,
+            "Instructional equipment": 41253
+          }
+        }
+      }
+    },
+    "310": {
+      "name": "Duplin County Schools",
+      "publishedTotal": 107320901,
+      "sources": {
+        "state": {
+          "total": 78650268,
+          "expenseTypes": {
+            "Salaries": 51002441,
+            "Employee benefits": 22730572,
+            "Purchased services": 2222172,
+            "Supplies and materials": 2641504,
+            "Instructional equipment": 53579
+          }
+        },
+        "federal": {
+          "total": 13050533,
+          "expenseTypes": {
+            "Salaries": 5135941,
+            "Employee benefits": 2017412,
+            "Purchased services": 914403,
+            "Supplies and materials": 4968077,
+            "Instructional equipment": 14700
+          }
+        },
+        "local": {
+          "total": 15620099,
+          "expenseTypes": {
+            "Salaries": 4432038,
+            "Employee benefits": 1920529,
+            "Purchased services": 6447045,
+            "Supplies and materials": 2424782,
+            "Instructional equipment": 395705
+          }
+        }
+      }
+    },
+    "320": {
+      "name": "Durham Public Schools",
+      "publishedTotal": 459319769,
+      "sources": {
+        "state": {
+          "total": 245015168,
+          "expenseTypes": {
+            "Salaries": 161700481,
+            "Employee benefits": 67144092,
+            "Purchased services": 10290468,
+            "Supplies and materials": 5439946,
+            "Instructional equipment": 395181,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 37495410,
+          "expenseTypes": {
+            "Salaries": 17503975,
+            "Employee benefits": 7404348,
+            "Purchased services": 2283538,
+            "Supplies and materials": 10213757,
+            "Instructional equipment": 89792,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 176809190,
+          "expenseTypes": {
+            "Salaries": 107340221,
+            "Employee benefits": 36917127,
+            "Purchased services": 22393180,
+            "Supplies and materials": 9971752,
+            "Instructional equipment": 186910,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "330": {
+      "name": "Edgecombe County Public Schools",
+      "publishedTotal": 87841422,
+      "sources": {
+        "state": {
+          "total": 61355458,
+          "expenseTypes": {
+            "Salaries": 38728720,
+            "Employee benefits": 16397174,
+            "Purchased services": 3542906,
+            "Supplies and materials": 2582066,
+            "Instructional equipment": 104592
+          }
+        },
+        "federal": {
+          "total": 15606038,
+          "expenseTypes": {
+            "Salaries": 7440484,
+            "Employee benefits": 3031614,
+            "Purchased services": 1471778,
+            "Supplies and materials": 3391495,
+            "Instructional equipment": 270667
+          }
+        },
+        "local": {
+          "total": 10879928,
+          "expenseTypes": {
+            "Salaries": 3521518,
+            "Employee benefits": 1671607,
+            "Purchased services": 4388489,
+            "Supplies and materials": 1261664,
+            "Instructional equipment": 36650
+          }
+        }
+      }
+    },
+    "340": {
+      "name": "Winston Salem / Forsyth County Schools",
+      "publishedTotal": 575588317,
+      "sources": {
+        "state": {
+          "total": 372020121,
+          "expenseTypes": {
+            "Salaries": 240474271,
+            "Employee benefits": 108413467,
+            "Purchased services": 15265700,
+            "Supplies and materials": 7263859,
+            "Instructional equipment": 602824
+          }
+        },
+        "federal": {
+          "total": 58574605,
+          "expenseTypes": {
+            "Salaries": 28632327,
+            "Employee benefits": 11618122,
+            "Purchased services": 14582038,
+            "Supplies and materials": 2850110,
+            "Instructional equipment": 892008
+          }
+        },
+        "local": {
+          "total": 144993592,
+          "expenseTypes": {
+            "Salaries": 75696096,
+            "Employee benefits": 29787221,
+            "Purchased services": 31798572,
+            "Supplies and materials": 7461117,
+            "Instructional equipment": 250586
+          }
+        }
+      }
+    },
+    "350": {
+      "name": "Franklin County Schools",
+      "publishedTotal": 103799199,
+      "sources": {
+        "state": {
+          "total": 68822886,
+          "expenseTypes": {
+            "Salaries": 44817005,
+            "Employee benefits": 20145070,
+            "Purchased services": 1810753,
+            "Supplies and materials": 1910424,
+            "Instructional equipment": 139634
+          }
+        },
+        "federal": {
+          "total": 11217208,
+          "expenseTypes": {
+            "Salaries": 5223795,
+            "Employee benefits": 2130257,
+            "Purchased services": 634014,
+            "Supplies and materials": 3184343,
+            "Instructional equipment": 44799
+          }
+        },
+        "local": {
+          "total": 23759106,
+          "expenseTypes": {
+            "Salaries": 10860437,
+            "Employee benefits": 3750139,
+            "Purchased services": 6736451,
+            "Supplies and materials": 2342705,
+            "Instructional equipment": 69374
+          }
+        }
+      }
+    },
+    "360": {
+      "name": "Gaston County Schools",
+      "publishedTotal": 346776745,
+      "sources": {
+        "state": {
+          "total": 232588575,
+          "expenseTypes": {
+            "Salaries": 145341808,
+            "Employee benefits": 62304602,
+            "Purchased services": 18869150,
+            "Supplies and materials": 6059120,
+            "Instructional equipment": 13895
+          }
+        },
+        "federal": {
+          "total": 42395186,
+          "expenseTypes": {
+            "Salaries": 20013903,
+            "Employee benefits": 8088642,
+            "Purchased services": 3476488,
+            "Supplies and materials": 10541692,
+            "Instructional equipment": 274461
+          }
+        },
+        "local": {
+          "total": 71792983,
+          "expenseTypes": {
+            "Salaries": 32101840,
+            "Employee benefits": 13032395,
+            "Purchased services": 20805158,
+            "Supplies and materials": 5757381,
+            "Instructional equipment": 96209
+          }
+        }
+      }
+    },
+    "370": {
+      "name": "Gates County Schools",
+      "publishedTotal": 21618233,
+      "sources": {
+        "state": {
+          "total": 15546618,
+          "expenseTypes": {
+            "Salaries": 10137188,
+            "Employee benefits": 4305286,
+            "Purchased services": 523336,
+            "Supplies and materials": 580595,
+            "Instructional equipment": 213
+          }
+        },
+        "federal": {
+          "total": 1602491,
+          "expenseTypes": {
+            "Salaries": 778748,
+            "Employee benefits": 308736,
+            "Purchased services": 103445,
+            "Supplies and materials": 411562,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 4469124,
+          "expenseTypes": {
+            "Salaries": 1662965,
+            "Employee benefits": 704951,
+            "Purchased services": 1443259,
+            "Supplies and materials": 652551,
+            "Instructional equipment": 5398
+          }
+        }
+      }
+    },
+    "380": {
+      "name": "Graham County Schools",
+      "publishedTotal": 18517039,
+      "sources": {
+        "state": {
+          "total": 12285086,
+          "expenseTypes": {
+            "Salaries": 8052238,
+            "Employee benefits": 3579709,
+            "Purchased services": 338923,
+            "Supplies and materials": 314216,
+            "Instructional equipment": 0
+          }
+        },
+        "federal": {
+          "total": 2813510,
+          "expenseTypes": {
+            "Salaries": 1340687,
+            "Employee benefits": 599506,
+            "Purchased services": 164085,
+            "Supplies and materials": 709232,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 3418444,
+          "expenseTypes": {
+            "Salaries": 1431054,
+            "Employee benefits": 541138,
+            "Purchased services": 809093,
+            "Supplies and materials": 609352,
+            "Instructional equipment": 27807
+          }
+        }
+      }
+    },
+    "390": {
+      "name": "Granville County Schools",
+      "publishedTotal": 79563880,
+      "sources": {
+        "state": {
+          "total": 56143285,
+          "expenseTypes": {
+            "Salaries": 34139661,
+            "Employee benefits": 14339607,
+            "Purchased services": 4134917,
+            "Supplies and materials": 3062797,
+            "Instructional equipment": 421303,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 8122478,
+          "expenseTypes": {
+            "Salaries": 3528918,
+            "Employee benefits": 1496369,
+            "Purchased services": 1273941,
+            "Supplies and materials": 1823250,
+            "Instructional equipment": 0,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 15298116,
+          "expenseTypes": {
+            "Salaries": 6043218,
+            "Employee benefits": 2205703,
+            "Purchased services": 5534838,
+            "Supplies and materials": 1333809,
+            "Instructional equipment": 180548,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "400": {
+      "name": "Greene County Schools",
+      "publishedTotal": 38780485,
+      "sources": {
+        "state": {
+          "total": 28944300,
+          "expenseTypes": {
+            "Salaries": 18444610,
+            "Employee benefits": 7962463,
+            "Purchased services": 1510884,
+            "Supplies and materials": 1010555,
+            "Instructional equipment": 15788
+          }
+        },
+        "federal": {
+          "total": 4823377,
+          "expenseTypes": {
+            "Salaries": 2142394,
+            "Employee benefits": 1000271,
+            "Purchased services": 553321,
+            "Supplies and materials": 1120173,
+            "Instructional equipment": 7218
+          }
+        },
+        "local": {
+          "total": 5012809,
+          "expenseTypes": {
+            "Salaries": 1476331,
+            "Employee benefits": 626700,
+            "Purchased services": 2316719,
+            "Supplies and materials": 593059,
+            "Instructional equipment": 0
+          }
+        }
+      }
+    },
+    "410": {
+      "name": "Guilford County Schools",
+      "publishedTotal": 880494117,
+      "sources": {
+        "state": {
+          "total": 517523343,
+          "expenseTypes": {
+            "Salaries": 325569840,
+            "Employee benefits": 147791749,
+            "Purchased services": 30226030,
+            "Supplies and materials": 13873039,
+            "Instructional equipment": 62685
+          }
+        },
+        "federal": {
+          "total": 54393473,
+          "expenseTypes": {
+            "Salaries": 25362657,
+            "Employee benefits": 10303194,
+            "Purchased services": 9685842,
+            "Supplies and materials": 9041780,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 308577302,
+          "expenseTypes": {
+            "Salaries": 151373762,
+            "Employee benefits": 57275679,
+            "Purchased services": 63389759,
+            "Supplies and materials": 35634053,
+            "Instructional equipment": 904049
+          }
+        }
+      }
+    },
+    "420": {
+      "name": "Halifax County Schools",
+      "publishedTotal": 39082523,
+      "sources": {
+        "state": {
+          "total": 25942554,
+          "expenseTypes": {
+            "Salaries": 15783033,
+            "Employee benefits": 5674988,
+            "Purchased services": 3186533,
+            "Supplies and materials": 1297208,
+            "Instructional equipment": 792
+          }
+        },
+        "federal": {
+          "total": 6519842,
+          "expenseTypes": {
+            "Salaries": 2405095,
+            "Employee benefits": 928386,
+            "Purchased services": 859467,
+            "Supplies and materials": 1723926,
+            "Instructional equipment": 602968
+          }
+        },
+        "local": {
+          "total": 6620125,
+          "expenseTypes": {
+            "Salaries": 2776196,
+            "Employee benefits": 885623,
+            "Purchased services": 1598618,
+            "Supplies and materials": 1359661,
+            "Instructional equipment": 27
+          }
+        }
+      }
+    },
+    "421": {
+      "name": "Roanoke Rapids City Schools",
+      "publishedTotal": 32700665,
+      "sources": {
+        "state": {
+          "total": 23366556,
+          "expenseTypes": {
+            "Salaries": 14402622,
+            "Employee benefits": 6456540,
+            "Purchased services": 1427951,
+            "Supplies and materials": 1033136,
+            "Instructional equipment": 46307
+          }
+        },
+        "federal": {
+          "total": 3414226,
+          "expenseTypes": {
+            "Salaries": 1468818,
+            "Employee benefits": 669075,
+            "Purchased services": 225168,
+            "Supplies and materials": 1051165,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 5919882,
+          "expenseTypes": {
+            "Salaries": 2179975,
+            "Employee benefits": 815306,
+            "Purchased services": 2430657,
+            "Supplies and materials": 493017,
+            "Instructional equipment": 927
+          }
+        }
+      }
+    },
+    "422": {
+      "name": "Weldon City Schools",
+      "publishedTotal": 15335313,
+      "sources": {
+        "state": {
+          "total": 9030041,
+          "expenseTypes": {
+            "Salaries": 5109971,
+            "Employee benefits": 2154880,
+            "Purchased services": 1306853,
+            "Supplies and materials": 458337
+          }
+        },
+        "federal": {
+          "total": 2831028,
+          "expenseTypes": {
+            "Salaries": 1175087,
+            "Employee benefits": 530934,
+            "Purchased services": 588682,
+            "Supplies and materials": 536325
+          }
+        },
+        "local": {
+          "total": 3474243,
+          "expenseTypes": {
+            "Salaries": 1521929,
+            "Employee benefits": 633102,
+            "Purchased services": 1126766,
+            "Supplies and materials": 192446
+          }
+        }
+      }
+    },
+    "430": {
+      "name": "Harnett County Schools",
+      "publishedTotal": 230121393,
+      "sources": {
+        "state": {
+          "total": 155823708,
+          "expenseTypes": {
+            "Salaries": 103051292,
+            "Employee benefits": 39998379,
+            "Purchased services": 8825536,
+            "Supplies and materials": 3760107,
+            "Instructional equipment": 143394,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 27014696,
+          "expenseTypes": {
+            "Salaries": 12771000,
+            "Employee benefits": 5830723,
+            "Purchased services": 1492868,
+            "Supplies and materials": 6839423,
+            "Instructional equipment": 80682,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 47282989,
+          "expenseTypes": {
+            "Salaries": 19078131,
+            "Employee benefits": 7457286,
+            "Purchased services": 13185039,
+            "Supplies and materials": 7458203,
+            "Instructional equipment": 104330,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "440": {
+      "name": "Haywood County Schools",
+      "publishedTotal": 81632249,
+      "sources": {
+        "state": {
+          "total": 52037024,
+          "expenseTypes": {
+            "Salaries": 33575470,
+            "Employee benefits": 15251125,
+            "Purchased services": 1681968,
+            "Supplies and materials": 1408671,
+            "Instructional equipment": 119790
+          }
+        },
+        "federal": {
+          "total": 11016985,
+          "expenseTypes": {
+            "Salaries": 5023843,
+            "Employee benefits": 2252705,
+            "Purchased services": 896535,
+            "Supplies and materials": 2735230,
+            "Instructional equipment": 108672
+          }
+        },
+        "local": {
+          "total": 18578240,
+          "expenseTypes": {
+            "Salaries": 8683396,
+            "Employee benefits": 3699863,
+            "Purchased services": 4058162,
+            "Supplies and materials": 1813673,
+            "Instructional equipment": 323146
+          }
+        }
+      }
+    },
+    "450": {
+      "name": "Henderson County Schools",
+      "publishedTotal": 147198821,
+      "sources": {
+        "state": {
+          "total": 95398930,
+          "expenseTypes": {
+            "Salaries": 63965502,
+            "Employee benefits": 28128935,
+            "Purchased services": 1423906,
+            "Supplies and materials": 1818894,
+            "Instructional equipment": 61693
+          }
+        },
+        "federal": {
+          "total": 15148529,
+          "expenseTypes": {
+            "Salaries": 7379151,
+            "Employee benefits": 3339985,
+            "Purchased services": 469601,
+            "Supplies and materials": 3880104,
+            "Instructional equipment": 79688
+          }
+        },
+        "local": {
+          "total": 36651363,
+          "expenseTypes": {
+            "Salaries": 17402072,
+            "Employee benefits": 8113280,
+            "Purchased services": 6655478,
+            "Supplies and materials": 4226836,
+            "Instructional equipment": 253697
+          }
+        }
+      }
+    },
+    "460": {
+      "name": "Hertford County Schools",
+      "publishedTotal": 33288787,
+      "sources": {
+        "state": {
+          "total": 24290976,
+          "expenseTypes": {
+            "Salaries": 15342932,
+            "Employee benefits": 6262507,
+            "Purchased services": 1506183,
+            "Supplies and materials": 1179181,
+            "Instructional equipment": 173
+          }
+        },
+        "federal": {
+          "total": 4676256,
+          "expenseTypes": {
+            "Salaries": 1996215,
+            "Employee benefits": 860544,
+            "Purchased services": 669875,
+            "Supplies and materials": 1116244,
+            "Instructional equipment": 33378
+          }
+        },
+        "local": {
+          "total": 4321557,
+          "expenseTypes": {
+            "Salaries": 1188997,
+            "Employee benefits": 380039,
+            "Purchased services": 1895012,
+            "Supplies and materials": 856273,
+            "Instructional equipment": 1236
+          }
+        }
+      }
+    },
+    "470": {
+      "name": "Hoke County Schools",
+      "publishedTotal": 101257673,
+      "sources": {
+        "state": {
+          "total": 76947994,
+          "expenseTypes": {
+            "Salaries": 50266084,
+            "Employee benefits": 19175684,
+            "Purchased services": 3871198,
+            "Supplies and materials": 3608915,
+            "Instructional equipment": 26113
+          }
+        },
+        "federal": {
+          "total": 14166555,
+          "expenseTypes": {
+            "Salaries": 6597680,
+            "Employee benefits": 2800862,
+            "Purchased services": 757356,
+            "Supplies and materials": 3965039,
+            "Instructional equipment": 45618
+          }
+        },
+        "local": {
+          "total": 10143123,
+          "expenseTypes": {
+            "Salaries": 3044185,
+            "Employee benefits": 1182842,
+            "Purchased services": 4295333,
+            "Supplies and materials": 1615644,
+            "Instructional equipment": 5119
+          }
+        }
+      }
+    },
+    "480": {
+      "name": "Hyde County Schools",
+      "publishedTotal": 11686660,
+      "sources": {
+        "state": {
+          "total": 8658235,
+          "expenseTypes": {
+            "Salaries": 5323933,
+            "Employee benefits": 2299239,
+            "Purchased services": 378188,
+            "Supplies and materials": 611483,
+            "Instructional equipment": 392,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 1168166,
+          "expenseTypes": {
+            "Salaries": 327297,
+            "Employee benefits": 109236,
+            "Purchased services": 406589,
+            "Supplies and materials": 318603,
+            "Instructional equipment": 6441,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 1860259,
+          "expenseTypes": {
+            "Salaries": 213574,
+            "Employee benefits": 79254,
+            "Purchased services": 1090643,
+            "Supplies and materials": 473777,
+            "Instructional equipment": 3011,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "490": {
+      "name": "Iredell-Statesville Schools",
+      "publishedTotal": 235279759,
+      "sources": {
+        "state": {
+          "total": 154556967,
+          "expenseTypes": {
+            "Salaries": 99206623,
+            "Employee benefits": 44837737,
+            "Purchased services": 6533441,
+            "Supplies and materials": 3840616,
+            "Instructional equipment": 93550,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 20620845,
+          "expenseTypes": {
+            "Salaries": 7820873,
+            "Employee benefits": 3393600,
+            "Purchased services": 2989824,
+            "Supplies and materials": 6206737,
+            "Instructional equipment": 209811,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 60101949,
+          "expenseTypes": {
+            "Salaries": 25646240,
+            "Employee benefits": 11059570,
+            "Purchased services": 17041957,
+            "Supplies and materials": 5987916,
+            "Instructional equipment": 366266,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "491": {
+      "name": "Mooresville Graded School District",
+      "publishedTotal": 75404043,
+      "sources": {
+        "state": {
+          "total": 43885456,
+          "expenseTypes": {
+            "Salaries": 28767931,
+            "Employee benefits": 12507690,
+            "Purchased services": 989598,
+            "Supplies and materials": 1506625,
+            "Instructional equipment": 113612
+          }
+        },
+        "federal": {
+          "total": 5546210,
+          "expenseTypes": {
+            "Salaries": 2620092,
+            "Employee benefits": 1038740,
+            "Purchased services": 458530,
+            "Supplies and materials": 1266102,
+            "Instructional equipment": 162746
+          }
+        },
+        "local": {
+          "total": 25972376,
+          "expenseTypes": {
+            "Salaries": 12811208,
+            "Employee benefits": 5195387,
+            "Purchased services": 5736031,
+            "Supplies and materials": 2163847,
+            "Instructional equipment": 65903
+          }
+        }
+      }
+    },
+    "500": {
+      "name": "Jackson County Public Schools",
+      "publishedTotal": 47128683,
+      "sources": {
+        "state": {
+          "total": 28482465,
+          "expenseTypes": {
+            "Salaries": 18680640,
+            "Employee benefits": 8528327,
+            "Purchased services": 604021,
+            "Supplies and materials": 667471,
+            "Instructional equipment": 2006
+          }
+        },
+        "federal": {
+          "total": 5706139,
+          "expenseTypes": {
+            "Salaries": 2276196,
+            "Employee benefits": 1005433,
+            "Purchased services": 493264,
+            "Supplies and materials": 1756668,
+            "Instructional equipment": 174578
+          }
+        },
+        "local": {
+          "total": 12940080,
+          "expenseTypes": {
+            "Salaries": 5688334,
+            "Employee benefits": 2555442,
+            "Purchased services": 3508506,
+            "Supplies and materials": 1147759,
+            "Instructional equipment": 40039
+          }
+        }
+      }
+    },
+    "510": {
+      "name": "Johnston County Public Schools",
+      "publishedTotal": 434730059,
+      "sources": {
+        "state": {
+          "total": 293406880,
+          "expenseTypes": {
+            "Salaries": 202129828,
+            "Employee benefits": 78724242,
+            "Purchased services": 8232753,
+            "Supplies and materials": 4320057,
+            "Instructional equipment": 0
+          }
+        },
+        "federal": {
+          "total": 36967526,
+          "expenseTypes": {
+            "Salaries": 15340649,
+            "Employee benefits": 6437098,
+            "Purchased services": 3993676,
+            "Supplies and materials": 11150582,
+            "Instructional equipment": 45521
+          }
+        },
+        "local": {
+          "total": 104355653,
+          "expenseTypes": {
+            "Salaries": 34516565,
+            "Employee benefits": 20251504,
+            "Purchased services": 32259472,
+            "Supplies and materials": 17112172,
+            "Instructional equipment": 215940
+          }
+        }
+      }
+    },
+    "520": {
+      "name": "Jones County Schools",
+      "publishedTotal": 16320707,
+      "sources": {
+        "state": {
+          "total": 11782004,
+          "expenseTypes": {
+            "Salaries": 7641689,
+            "Employee benefits": 3330221,
+            "Purchased services": 483673,
+            "Supplies and materials": 281421,
+            "Instructional equipment": 0,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 2048930,
+          "expenseTypes": {
+            "Salaries": 864424,
+            "Employee benefits": 363715,
+            "Purchased services": 271477,
+            "Supplies and materials": 539325,
+            "Instructional equipment": 9989,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 2489771,
+          "expenseTypes": {
+            "Salaries": 943865,
+            "Employee benefits": 299427,
+            "Purchased services": 941468,
+            "Supplies and materials": 294876,
+            "Instructional equipment": 10135,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "530": {
+      "name": "Lee County Schools",
+      "publishedTotal": 115072682,
+      "sources": {
+        "state": {
+          "total": 76239604,
+          "expenseTypes": {
+            "Salaries": 49545742,
+            "Employee benefits": 21029491,
+            "Purchased services": 3466479,
+            "Supplies and materials": 2117414,
+            "Instructional equipment": 80478
+          }
+        },
+        "federal": {
+          "total": 13122947,
+          "expenseTypes": {
+            "Salaries": 5959747,
+            "Employee benefits": 2642211,
+            "Purchased services": 946815,
+            "Supplies and materials": 3440685,
+            "Instructional equipment": 133489
+          }
+        },
+        "local": {
+          "total": 25710129,
+          "expenseTypes": {
+            "Salaries": 12301452,
+            "Employee benefits": 4712473,
+            "Purchased services": 6761426,
+            "Supplies and materials": 1925707,
+            "Instructional equipment": 9071
+          }
+        }
+      }
+    },
+    "540": {
+      "name": "Lenoir County Public Schools",
+      "publishedTotal": 98802939,
+      "sources": {
+        "state": {
+          "total": 71451289,
+          "expenseTypes": {
+            "Salaries": 46266397,
+            "Employee benefits": 20359051,
+            "Purchased services": 2552971,
+            "Supplies and materials": 2272870,
+            "Instructional equipment": 0
+          }
+        },
+        "federal": {
+          "total": 15365653,
+          "expenseTypes": {
+            "Salaries": 4819463,
+            "Employee benefits": 1957656,
+            "Purchased services": 2503593,
+            "Supplies and materials": 5039119,
+            "Instructional equipment": 1045822
+          }
+        },
+        "local": {
+          "total": 11985997,
+          "expenseTypes": {
+            "Salaries": 3854878,
+            "Employee benefits": 1353095,
+            "Purchased services": 4793937,
+            "Supplies and materials": 1833887,
+            "Instructional equipment": 150200
+          }
+        }
+      }
+    },
+    "550": {
+      "name": "Lincoln County Schools",
+      "publishedTotal": 133156774,
+      "sources": {
+        "state": {
+          "total": 87394147,
+          "expenseTypes": {
+            "Salaries": 57964579,
+            "Employee benefits": 26787935,
+            "Purchased services": 1157277,
+            "Supplies and materials": 1424553,
+            "Instructional equipment": 59803
+          }
+        },
+        "federal": {
+          "total": 11185880,
+          "expenseTypes": {
+            "Salaries": 5131890,
+            "Employee benefits": 2257573,
+            "Purchased services": 278225,
+            "Supplies and materials": 3502991,
+            "Instructional equipment": 15201
+          }
+        },
+        "local": {
+          "total": 34576745,
+          "expenseTypes": {
+            "Salaries": 17443899,
+            "Employee benefits": 6085328,
+            "Purchased services": 7175170,
+            "Supplies and materials": 3587600,
+            "Instructional equipment": 284748
+          }
+        }
+      }
+    },
+    "560": {
+      "name": "Macon County Schools",
+      "publishedTotal": 55811206,
+      "sources": {
+        "state": {
+          "total": 36168210,
+          "expenseTypes": {
+            "Salaries": 23320394,
+            "Employee benefits": 10762988,
+            "Purchased services": 617989,
+            "Supplies and materials": 1459718,
+            "Instructional equipment": 7121
+          }
+        },
+        "federal": {
+          "total": 6502102,
+          "expenseTypes": {
+            "Salaries": 2876524,
+            "Employee benefits": 1347043,
+            "Purchased services": 359296,
+            "Supplies and materials": 1919239,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 13140893,
+          "expenseTypes": {
+            "Salaries": 5820723,
+            "Employee benefits": 2456906,
+            "Purchased services": 3115423,
+            "Supplies and materials": 1726877,
+            "Instructional equipment": 20964
+          }
+        }
+      }
+    },
+    "570": {
+      "name": "Madison County Schools",
+      "publishedTotal": 29913581,
+      "sources": {
+        "state": {
+          "total": 21944073,
+          "expenseTypes": {
+            "Salaries": 14395562,
+            "Employee benefits": 6333234,
+            "Purchased services": 286630,
+            "Supplies and materials": 928647
+          }
+        },
+        "federal": {
+          "total": 3736808,
+          "expenseTypes": {
+            "Salaries": 2031048,
+            "Employee benefits": 813763,
+            "Purchased services": 86198,
+            "Supplies and materials": 805799
+          }
+        },
+        "local": {
+          "total": 4232699,
+          "expenseTypes": {
+            "Salaries": 1484112,
+            "Employee benefits": 545772,
+            "Purchased services": 1651889,
+            "Supplies and materials": 550926
+          }
+        }
+      }
+    },
+    "580": {
+      "name": "Martin County Schools",
+      "publishedTotal": 38211609,
+      "sources": {
+        "state": {
+          "total": 27558647,
+          "expenseTypes": {
+            "Salaries": 16506891,
+            "Employee benefits": 7531411,
+            "Purchased services": 2182324,
+            "Supplies and materials": 1274535,
+            "Instructional equipment": 63486
+          }
+        },
+        "federal": {
+          "total": 5246537,
+          "expenseTypes": {
+            "Salaries": 2334232,
+            "Employee benefits": 1144372,
+            "Purchased services": 721699,
+            "Supplies and materials": 1004786,
+            "Instructional equipment": 41448
+          }
+        },
+        "local": {
+          "total": 5406424,
+          "expenseTypes": {
+            "Salaries": 1631717,
+            "Employee benefits": 636560,
+            "Purchased services": 2335495,
+            "Supplies and materials": 612064,
+            "Instructional equipment": 190588
+          }
+        }
+      }
+    },
+    "590": {
+      "name": "McDowell County Schools",
+      "publishedTotal": 72621269,
+      "sources": {
+        "state": {
+          "total": 48870442,
+          "expenseTypes": {
+            "Salaries": 31530762,
+            "Employee benefits": 13834542,
+            "Purchased services": 2117199,
+            "Supplies and materials": 1387832,
+            "Instructional equipment": 107
+          }
+        },
+        "federal": {
+          "total": 10251038,
+          "expenseTypes": {
+            "Salaries": 4952658,
+            "Employee benefits": 2012898,
+            "Purchased services": 974340,
+            "Supplies and materials": 2271463,
+            "Instructional equipment": 39679
+          }
+        },
+        "local": {
+          "total": 13499788,
+          "expenseTypes": {
+            "Salaries": 4921924,
+            "Employee benefits": 1948179,
+            "Purchased services": 3281910,
+            "Supplies and materials": 3039866,
+            "Instructional equipment": 307909
+          }
+        }
+      }
+    },
+    "600": {
+      "name": "Charlotte-Mecklenburg Schools",
+      "publishedTotal": 1854747739,
+      "sources": {
+        "state": {
+          "total": 1070014877,
+          "expenseTypes": {
+            "Salaries": 690742487,
+            "Employee benefits": 306892049,
+            "Purchased services": 48590757,
+            "Supplies and materials": 20050297,
+            "Instructional equipment": 3739287,
+            "Other objects": 0
+          }
+        },
+        "federal": {
+          "total": 163786092,
+          "expenseTypes": {
+            "Salaries": 75441497,
+            "Employee benefits": 24160716,
+            "Purchased services": 16543823,
+            "Supplies and materials": 47462272,
+            "Instructional equipment": 176192,
+            "Other objects": 1592
+          }
+        },
+        "local": {
+          "total": 620946770,
+          "expenseTypes": {
+            "Salaries": 315096046,
+            "Employee benefits": 115250778,
+            "Purchased services": 123436335,
+            "Supplies and materials": 62363287,
+            "Instructional equipment": 4793064,
+            "Other objects": 7260
+          }
+        }
+      }
+    },
+    "610": {
+      "name": "Mitchell County Schools",
+      "publishedTotal": 24698607,
+      "sources": {
+        "state": {
+          "total": 18546365,
+          "expenseTypes": {
+            "Salaries": 12208731,
+            "Employee benefits": 5329016,
+            "Purchased services": 349044,
+            "Supplies and materials": 636410,
+            "Instructional equipment": 23164
+          }
+        },
+        "federal": {
+          "total": 2673169,
+          "expenseTypes": {
+            "Salaries": 1157074,
+            "Employee benefits": 566231,
+            "Purchased services": 329024,
+            "Supplies and materials": 620840,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 3479072,
+          "expenseTypes": {
+            "Salaries": 1189207,
+            "Employee benefits": 391972,
+            "Purchased services": 1474264,
+            "Supplies and materials": 423629,
+            "Instructional equipment": 0
+          }
+        }
+      }
+    },
+    "620": {
+      "name": "Montgomery County Schools",
+      "publishedTotal": 46214262,
+      "sources": {
+        "state": {
+          "total": 31196045,
+          "expenseTypes": {
+            "Salaries": 19838166,
+            "Employee benefits": 8360904,
+            "Purchased services": 1442743,
+            "Supplies and materials": 1430942,
+            "Instructional equipment": 8131,
+            "Other objects": 115159
+          }
+        },
+        "federal": {
+          "total": 5586498,
+          "expenseTypes": {
+            "Salaries": 2519832,
+            "Employee benefits": 1142208,
+            "Purchased services": 404528,
+            "Supplies and materials": 1519930,
+            "Instructional equipment": 0,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 9431719,
+          "expenseTypes": {
+            "Salaries": 3222491,
+            "Employee benefits": 1167144,
+            "Purchased services": 3108201,
+            "Supplies and materials": 1923959,
+            "Instructional equipment": 9924,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "630": {
+      "name": "Moore County Schools",
+      "publishedTotal": 155678076,
+      "sources": {
+        "state": {
+          "total": 99961543,
+          "expenseTypes": {
+            "Salaries": 67383268,
+            "Employee benefits": 26778298,
+            "Purchased services": 1591651,
+            "Supplies and materials": 4061606,
+            "Instructional equipment": 101720,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 16514968,
+          "expenseTypes": {
+            "Salaries": 6951837,
+            "Employee benefits": 3064380,
+            "Purchased services": 2354802,
+            "Supplies and materials": 4042801,
+            "Instructional equipment": 101148,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 39201565,
+          "expenseTypes": {
+            "Salaries": 17813248,
+            "Employee benefits": 9936803,
+            "Purchased services": 6478887,
+            "Supplies and materials": 4672107,
+            "Instructional equipment": 300520,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "640": {
+      "name": "Nash County Public Schools",
+      "publishedTotal": 162776590,
+      "sources": {
+        "state": {
+          "total": 112615408,
+          "expenseTypes": {
+            "Salaries": 69635355,
+            "Employee benefits": 30621540,
+            "Purchased services": 6734083,
+            "Supplies and materials": 5624414,
+            "Instructional equipment": 16
+          }
+        },
+        "federal": {
+          "total": 22183276,
+          "expenseTypes": {
+            "Salaries": 10388272,
+            "Employee benefits": 4335034,
+            "Purchased services": 2055175,
+            "Supplies and materials": 5360346,
+            "Instructional equipment": 44449
+          }
+        },
+        "local": {
+          "total": 27977906,
+          "expenseTypes": {
+            "Salaries": 12646443,
+            "Employee benefits": 4448629,
+            "Purchased services": 8104907,
+            "Supplies and materials": 2563422,
+            "Instructional equipment": 214505
+          }
+        }
+      }
+    },
+    "650": {
+      "name": "New Hanover County Schools",
+      "publishedTotal": 313795806,
+      "sources": {
+        "state": {
+          "total": 181914516,
+          "expenseTypes": {
+            "Salaries": 118460408,
+            "Employee benefits": 56013282,
+            "Purchased services": 3788064,
+            "Supplies and materials": 3445449,
+            "Instructional equipment": 207313
+          }
+        },
+        "federal": {
+          "total": 24950711,
+          "expenseTypes": {
+            "Salaries": 10495826,
+            "Employee benefits": 4388165,
+            "Purchased services": 2789490,
+            "Supplies and materials": 6885403,
+            "Instructional equipment": 391827
+          }
+        },
+        "local": {
+          "total": 106930579,
+          "expenseTypes": {
+            "Salaries": 55291459,
+            "Employee benefits": 22966986,
+            "Purchased services": 19464711,
+            "Supplies and materials": 8793535,
+            "Instructional equipment": 413888
+          }
+        }
+      }
+    },
+    "660": {
+      "name": "Northampton County Schools",
+      "publishedTotal": 22519675,
+      "sources": {
+        "state": {
+          "total": 15246767,
+          "expenseTypes": {
+            "Salaries": 9800585,
+            "Employee benefits": 3786683,
+            "Purchased services": 963388,
+            "Supplies and materials": 638029,
+            "Instructional equipment": 13082,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 3978761,
+          "expenseTypes": {
+            "Salaries": 1496949,
+            "Employee benefits": 507509,
+            "Purchased services": 825111,
+            "Supplies and materials": 1149192,
+            "Instructional equipment": 0,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 3294144,
+          "expenseTypes": {
+            "Salaries": 817601,
+            "Employee benefits": 269572,
+            "Purchased services": 1594283,
+            "Supplies and materials": 612688,
+            "Instructional equipment": 0,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "670": {
+      "name": "Onslow County Schools",
+      "publishedTotal": 329712606,
+      "sources": {
+        "state": {
+          "total": 205451352,
+          "expenseTypes": {
+            "Salaries": 127773734,
+            "Employee benefits": 54686436,
+            "Purchased services": 15240592,
+            "Supplies and materials": 7544942,
+            "Instructional equipment": 205648
+          }
+        },
+        "federal": {
+          "total": 32503064,
+          "expenseTypes": {
+            "Salaries": 13894003,
+            "Employee benefits": 5949920,
+            "Purchased services": 2758495,
+            "Supplies and materials": 8933773,
+            "Instructional equipment": 966873
+          }
+        },
+        "local": {
+          "total": 91758190,
+          "expenseTypes": {
+            "Salaries": 41983289,
+            "Employee benefits": 17081412,
+            "Purchased services": 16632123,
+            "Supplies and materials": 15237858,
+            "Instructional equipment": 823508
+          }
+        }
+      }
+    },
+    "680": {
+      "name": "Orange County Schools",
+      "publishedTotal": 103649067,
+      "sources": {
+        "state": {
+          "total": 55902219,
+          "expenseTypes": {
+            "Salaries": 36156273,
+            "Employee benefits": 16022483,
+            "Purchased services": 1256232,
+            "Supplies and materials": 2457454,
+            "Instructional equipment": 9777
+          }
+        },
+        "federal": {
+          "total": 6586073,
+          "expenseTypes": {
+            "Salaries": 2913316,
+            "Employee benefits": 1472510,
+            "Purchased services": 541973,
+            "Supplies and materials": 1639775,
+            "Instructional equipment": 18499
+          }
+        },
+        "local": {
+          "total": 41160776,
+          "expenseTypes": {
+            "Salaries": 22609989,
+            "Employee benefits": 9389852,
+            "Purchased services": 7416281,
+            "Supplies and materials": 1665293,
+            "Instructional equipment": 79361
+          }
+        }
+      }
+    },
+    "681": {
+      "name": "Chapel Hill-Carrboro City Schools",
+      "publishedTotal": 183203760,
+      "sources": {
+        "state": {
+          "total": 83175029,
+          "expenseTypes": {
+            "Salaries": 56207738,
+            "Employee benefits": 23748908,
+            "Purchased services": 1648778,
+            "Supplies and materials": 1488858,
+            "Instructional equipment": 80747
+          }
+        },
+        "federal": {
+          "total": 6820642,
+          "expenseTypes": {
+            "Salaries": 2366735,
+            "Employee benefits": 1019611,
+            "Purchased services": 3119221,
+            "Supplies and materials": 232376,
+            "Instructional equipment": 82699
+          }
+        },
+        "local": {
+          "total": 93208090,
+          "expenseTypes": {
+            "Salaries": 52929530,
+            "Employee benefits": 23631289,
+            "Purchased services": 13309642,
+            "Supplies and materials": 3236333,
+            "Instructional equipment": 101296
+          }
+        }
+      }
+    },
+    "690": {
+      "name": "Pamlico County Schools",
+      "publishedTotal": 19911159,
+      "sources": {
+        "state": {
+          "total": 13377799,
+          "expenseTypes": {
+            "Salaries": 8628476,
+            "Employee benefits": 3872829,
+            "Purchased services": 493463,
+            "Supplies and materials": 332107,
+            "Instructional equipment": 50924
+          }
+        },
+        "federal": {
+          "total": 1981403,
+          "expenseTypes": {
+            "Salaries": 867399,
+            "Employee benefits": 393241,
+            "Purchased services": 139300,
+            "Supplies and materials": 563316,
+            "Instructional equipment": 18147
+          }
+        },
+        "local": {
+          "total": 4551956,
+          "expenseTypes": {
+            "Salaries": 2066811,
+            "Employee benefits": 586026,
+            "Purchased services": 1597469,
+            "Supplies and materials": 285507,
+            "Instructional equipment": 16143
+          }
+        }
+      }
+    },
+    "700": {
+      "name": "Elizabeth City-Pasquotank Public Schools",
+      "publishedTotal": 65144712,
+      "sources": {
+        "state": {
+          "total": 43716439,
+          "expenseTypes": {
+            "Salaries": 26976399,
+            "Employee benefits": 10698466,
+            "Purchased services": 4603148,
+            "Supplies and materials": 1376466,
+            "Instructional equipment": 16960,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 8015734,
+          "expenseTypes": {
+            "Salaries": 3474889,
+            "Employee benefits": 1457573,
+            "Purchased services": 402995,
+            "Supplies and materials": 2468594,
+            "Instructional equipment": 211683,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 13412539,
+          "expenseTypes": {
+            "Salaries": 4414644,
+            "Employee benefits": 1992258,
+            "Purchased services": 5735724,
+            "Supplies and materials": 1068737,
+            "Instructional equipment": 201176,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "710": {
+      "name": "Pender County Schools",
+      "publishedTotal": 135774777,
+      "sources": {
+        "state": {
+          "total": 84171138,
+          "expenseTypes": {
+            "Salaries": 53630870,
+            "Employee benefits": 24257980,
+            "Purchased services": 3026769,
+            "Supplies and materials": 3163694,
+            "Instructional equipment": 1825,
+            "Other objects": 90000
+          }
+        },
+        "federal": {
+          "total": 13097513,
+          "expenseTypes": {
+            "Salaries": 3928923,
+            "Employee benefits": 1651797,
+            "Purchased services": 6082774,
+            "Supplies and materials": 1381214,
+            "Instructional equipment": 52805,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 38506127,
+          "expenseTypes": {
+            "Salaries": 14866939,
+            "Employee benefits": 5504069,
+            "Purchased services": 12366068,
+            "Supplies and materials": 5650458,
+            "Instructional equipment": 118593,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "720": {
+      "name": "Perquimans County Schools",
+      "publishedTotal": 25184057,
+      "sources": {
+        "state": {
+          "total": 18282372,
+          "expenseTypes": {
+            "Salaries": 11641230,
+            "Employee benefits": 5002827,
+            "Purchased services": 836603,
+            "Supplies and materials": 709086,
+            "Instructional equipment": 92626
+          }
+        },
+        "federal": {
+          "total": 2832737,
+          "expenseTypes": {
+            "Salaries": 1241069,
+            "Employee benefits": 614112,
+            "Purchased services": 215643,
+            "Supplies and materials": 746802,
+            "Instructional equipment": 15111
+          }
+        },
+        "local": {
+          "total": 4068948,
+          "expenseTypes": {
+            "Salaries": 1413506,
+            "Employee benefits": 522770,
+            "Purchased services": 1533948,
+            "Supplies and materials": 492889,
+            "Instructional equipment": 105835
+          }
+        }
+      }
+    },
+    "730": {
+      "name": "Person County Schools",
+      "publishedTotal": 58673600,
+      "sources": {
+        "state": {
+          "total": 39451218,
+          "expenseTypes": {
+            "Salaries": 24454325,
+            "Employee benefits": 9855117,
+            "Purchased services": 3056585,
+            "Supplies and materials": 2046370,
+            "Instructional equipment": 38821
+          }
+        },
+        "federal": {
+          "total": 7084161,
+          "expenseTypes": {
+            "Salaries": 2521131,
+            "Employee benefits": 1124895,
+            "Purchased services": 3054343,
+            "Supplies and materials": 334096,
+            "Instructional equipment": 49696
+          }
+        },
+        "local": {
+          "total": 12138220,
+          "expenseTypes": {
+            "Salaries": 4295244,
+            "Employee benefits": 1541894,
+            "Purchased services": 4382061,
+            "Supplies and materials": 1758051,
+            "Instructional equipment": 160970
+          }
+        }
+      }
+    },
+    "740": {
+      "name": "Pitt County Schools",
+      "publishedTotal": 294622386,
+      "sources": {
+        "state": {
+          "total": 200853242,
+          "expenseTypes": {
+            "Salaries": 123842623,
+            "Employee benefits": 55310387,
+            "Purchased services": 15699118,
+            "Supplies and materials": 5985066,
+            "Instructional equipment": 16048
+          }
+        },
+        "federal": {
+          "total": 34216883,
+          "expenseTypes": {
+            "Salaries": 14108313,
+            "Employee benefits": 6558393,
+            "Purchased services": 2743935,
+            "Supplies and materials": 10352120,
+            "Instructional equipment": 454122
+          }
+        },
+        "local": {
+          "total": 59552263,
+          "expenseTypes": {
+            "Salaries": 25056523,
+            "Employee benefits": 10538367,
+            "Purchased services": 12705695,
+            "Supplies and materials": 10714510,
+            "Instructional equipment": 537168
+          }
+        }
+      }
+    },
+    "750": {
+      "name": "Polk County Schools",
+      "publishedTotal": 31999460,
+      "sources": {
+        "state": {
+          "total": 19890016,
+          "expenseTypes": {
+            "Salaries": 13205098,
+            "Employee benefits": 5912143,
+            "Purchased services": 274009,
+            "Supplies and materials": 488760,
+            "Instructional equipment": 10006
+          }
+        },
+        "federal": {
+          "total": 4069275,
+          "expenseTypes": {
+            "Salaries": 2010141,
+            "Employee benefits": 830418,
+            "Purchased services": 181374,
+            "Supplies and materials": 1008800,
+            "Instructional equipment": 38542
+          }
+        },
+        "local": {
+          "total": 8040171,
+          "expenseTypes": {
+            "Salaries": 3547248,
+            "Employee benefits": 1449251,
+            "Purchased services": 2273541,
+            "Supplies and materials": 763534,
+            "Instructional equipment": 6597
+          }
+        }
+      }
+    },
+    "760": {
+      "name": "Randolph County School System",
+      "publishedTotal": 170386710,
+      "sources": {
+        "state": {
+          "total": 119789379,
+          "expenseTypes": {
+            "Salaries": 76294898,
+            "Employee benefits": 35625032,
+            "Purchased services": 4862646,
+            "Supplies and materials": 2935612,
+            "Instructional equipment": 71191
+          }
+        },
+        "federal": {
+          "total": 19147646,
+          "expenseTypes": {
+            "Salaries": 7938218,
+            "Employee benefits": 3781961,
+            "Purchased services": 996588,
+            "Supplies and materials": 6340869,
+            "Instructional equipment": 90010
+          }
+        },
+        "local": {
+          "total": 31449685,
+          "expenseTypes": {
+            "Salaries": 12416534,
+            "Employee benefits": 4275095,
+            "Purchased services": 11957391,
+            "Supplies and materials": 2762474,
+            "Instructional equipment": 38191
+          }
+        }
+      }
+    },
+    "761": {
+      "name": "Asheboro City Schools",
+      "publishedTotal": 55498749,
+      "sources": {
+        "state": {
+          "total": 37694786,
+          "expenseTypes": {
+            "Salaries": 24055777,
+            "Employee benefits": 10906737,
+            "Purchased services": 2097171,
+            "Supplies and materials": 589041,
+            "Instructional equipment": 1060,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 5910091,
+          "expenseTypes": {
+            "Salaries": 2680237,
+            "Employee benefits": 996735,
+            "Purchased services": 395642,
+            "Supplies and materials": 1764139,
+            "Instructional equipment": 73338,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 11893871,
+          "expenseTypes": {
+            "Salaries": 4449948,
+            "Employee benefits": 1781965,
+            "Purchased services": 4593111,
+            "Supplies and materials": 1068847,
+            "Instructional equipment": 0,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "770": {
+      "name": "Richmond County Schools",
+      "publishedTotal": 84028705,
+      "sources": {
+        "state": {
+          "total": 57626692,
+          "expenseTypes": {
+            "Salaries": 37521095,
+            "Employee benefits": 16204711,
+            "Purchased services": 1916804,
+            "Supplies and materials": 1929052,
+            "Instructional equipment": 10030,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 13372084,
+          "expenseTypes": {
+            "Salaries": 5092587,
+            "Employee benefits": 2466157,
+            "Purchased services": 422377,
+            "Supplies and materials": 4061337,
+            "Instructional equipment": 1329626,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 13029928,
+          "expenseTypes": {
+            "Salaries": 4505976,
+            "Employee benefits": 1862544,
+            "Purchased services": 4844298,
+            "Supplies and materials": 1356929,
+            "Instructional equipment": 460181,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "780": {
+      "name": "Public Schools of Robeson County",
+      "publishedTotal": 273422250,
+      "sources": {
+        "state": {
+          "total": 188006204,
+          "expenseTypes": {
+            "Salaries": 116010039,
+            "Employee benefits": 49718274,
+            "Purchased services": 15185722,
+            "Supplies and materials": 6508331,
+            "Instructional equipment": 583838
+          }
+        },
+        "federal": {
+          "total": 57917116,
+          "expenseTypes": {
+            "Salaries": 17059884,
+            "Employee benefits": 8392263,
+            "Purchased services": 3303558,
+            "Supplies and materials": 14620461,
+            "Instructional equipment": 14540950
+          }
+        },
+        "local": {
+          "total": 27498929,
+          "expenseTypes": {
+            "Salaries": 6068316,
+            "Employee benefits": 2810851,
+            "Purchased services": 14842884,
+            "Supplies and materials": 3713825,
+            "Instructional equipment": 63053
+          }
+        }
+      }
+    },
+    "790": {
+      "name": "Rockingham County Schools",
+      "publishedTotal": 133278181,
+      "sources": {
+        "state": {
+          "total": 93495246,
+          "expenseTypes": {
+            "Salaries": 61353868,
+            "Employee benefits": 27309404,
+            "Purchased services": 2598080,
+            "Supplies and materials": 2182757,
+            "Instructional equipment": 51137
+          }
+        },
+        "federal": {
+          "total": 16805735,
+          "expenseTypes": {
+            "Salaries": 6956447,
+            "Employee benefits": 3250963,
+            "Purchased services": 852505,
+            "Supplies and materials": 5332709,
+            "Instructional equipment": 413111
+          }
+        },
+        "local": {
+          "total": 22977201,
+          "expenseTypes": {
+            "Salaries": 7593961,
+            "Employee benefits": 3025093,
+            "Purchased services": 8994497,
+            "Supplies and materials": 2981769,
+            "Instructional equipment": 381881
+          }
+        }
+      }
+    },
+    "800": {
+      "name": "Rowan-Salisbury Schools",
+      "publishedTotal": 227051054,
+      "sources": {
+        "state": {
+          "total": 143022188,
+          "expenseTypes": {
+            "Salaries": 93000822,
+            "Employee benefits": 37138473,
+            "Purchased services": 6141097,
+            "Supplies and materials": 5594389,
+            "Instructional equipment": 1147407
+          }
+        },
+        "federal": {
+          "total": 30238048,
+          "expenseTypes": {
+            "Salaries": 12490006,
+            "Employee benefits": 5702383,
+            "Purchased services": 3588579,
+            "Supplies and materials": 8457080,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 53790817,
+          "expenseTypes": {
+            "Salaries": 17114070,
+            "Employee benefits": 10133816,
+            "Purchased services": 19201501,
+            "Supplies and materials": 5564610,
+            "Instructional equipment": 1776820
+          }
+        }
+      }
+    },
+    "810": {
+      "name": "Rutherford County Schools",
+      "publishedTotal": 90795356,
+      "sources": {
+        "state": {
+          "total": 61266691,
+          "expenseTypes": {
+            "Salaries": 39440144,
+            "Employee benefits": 18105948,
+            "Purchased services": 1596657,
+            "Supplies and materials": 2113110,
+            "Instructional equipment": 10832
+          }
+        },
+        "federal": {
+          "total": 12134394,
+          "expenseTypes": {
+            "Salaries": 4367081,
+            "Employee benefits": 2078922,
+            "Purchased services": 5221136,
+            "Supplies and materials": 395541,
+            "Instructional equipment": 71714
+          }
+        },
+        "local": {
+          "total": 17394273,
+          "expenseTypes": {
+            "Salaries": 5946412,
+            "Employee benefits": 2500964,
+            "Purchased services": 5252443,
+            "Supplies and materials": 3569225,
+            "Instructional equipment": 125229
+          }
+        }
+      }
+    },
+    "820": {
+      "name": "Sampson County Schools",
+      "publishedTotal": 102488674,
+      "sources": {
+        "state": {
+          "total": 72909580,
+          "expenseTypes": {
+            "Salaries": 46291831,
+            "Employee benefits": 20889379,
+            "Purchased services": 2025191,
+            "Supplies and materials": 3602135,
+            "Instructional equipment": 101044
+          }
+        },
+        "federal": {
+          "total": 15056130,
+          "expenseTypes": {
+            "Salaries": 6188858,
+            "Employee benefits": 3143074,
+            "Purchased services": 1327406,
+            "Supplies and materials": 4388155,
+            "Instructional equipment": 8637
+          }
+        },
+        "local": {
+          "total": 14522966,
+          "expenseTypes": {
+            "Salaries": 5019222,
+            "Employee benefits": 1761130,
+            "Purchased services": 5391512,
+            "Supplies and materials": 2340631,
+            "Instructional equipment": 10471
+          }
+        }
+      }
+    },
+    "821": {
+      "name": "Clinton City Schools",
+      "publishedTotal": 37449396,
+      "sources": {
+        "state": {
+          "total": 25077793,
+          "expenseTypes": {
+            "Salaries": 15854916,
+            "Employee benefits": 7001904,
+            "Purchased services": 1166881,
+            "Supplies and materials": 1014722,
+            "Instructional equipment": 39370
+          }
+        },
+        "federal": {
+          "total": 4950931,
+          "expenseTypes": {
+            "Salaries": 1824918,
+            "Employee benefits": 840356,
+            "Purchased services": 680519,
+            "Supplies and materials": 1539365,
+            "Instructional equipment": 65773
+          }
+        },
+        "local": {
+          "total": 7420674,
+          "expenseTypes": {
+            "Salaries": 2680770,
+            "Employee benefits": 1116084,
+            "Purchased services": 2621841,
+            "Supplies and materials": 991940,
+            "Instructional equipment": 10039
+          }
+        }
+      }
+    },
+    "830": {
+      "name": "Scotland County Schools",
+      "publishedTotal": 74616144,
+      "sources": {
+        "state": {
+          "total": 49443276,
+          "expenseTypes": {
+            "Salaries": 31100108,
+            "Employee benefits": 13449622,
+            "Purchased services": 2705042,
+            "Supplies and materials": 2149451,
+            "Instructional equipment": 39053
+          }
+        },
+        "federal": {
+          "total": 12873474,
+          "expenseTypes": {
+            "Salaries": 6224620,
+            "Employee benefits": 2755347,
+            "Purchased services": 991573,
+            "Supplies and materials": 2655866,
+            "Instructional equipment": 246068
+          }
+        },
+        "local": {
+          "total": 12299394,
+          "expenseTypes": {
+            "Salaries": 4244324,
+            "Employee benefits": 1726297,
+            "Purchased services": 5262007,
+            "Supplies and materials": 1056694,
+            "Instructional equipment": 10072
+          }
+        }
+      }
+    },
+    "840": {
+      "name": "Stanly County Schools",
+      "publishedTotal": 100810827,
+      "sources": {
+        "state": {
+          "total": 70439589,
+          "expenseTypes": {
+            "Salaries": 46504610,
+            "Employee benefits": 21160766,
+            "Purchased services": 947025,
+            "Supplies and materials": 1792199,
+            "Instructional equipment": 34989
+          }
+        },
+        "federal": {
+          "total": 11305959,
+          "expenseTypes": {
+            "Salaries": 4502127,
+            "Employee benefits": 2043024,
+            "Purchased services": 1750688,
+            "Supplies and materials": 2995463,
+            "Instructional equipment": 14657
+          }
+        },
+        "local": {
+          "total": 19065281,
+          "expenseTypes": {
+            "Salaries": 7386319,
+            "Employee benefits": 2945233,
+            "Purchased services": 6886790,
+            "Supplies and materials": 1846077,
+            "Instructional equipment": 862
+          }
+        }
+      }
+    },
+    "850": {
+      "name": "Stokes County Schools",
+      "publishedTotal": 72975066,
+      "sources": {
+        "state": {
+          "total": 49264745,
+          "expenseTypes": {
+            "Salaries": 31569378,
+            "Employee benefits": 14328161,
+            "Purchased services": 1524260,
+            "Supplies and materials": 1678126,
+            "Instructional equipment": 119820,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 8156204,
+          "expenseTypes": {
+            "Salaries": 3842002,
+            "Employee benefits": 1601276,
+            "Purchased services": 380009,
+            "Supplies and materials": 2281876,
+            "Instructional equipment": 51041,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 15554116,
+          "expenseTypes": {
+            "Salaries": 6295974,
+            "Employee benefits": 2817721,
+            "Purchased services": 4171364,
+            "Supplies and materials": 2258384,
+            "Instructional equipment": 10673,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "860": {
+      "name": "Surry County Schools",
+      "publishedTotal": 86940346,
+      "sources": {
+        "state": {
+          "total": 60630236,
+          "expenseTypes": {
+            "Salaries": 39270715,
+            "Employee benefits": 17925492,
+            "Purchased services": 1751317,
+            "Supplies and materials": 1573807,
+            "Instructional equipment": 108905
+          }
+        },
+        "federal": {
+          "total": 12421531,
+          "expenseTypes": {
+            "Salaries": 5262965,
+            "Employee benefits": 2578504,
+            "Purchased services": 684536,
+            "Supplies and materials": 3471792,
+            "Instructional equipment": 423734
+          }
+        },
+        "local": {
+          "total": 13888577,
+          "expenseTypes": {
+            "Salaries": 5392304,
+            "Employee benefits": 2055351,
+            "Purchased services": 4463174,
+            "Supplies and materials": 1873533,
+            "Instructional equipment": 104215
+          }
+        }
+      }
+    },
+    "861": {
+      "name": "Elkin City Schools",
+      "publishedTotal": 15293679,
+      "sources": {
+        "state": {
+          "total": 11338718,
+          "expenseTypes": {
+            "Salaries": 7204997,
+            "Employee benefits": 3115172,
+            "Purchased services": 692963,
+            "Supplies and materials": 324106,
+            "Instructional equipment": 1480
+          }
+        },
+        "federal": {
+          "total": 1142262,
+          "expenseTypes": {
+            "Salaries": 491129,
+            "Employee benefits": 222903,
+            "Purchased services": 126465,
+            "Supplies and materials": 301765,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 2812699,
+          "expenseTypes": {
+            "Salaries": 1027439,
+            "Employee benefits": 467915,
+            "Purchased services": 1001180,
+            "Supplies and materials": 316165,
+            "Instructional equipment": 0
+          }
+        }
+      }
+    },
+    "862": {
+      "name": "Mount Airy City Schools",
+      "publishedTotal": 23625085,
+      "sources": {
+        "state": {
+          "total": 15863851,
+          "expenseTypes": {
+            "Salaries": 10446615,
+            "Employee benefits": 4627057,
+            "Purchased services": 291200,
+            "Supplies and materials": 490140,
+            "Instructional equipment": 8839
+          }
+        },
+        "federal": {
+          "total": 2792575,
+          "expenseTypes": {
+            "Salaries": 1207961,
+            "Employee benefits": 564703,
+            "Purchased services": 339056,
+            "Supplies and materials": 673355,
+            "Instructional equipment": 7500
+          }
+        },
+        "local": {
+          "total": 4968659,
+          "expenseTypes": {
+            "Salaries": 1842091,
+            "Employee benefits": 843180,
+            "Purchased services": 1802345,
+            "Supplies and materials": 436645,
+            "Instructional equipment": 44398
+          }
+        }
+      }
+    },
+    "870": {
+      "name": "Swain County Schools",
+      "publishedTotal": 26460153,
+      "sources": {
+        "state": {
+          "total": 18133803,
+          "expenseTypes": {
+            "Salaries": 11545147,
+            "Employee benefits": 5215271,
+            "Purchased services": 875843,
+            "Supplies and materials": 493171,
+            "Instructional equipment": 4371,
+            "Other objects": 0
+          }
+        },
+        "federal": {
+          "total": 3206810,
+          "expenseTypes": {
+            "Salaries": 1499579,
+            "Employee benefits": 771432,
+            "Purchased services": 211433,
+            "Supplies and materials": 702436,
+            "Instructional equipment": 21930,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 5119541,
+          "expenseTypes": {
+            "Salaries": 1496858,
+            "Employee benefits": 698183,
+            "Purchased services": 1848516,
+            "Supplies and materials": 1007991,
+            "Instructional equipment": 53043,
+            "Other objects": 14950
+          }
+        }
+      }
+    },
+    "880": {
+      "name": "Transylvania County Schools",
+      "publishedTotal": 48206630,
+      "sources": {
+        "state": {
+          "total": 28650128,
+          "expenseTypes": {
+            "Salaries": 18741336,
+            "Employee benefits": 8427612,
+            "Purchased services": 895313,
+            "Supplies and materials": 581227,
+            "Instructional equipment": 4640
+          }
+        },
+        "federal": {
+          "total": 5378073,
+          "expenseTypes": {
+            "Salaries": 2155701,
+            "Employee benefits": 961335,
+            "Purchased services": 111880,
+            "Supplies and materials": 2101810,
+            "Instructional equipment": 47347
+          }
+        },
+        "local": {
+          "total": 14178427,
+          "expenseTypes": {
+            "Salaries": 6410978,
+            "Employee benefits": 2653138,
+            "Purchased services": 3772336,
+            "Supplies and materials": 1336706,
+            "Instructional equipment": 5269
+          }
+        }
+      }
+    },
+    "890": {
+      "name": "Tyrrell County Schools",
+      "publishedTotal": 9267849,
+      "sources": {
+        "state": {
+          "total": 7410610,
+          "expenseTypes": {
+            "Salaries": 4173744,
+            "Employee benefits": 1797870,
+            "Purchased services": 770731,
+            "Supplies and materials": 567517,
+            "Instructional equipment": 55748,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 837538,
+          "expenseTypes": {
+            "Salaries": 317848,
+            "Employee benefits": 128250,
+            "Purchased services": 152536,
+            "Supplies and materials": 233299,
+            "Instructional equipment": 5605,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 1019702,
+          "expenseTypes": {
+            "Salaries": 151620,
+            "Employee benefits": 71615,
+            "Purchased services": 472604,
+            "Supplies and materials": 299587,
+            "Instructional equipment": 24276,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "900": {
+      "name": "Union County Public Schools",
+      "publishedTotal": 452410728,
+      "sources": {
+        "state": {
+          "total": 290119073,
+          "expenseTypes": {
+            "Salaries": 190200692,
+            "Employee benefits": 83182354,
+            "Purchased services": 9284844,
+            "Supplies and materials": 7037309,
+            "Instructional equipment": 413874
+          }
+        },
+        "federal": {
+          "total": 26274614,
+          "expenseTypes": {
+            "Salaries": 12609887,
+            "Employee benefits": 5397205,
+            "Purchased services": 2503317,
+            "Supplies and materials": 5502601,
+            "Instructional equipment": 261604
+          }
+        },
+        "local": {
+          "total": 136017040,
+          "expenseTypes": {
+            "Salaries": 71300270,
+            "Employee benefits": 26980821,
+            "Purchased services": 26258410,
+            "Supplies and materials": 11112657,
+            "Instructional equipment": 364882
+          }
+        }
+      }
+    },
+    "910": {
+      "name": "Vance County Schools",
+      "publishedTotal": 68969486,
+      "sources": {
+        "state": {
+          "total": 51222119,
+          "expenseTypes": {
+            "Salaries": 31431784,
+            "Employee benefits": 11973435,
+            "Purchased services": 5985648,
+            "Supplies and materials": 1734025,
+            "Instructional equipment": 97227
+          }
+        },
+        "federal": {
+          "total": 9298734,
+          "expenseTypes": {
+            "Salaries": 3272456,
+            "Employee benefits": 1522305,
+            "Purchased services": 1215374,
+            "Supplies and materials": 3258074,
+            "Instructional equipment": 30525
+          }
+        },
+        "local": {
+          "total": 8448634,
+          "expenseTypes": {
+            "Salaries": 3972666,
+            "Employee benefits": 1640531,
+            "Purchased services": 2550404,
+            "Supplies and materials": 128306,
+            "Instructional equipment": 156727
+          }
+        }
+      }
+    },
+    "920": {
+      "name": "Wake County Schools",
+      "publishedTotal": 1991569796,
+      "sources": {
+        "state": {
+          "total": 1194124723,
+          "expenseTypes": {
+            "Salaries": 797660756,
+            "Employee benefits": 356785273,
+            "Purchased services": 29737810,
+            "Supplies and materials": 9475432,
+            "Instructional equipment": 465452
+          }
+        },
+        "federal": {
+          "total": 121509557,
+          "expenseTypes": {
+            "Salaries": 59543273,
+            "Employee benefits": 28077386,
+            "Purchased services": 13550397,
+            "Supplies and materials": 20256462,
+            "Instructional equipment": 82039
+          }
+        },
+        "local": {
+          "total": 675935516,
+          "expenseTypes": {
+            "Salaries": 377047186,
+            "Employee benefits": 143133026,
+            "Purchased services": 118967821,
+            "Supplies and materials": 36752924,
+            "Instructional equipment": 34559
+          }
+        }
+      }
+    },
+    "930": {
+      "name": "Warren County Schools",
+      "publishedTotal": 28335340,
+      "sources": {
+        "state": {
+          "total": 18335861,
+          "expenseTypes": {
+            "Salaries": 11837801,
+            "Employee benefits": 4462531,
+            "Purchased services": 1575915,
+            "Supplies and materials": 451590,
+            "Instructional equipment": 8024
+          }
+        },
+        "federal": {
+          "total": 4010149,
+          "expenseTypes": {
+            "Salaries": 1486230,
+            "Employee benefits": 699424,
+            "Purchased services": 857632,
+            "Supplies and materials": 966863,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 5989332,
+          "expenseTypes": {
+            "Salaries": 2869556,
+            "Employee benefits": 1256202,
+            "Purchased services": 1212522,
+            "Supplies and materials": 645034,
+            "Instructional equipment": 6018
+          }
+        }
+      }
+    },
+    "940": {
+      "name": "Washington County Schools",
+      "publishedTotal": 17259323,
+      "sources": {
+        "state": {
+          "total": 13568440,
+          "expenseTypes": {
+            "Salaries": 7660155,
+            "Employee benefits": 3068768,
+            "Purchased services": 1924751,
+            "Supplies and materials": 914766,
+            "Instructional equipment": 0
+          }
+        },
+        "federal": {
+          "total": 1645402,
+          "expenseTypes": {
+            "Salaries": 811616,
+            "Employee benefits": 444681,
+            "Purchased services": 204831,
+            "Supplies and materials": 184274,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 2045480,
+          "expenseTypes": {
+            "Salaries": 383060,
+            "Employee benefits": 144683,
+            "Purchased services": 1201820,
+            "Supplies and materials": 287048,
+            "Instructional equipment": 28869
+          }
+        }
+      }
+    },
+    "950": {
+      "name": "Watauga County Schools",
+      "publishedTotal": 59222645,
+      "sources": {
+        "state": {
+          "total": 37098500,
+          "expenseTypes": {
+            "Salaries": 24262091,
+            "Employee benefits": 10898469,
+            "Purchased services": 438268,
+            "Supplies and materials": 1475702,
+            "Instructional equipment": 23970
+          }
+        },
+        "federal": {
+          "total": 3479084,
+          "expenseTypes": {
+            "Salaries": 1772775,
+            "Employee benefits": 859060,
+            "Purchased services": 244127,
+            "Supplies and materials": 603122,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 18645062,
+          "expenseTypes": {
+            "Salaries": 9358616,
+            "Employee benefits": 4007663,
+            "Purchased services": 3353275,
+            "Supplies and materials": 1823913,
+            "Instructional equipment": 101595
+          }
+        }
+      }
+    },
+    "960": {
+      "name": "Wayne County Public Schools",
+      "publishedTotal": 199169350,
+      "sources": {
+        "state": {
+          "total": 149137924,
+          "expenseTypes": {
+            "Salaries": 96000374,
+            "Employee benefits": 39192776,
+            "Purchased services": 9614100,
+            "Supplies and materials": 4254968,
+            "Instructional equipment": 75706
+          }
+        },
+        "federal": {
+          "total": 24588165,
+          "expenseTypes": {
+            "Salaries": 10012936,
+            "Employee benefits": 4425602,
+            "Purchased services": 2652802,
+            "Supplies and materials": 7018049,
+            "Instructional equipment": 478776
+          }
+        },
+        "local": {
+          "total": 25443259,
+          "expenseTypes": {
+            "Salaries": 7591650,
+            "Employee benefits": 2912054,
+            "Purchased services": 11351999,
+            "Supplies and materials": 3536305,
+            "Instructional equipment": 51251
+          }
+        }
+      }
+    },
+    "970": {
+      "name": "Wilkes County Schools",
+      "publishedTotal": 104305062,
+      "sources": {
+        "state": {
+          "total": 71985831,
+          "expenseTypes": {
+            "Salaries": 47401723,
+            "Employee benefits": 21748736,
+            "Purchased services": 1171444,
+            "Supplies and materials": 1502630,
+            "Instructional equipment": 116298,
+            "Other objects": 45000
+          }
+        },
+        "federal": {
+          "total": 13232284,
+          "expenseTypes": {
+            "Salaries": 5837104,
+            "Employee benefits": 2617158,
+            "Purchased services": 796834,
+            "Supplies and materials": 3981188,
+            "Instructional equipment": 0,
+            "Other objects": 0
+          }
+        },
+        "local": {
+          "total": 19086948,
+          "expenseTypes": {
+            "Salaries": 8108648,
+            "Employee benefits": 3383376,
+            "Purchased services": 5313662,
+            "Supplies and materials": 2278701,
+            "Instructional equipment": 2561,
+            "Other objects": 0
+          }
+        }
+      }
+    },
+    "980": {
+      "name": "Wilson County Schools",
+      "publishedTotal": 133409260,
+      "sources": {
+        "state": {
+          "total": 87559200,
+          "expenseTypes": {
+            "Salaries": 55472720,
+            "Employee benefits": 24689122,
+            "Purchased services": 4653241,
+            "Supplies and materials": 2722943,
+            "Instructional equipment": 21174
+          }
+        },
+        "federal": {
+          "total": 20278248,
+          "expenseTypes": {
+            "Salaries": 8911170,
+            "Employee benefits": 3848315,
+            "Purchased services": 1796785,
+            "Supplies and materials": 4972878,
+            "Instructional equipment": 749100
+          }
+        },
+        "local": {
+          "total": 25571812,
+          "expenseTypes": {
+            "Salaries": 9216684,
+            "Employee benefits": 3830452,
+            "Purchased services": 9275061,
+            "Supplies and materials": 2759543,
+            "Instructional equipment": 490072
+          }
+        }
+      }
+    },
+    "990": {
+      "name": "Yadkin County Schools",
+      "publishedTotal": 61981509,
+      "sources": {
+        "state": {
+          "total": 45236542,
+          "expenseTypes": {
+            "Salaries": 29947691,
+            "Employee benefits": 13620970,
+            "Purchased services": 863020,
+            "Supplies and materials": 800786,
+            "Instructional equipment": 4075
+          }
+        },
+        "federal": {
+          "total": 6417621,
+          "expenseTypes": {
+            "Salaries": 2954822,
+            "Employee benefits": 1506473,
+            "Purchased services": 197346,
+            "Supplies and materials": 1758980,
+            "Instructional equipment": 0
+          }
+        },
+        "local": {
+          "total": 10327347,
+          "expenseTypes": {
+            "Salaries": 3629512,
+            "Employee benefits": 1277251,
+            "Purchased services": 3486848,
+            "Supplies and materials": 1617031,
+            "Instructional equipment": 316705
+          }
+        }
+      }
+    },
+    "995": {
+      "name": "Yancey County Schools",
+      "publishedTotal": 31000162,
+      "sources": {
+        "state": {
+          "total": 21628501,
+          "expenseTypes": {
+            "Salaries": 13807180,
+            "Employee benefits": 6128684,
+            "Purchased services": 566297,
+            "Supplies and materials": 1109948,
+            "Instructional equipment": 16392
+          }
+        },
+        "federal": {
+          "total": 2912498,
+          "expenseTypes": {
+            "Salaries": 1376109,
+            "Employee benefits": 536232,
+            "Purchased services": 136035,
+            "Supplies and materials": 787308,
+            "Instructional equipment": 76814
+          }
+        },
+        "local": {
+          "total": 6459164,
+          "expenseTypes": {
+            "Salaries": 1911972,
+            "Employee benefits": 590858,
+            "Purchased services": 2759024,
+            "Supplies and materials": 955843,
+            "Instructional equipment": 241467
+          }
+        }
+      }
+    }
+  },
+  "statewide": {
+    "name": "STATE TOTAL",
+    "publishedTotal": 17350513633,
+    "sources": {
+      "state": {
+        "total": 11012995151,
+        "expenseTypes": {
+          "Salaries": 7134047666,
+          "Employee benefits": 3116559513,
+          "Purchased services": 464872062,
+          "Supplies and materials": 284037369,
+          "Instructional equipment": 12508382,
+          "Other objects": 970159
+        }
+      },
+      "federal": {
+        "total": 1733200924,
+        "expenseTypes": {
+          "Salaries": 767234970,
+          "Employee benefits": 325472559,
+          "Purchased services": 185496928,
+          "Supplies and materials": 425487692,
+          "Instructional equipment": 29507094,
+          "Other objects": 1681
+        }
+      },
+      "local": {
+        "total": 4604317557,
+        "expenseTypes": {
+          "Salaries": 2202021685,
+          "Employee benefits": 868602289,
+          "Purchased services": 1058356466,
+          "Supplies and materials": 451076333,
+          "Instructional equipment": 24238565,
+          "Other objects": 22219
+        }
+      }
+    }
+  }
+}

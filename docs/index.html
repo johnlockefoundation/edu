@@ -145,7 +145,7 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
 <div id="story-status" role="status">Loading statewide data…</div>
 <div id="story-content" hidden>
 <div class="story-kpis" id="story-kpis"></div>
-<article class="story-card" id="school-funding" style="margin:18px 0"><h3>School funding: where the money comes from</h3><label for="funding-district">District</label> <select id="funding-district"></select><div id="funding-flow"></div><p class="note">FY2025 current expenditures by funding source (NC DPI A7). Dollar amounts are estimated from rounded per-pupil figures multiplied by ADM. State spending uses the detailed FY2025 PRC workbook when available; local and federal spending use A7 estimates. These sources have different reporting scopes.</p><p class="note"><a href="https://www.dpi.nc.gov/districts-schools/district-operations/financial-and-business-services/demographics-and-finances">NC DPI expenditure reports and accounting definitions</a></p></article><div class="story-grid">
+<article class="story-card" id="school-funding" style="margin:18px 0"><h3>School funding: where the money comes from</h3><label for="funding-district">District</label> <select id="funding-district"></select><div id="funding-flow"></div><p class="note">FY2026 actual expenditures from NC DPI Table A7; separate FY2025 state program detail from the SPSF workbook. The map and ROI measures retain their existing FY2025 financial baseline.</p><p class="note"><a href="https://www.dpi.nc.gov/districts-schools/district-operations/financial-and-business-services/demographics-and-finances">NC DPI expenditure reports and accounting definitions</a></p></article><div class="story-grid">
 <article class="story-card wide"><h3>Does higher spending translate into better outcomes?</h3><div id="story-scatter"></div><p id="story-point" aria-live="polite" class="note">Select a district dot to see its results. Dot size reflects enrollment.</p></article>
 <article class="story-card"><h3>The education dollar: five lowest and five highest costs</h3><div id="story-rank"></div></article>
 <article class="story-card"><h3>Five lowest-ranked districts</h3><div id="story-ne"></div><p class="note">Explore these districts on the interactive map above. The ranking does not adjust for student needs or district size.</p></article>
@@ -187,6 +187,7 @@ html,body{height:auto;min-height:100%}body{display:block;overflow:auto}#district
 </footer>
 
 <script src="assets/vendor/leaflet.js"></script>
+<script src="assets/funding-flow.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (async function(){
@@ -222,21 +223,8 @@ const years=Array.from({length:21},(_,i)=>2005+i).map(y=>({y,v:weighted(p.rows.f
 el('story-history').innerHTML='<svg viewBox="0 0 640 260" font-size="12" fill="#52616d">'+[0,.5,1].map(f=>'<path d="M65 '+(220-200*f)+'H620" stroke="#dce4e9"/><text x="58" y="'+(224-200*f)+'" text-anchor="end">'+money(max*f)+'</text>').join('')+'<polyline fill="none" stroke="#0d6b8a" stroke-width="3" points="'+years.map((x,i)=>(65+i*27.5)+','+(220-200*x.v/max)).join(' ')+'"/>'+years.filter((x,i)=>i%5===0).map(x=>'<text x="'+(65+(x.y-2005)*27.5)+'" y="245" text-anchor="middle">'+x.y+'</text>').join('')+'</svg><p>'+money(years[0].v)+' in FY2005 → '+money(years.at(-1).v)+' in FY2025</p>';
 const staff=ranked.filter(x=>x.teachers>0&&x.admin>0).map(x=>({...x,teacherRatio:x.adm/x.teachers,adminRatio:x.adm/x.admin}));scatter('story-staff',staff,'teacherRatio','adminRatio','Students per teacher position','Students per administrator position');
 const fs=el('funding-district');fs.innerHTML=[...d].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
-let programData=null;
-function funding(){
-const x=d.find(q=>String(q.id)===fs.value),target=el('funding-flow');if(!x)return;
-const a=programData?.rows[String(x.id).padStart(3,'0')], a7state=x.state*x.adm,programTotal=a?.reduce((s,v)=>s+v,0)*1000,state=Number.isFinite(programTotal)&&programTotal>0?programTotal:a7state,local=x.local*x.adm,federal=x.federal*x.adm,total=state+local+federal;
-if(!(total>0)){target.textContent='Funding data unavailable';return}
-const colors=['#377da3','#749db7','#b39a72'],sources=[['State',state],['Local',local],['Federal',federal]],scale=240/total;let g='',labels='',off=0;
-function flow(x1,y1,x2,y2,h,c,label){return '<path d="M'+x1+' '+y1+' C'+((x1+x2)/2)+' '+y1+','+((x1+x2)/2)+' '+y2+','+x2+' '+y2+' L'+x2+' '+(y2+h)+' C'+((x1+x2)/2)+' '+(y2+h)+','+((x1+x2)/2)+' '+(y1+h)+','+x1+' '+(y1+h)+'Z" fill="'+c+'" opacity=".55"><title>'+esc(label)+'</title></path>'}
-const ps=a?.reduce((s,v)=>s+v,0)*1000,matched=Number.isFinite(ps)&&ps>0&&ps<=state;
-let dest=20,details=[];
-sources.forEach(([name,v],i)=>{const h=v*scale,y=20+off+i*35;g+=flow(145,y,320,y,h,colors[i],name+': '+money(v))+'<rect x="135" y="'+y+'" width="10" height="'+h+'" fill="'+colors[i]+'"/><rect x="320" y="'+y+'" width="10" height="'+h+'" fill="'+colors[i]+'"/>';const mid=y+h/2;labels+='<text x="127" y="'+(mid-3)+'" text-anchor="end">'+name+' '+(100*v/total).toFixed(1)+'%<tspan x="127" dy="14" font-weight="600">'+money(v)+'</tspan></text><text x="338" y="'+(mid+4)+'" font-weight="600" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+money(v)+'</text>';let parts=i===0&&matched?[...a.map((n,j)=>[programData.categories[j],n*1000]),['State balance / scope difference',state-ps]]:[[i===0?'State spending (detail not reconciled)':name+' spending (detail unavailable)',v]];let inner=y;parts.filter(p=>p[1]>0).forEach(([label,n])=>{let t=n*scale;g+=flow(330,inner,570,dest,t,colors[i],label+': '+money(n))+'<rect x="570" y="'+dest+'" width="8" height="'+t+'" fill="'+colors[i]+'"/>';labels+='<text x="586" y="'+(dest+t/2+4)+'">'+esc(label)+' <tspan font-weight="600">'+money(n)+'</tspan></text>';inner+=t;dest+=t+19;details.push([label,n])});off+=h});
-const chartWidth=Math.max(900,...details.map(([n,v])=>600+8*(n.length+money(v).length+1)));
-target.innerHTML='<div style="overflow-x:auto"><svg style="min-width:'+chartWidth+'px" viewBox="0 0 '+chartWidth+' '+Math.max(360,dest+15)+'" role="img" aria-label="District funding sources and spending destinations with dollar amounts" font-size="12" fill="currentColor">'+g+labels+'</svg></div>'+sources.map(([n,v])=>'<div class="barline"><span>'+n+'</span><strong>'+money(v)+'</strong></div>').join('')+'<hr>'+details.map(([n,v])=>'<div class="barline"><span>'+esc(n)+'</span><strong>'+money(v)+'</strong></div>').join('')+(a&&matched?'<p class="note">State program workbook: '+money(state)+'; A7 state estimate: '+money(a7state)+'; difference: '+money(state-a7state)+'. The diagram uses the workbook total for the state branch, not a rescaled estimate.</p>':'')+(a&&!matched?'<p class="note">State program totals do not reconcile to the A7 estimate. Reported program amounts are shown separately below, not scaled to fit.</p>'+a.map((v,i)=>'<div class="barline"><span>'+esc(programData.categories[i])+'</span><strong>'+money(v*1000)+'</strong></div>').join(''):'');
-}
+function funding(){window.EduFundingFlow.render(el('funding-flow'),fs.value);}
 fs.value=String(ranked[0].id);fs.addEventListener('change',funding);funding();
-fetch('data/state-programs-2025.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(p=>{programData=p;funding()}).catch(()=>{});
 el('story-content').hidden=false;el('story-status').textContent=ranked.length+' districts with matched finance and outcomes.';
 }catch(e){el('story-status').textContent='Statewide summary could not load. The district explorer remains available.';console.error(e)}
 })();
