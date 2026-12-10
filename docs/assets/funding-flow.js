@@ -12,7 +12,7 @@
   ]);
   const money = n => n.toLocaleString("en-US", {style:"currency",currency:"USD",maximumFractionDigits:0});
   const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const sourceSpecs = [["state","State","#377da3"],["federal","Federal","#b39a72"],["local","Local","#749db7"]];
+  const sourceSpecs = [["state","State","#377da3"],["federal","Federal","#b39a72"],["local","Local","#40845d"]];
   const categories = ["Salaries","Employee benefits","Purchased services","Supplies and materials","Instructional equipment","Other objects"];
 
   function diagram(sources, names, description) {
